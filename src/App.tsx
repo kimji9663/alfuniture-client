@@ -24,6 +24,8 @@ const router = createBrowserRouter([
     element: <Layout />,
     // 페이지 렌더링·청크 로드 오류를 흰 화면 대신 안내 화면으로 (청크 로드 실패는 자동 새로 고침)
     errorElement: <RouteError />,
+    // 첫 진입 주소가 아직 받지 않은 페이지(lazy)면 받는 동안 보여 줄 화면 (v6의 RouterProvider fallbackElement)
+    hydrateFallbackElement: <StatusScreen loading title="불러오는 중" />,
     children: [
       {
         path: "/",
@@ -223,7 +225,7 @@ function App() {
     <CartProvider>
       <LikesProvider>
         {/* 첫 진입 페이지의 청크를 받는 동안 (예: /cart로 바로 들어왔을 때) */}
-        <RouterProvider router={router} fallbackElement={<StatusScreen loading title="불러오는 중" />} />
+        <RouterProvider router={router} />
       </LikesProvider>
     </CartProvider>
   )
