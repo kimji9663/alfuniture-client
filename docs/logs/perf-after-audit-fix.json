@@ -1,0 +1,192 @@
+{
+  "conditions": "mobile 412x823 DPR1.75, CPU 4x, Slow 4G (150ms RTT, 1.6Mbps down, 750Kbps up), cache disabled, gzip, 5 loads median",
+  "sizes": {
+    "js": {
+      "raw": 884601,
+      "gzip": 310002,
+      "n": 37
+    },
+    "css": {
+      "raw": 6734,
+      "gzip": 1901,
+      "n": 1
+    },
+    "totalBytes": 4777301
+  },
+  "routes": {
+    "/": {
+      "median": {
+        "fcp": 1952,
+        "lcp": 2280,
+        "tbt": 402,
+        "jsKB": 204.1,
+        "cssKB": 2,
+        "totalKB": 245.7,
+        "jsCount": 1
+      },
+      "runs": [
+        {
+          "fcp": 1980,
+          "lcp": 2304,
+          "tbt": 407,
+          "jsKB": 204.1,
+          "cssKB": 2,
+          "totalKB": 245.7,
+          "jsCount": 1
+        },
+        {
+          "fcp": 1920,
+          "lcp": 2228,
+          "tbt": 388,
+          "jsKB": 204.1,
+          "cssKB": 2,
+          "totalKB": 245.7,
+          "jsCount": 1
+        },
+        {
+          "fcp": 1936,
+          "lcp": 2252,
+          "tbt": 395,
+          "jsKB": 204.1,
+          "cssKB": 2,
+          "totalKB": 245.7,
+          "jsCount": 1
+        },
+        {
+          "fcp": 1952,
+          "lcp": 2280,
+          "tbt": 402,
+          "jsKB": 204.1,
+          "cssKB": 2,
+          "totalKB": 245.7,
+          "jsCount": 1
+        },
+        {
+          "fcp": 1980,
+          "lcp": 2280,
+          "tbt": 439,
+          "jsKB": 204.1,
+          "cssKB": 2,
+          "totalKB": 245.7,
+          "jsCount": 1
+        }
+      ]
+    },
+    "/shop": {
+      "median": {
+        "fcp": 1676,
+        "lcp": 2372,
+        "tbt": 247,
+        "jsKB": 244.9,
+        "cssKB": 2,
+        "totalKB": 303.8,
+        "jsCount": 3
+      },
+      "runs": [
+        {
+          "fcp": 1680,
+          "lcp": 2372,
+          "tbt": 242,
+          "jsKB": 244.9,
+          "cssKB": 2,
+          "totalKB": 303.8,
+          "jsCount": 3
+        },
+        {
+          "fcp": 1676,
+          "lcp": 2328,
+          "tbt": 259,
+          "jsKB": 244.9,
+          "cssKB": 2,
+          "totalKB": 303.8,
+          "jsCount": 3
+        },
+        {
+          "fcp": 1664,
+          "lcp": 2392,
+          "tbt": 270,
+          "jsKB": 244.9,
+          "cssKB": 2,
+          "totalKB": 303.8,
+          "jsCount": 3
+        },
+        {
+          "fcp": 1676,
+          "lcp": 2372,
+          "tbt": 247,
+          "jsKB": 244.9,
+          "cssKB": 2,
+          "totalKB": 303.8,
+          "jsCount": 3
+        },
+        {
+          "fcp": 1648,
+          "lcp": 2276,
+          "tbt": 229,
+          "jsKB": 244.9,
+          "cssKB": 2,
+          "totalKB": 303.8,
+          "jsCount": 3
+        }
+      ]
+    },
+    "/shop/product/camelfton": {
+      "median": {
+        "fcp": 1672,
+        "lcp": 2436,
+        "tbt": 336,
+        "jsKB": 249.3,
+        "cssKB": 2,
+        "totalKB": 275.9,
+        "jsCount": 3
+      },
+      "runs": [
+        {
+          "fcp": 1696,
+          "lcp": 2440,
+          "tbt": 338,
+          "jsKB": 249.3,
+          "cssKB": 2,
+          "totalKB": 275.9,
+          "jsCount": 3
+        },
+        {
+          "fcp": 1668,
+          "lcp": 2416,
+          "tbt": 325,
+          "jsKB": 249.3,
+          "cssKB": 2,
+          "totalKB": 275.9,
+          "jsCount": 3
+        },
+        {
+          "fcp": 1672,
+          "lcp": 2432,
+          "tbt": 342,
+          "jsKB": 249.3,
+          "cssKB": 2,
+          "totalKB": 275.9,
+          "jsCount": 3
+        },
+        {
+          "fcp": 1664,
+          "lcp": 2484,
+          "tbt": 323,
+          "jsKB": 249.3,
+          "cssKB": 2,
+          "totalKB": 275.9,
+          "jsCount": 3
+        },
+        {
+          "fcp": 1680,
+          "lcp": 2436,
+          "tbt": 336,
+          "jsKB": 249.3,
+          "cssKB": 2,
+          "totalKB": 275.9,
+          "jsCount": 3
+        }
+      ]
+    }
+  }
+}
