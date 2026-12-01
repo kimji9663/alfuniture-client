@@ -23,14 +23,14 @@ describe("reloadOnceForChunkError", () => {
   }
 
   it("처음에는 새로 고친다", () => {
-    const reload = jest.fn()
+    const reload = vi.fn()
     expect(reloadOnceForChunkError(1_000_000, reload, memoryStorage())).toBe(true)
     expect(reload).toHaveBeenCalledTimes(1)
   })
 
   it("방금 새로 고쳤으면 다시 새로 고치지 않는다 (무한 새로 고침 방지)", () => {
     const storage = memoryStorage()
-    const reload = jest.fn()
+    const reload = vi.fn()
     reloadOnceForChunkError(1_000_000, reload, storage)
     expect(reloadOnceForChunkError(1_000_000 + CHUNK_RELOAD_COOLDOWN_MS - 1, reload, storage)).toBe(false)
     expect(reload).toHaveBeenCalledTimes(1)
@@ -38,14 +38,14 @@ describe("reloadOnceForChunkError", () => {
 
   it("쿨다운이 지나면 다시 새로 고칠 수 있다", () => {
     const storage = memoryStorage()
-    const reload = jest.fn()
+    const reload = vi.fn()
     reloadOnceForChunkError(1_000_000, reload, storage)
     expect(reloadOnceForChunkError(1_000_000 + CHUNK_RELOAD_COOLDOWN_MS, reload, storage)).toBe(true)
     expect(reload).toHaveBeenCalledTimes(2)
   })
 
   it("저장소가 없어도 새로 고친다", () => {
-    const reload = jest.fn()
+    const reload = vi.fn()
     expect(reloadOnceForChunkError(1, reload, null)).toBe(true)
     expect(reload).toHaveBeenCalled()
   })

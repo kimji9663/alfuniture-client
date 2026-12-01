@@ -101,7 +101,11 @@ it("이미지는 productId로 찾는다 (URL은 저장하지 않음)", () => {
 })
 
 it("Provider 밖에서 쓰면 오류", () => {
-  const spy = jest.spyOn(console, "error").mockImplementation(() => {})
+  const spy = vi.spyOn(console, "error").mockImplementation(() => {})
+  // React가 다시 던지는 의도된 오류를 jsdom이 "uncaught"로 출력하지 않게 한다
+  const silence = (e: ErrorEvent) => e.preventDefault()
+  window.addEventListener("error", silence)
   expect(() => renderHook(() => useCart())).toThrow(/CartProvider/)
+  window.removeEventListener("error", silence)
   spy.mockRestore()
 })

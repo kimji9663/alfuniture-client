@@ -11,7 +11,7 @@ const camelfton: LikeTarget = { shopName: "ALFDN", modelName: "", productName: "
 
 beforeEach(() => {
   window.localStorage.clear()
-  jest.restoreAllMocks()
+  vi.restoreAllMocks()
 })
 
 describe("상품 키", () => {
@@ -44,7 +44,7 @@ describe("찜 토글", () => {
     expect(result.current.items).toHaveLength(4)
   })
   it("나중에 찜한 상품이 앞에 온다", () => {
-    const now = jest.spyOn(Date, "now")
+    const now = vi.spyOn(Date, "now")
     const { result } = setup()
     now.mockReturnValue(Date.UTC(2026, 10, 25, 1))
     act(() => result.current.toggleLike(onerainSofa))
