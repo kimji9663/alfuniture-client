@@ -37,6 +37,7 @@ npm run compress-videos -- <원본 폴더>   # 영상 추가·교체 시: 720p H
 npm run clean-svg-ids     # SVG 아이콘 추가 시: 쓰이지 않는 id 제거 (인라인 아이콘 id 중복 방지)
 npm run test:e2e          # 빌드 후 브라우저 E2E (Playwright, 처음엔 npx playwright install chromium)
 node scripts/measure-perf.js <결과.json>   # 빌드 후 번들 크기·페이지 로드 지표 측정 (Slow 4G, CPU 4x)
+npm run test:visual       # 화면 스크린샷 비교 (픽셀 단위, 이 PC 기준 이미지. 화면을 의도적으로 바꿨으면 test:visual:update)
 ```
 
 GitHub Actions(`.github/workflows/ci.yml`)가 `main` 푸시와 모든 PR에서 Vitest → 타입 검사·빌드 → ESLint → E2E를 자동으로 실행합니다.
