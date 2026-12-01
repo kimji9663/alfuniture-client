@@ -18,8 +18,8 @@
 | --- | --- |
 | OS | Windows 11 Pro (10.0.26300) |
 | Node.js / npm | v24.14.1 / 11.21.0 |
-| 빌드 도구 | Create React App (`react-scripts` 5.0.1, webpack 5, Jest 27) |
-| 언어 | TypeScript 4.9.5 (`strict: true`, `target: es5`) |
+| 빌드 도구 | **Vite 8** (Rolldown), 테스트 **Vitest 5**, ESLint 9 — 2026-12-01 Create React App(`react-scripts` 5.0.1, webpack 5, Jest 27)에서 이전 ([IMPROVEMENTS.md 14번](docs/IMPROVEMENTS.md#14-결과-2026-12-01)) |
+| 언어 | TypeScript 5.9 (`strict: true`, `target: ES2020`) — 이전 4.9.5 (`target: es5`) |
 | UI | React 18.2, MUI 5.14 (+ Emotion), Swiper 10 |
 | 라우팅 | react-router-dom 6.15 (`createBrowserRouter`) |
 | 배포 설정 | Netlify SPA 리다이렉트 (`public/_redirects`, `src/netlify.toml`) |
@@ -27,22 +27,24 @@
 
 ```bash
 npm ci          # package-lock.json 기준 설치
-npm start       # 개발 서버 http://localhost:3000
-npm run build   # build/ 에 프로덕션 빌드
-npm test        # Jest 138개 (단위·화면 테스트, docs/IMPROVEMENTS.md 11번)
+npm start       # 개발 서버 http://localhost:3000 (Vite)
+npm run build   # 타입 검사(tsc) 후 build/ 에 프로덕션 빌드
+npm run preview # 빌드 결과를 http://localhost:4173 으로 띄우기
+npm test        # Vitest 138개 (단위·화면 테스트, 감시 모드. 한 번만: npx vitest run)
+npm run lint    # ESLint (경고 0개 유지)
 npm run optimize-images   # 이미지 추가·교체 시: assets-original/images → src/assets/images 에 WebP 생성
 npm run compress-videos -- <원본 폴더>   # 영상 추가·교체 시: 720p H.264 압축 + 포스터 (public/videos)
 npm run clean-svg-ids     # SVG 아이콘 추가 시: 쓰이지 않는 id 제거 (인라인 아이콘 id 중복 방지)
 npm run test:e2e          # 빌드 후 브라우저 E2E (Playwright, 처음엔 npx playwright install chromium)
+node scripts/measure-perf.js <결과.json>   # 빌드 후 번들 크기·페이지 로드 지표 측정 (Slow 4G, CPU 4x)
 ```
 
-GitHub Actions(`.github/workflows/ci.yml`)가 `main` 푸시와 모든 PR에서 Jest → 빌드 → E2E를 자동으로 실행합니다.
+GitHub Actions(`.github/workflows/ci.yml`)가 `main` 푸시와 모든 PR에서 Vitest → 타입 검사·빌드 → ESLint → E2E를 자동으로 실행합니다.
 
-설치할 때 나오는 메시지:
-- `npm audit`: 취약점 76개 (critical 6 · high 37 · moderate 19 · low 14). 대부분 `react-scripts` 5의 하위 의존성입니다. → [`docs/logs/npm-audit.json`](docs/logs/npm-audit.json)
-- `core-js`, `core-js-pure`의 설치 후 스크립트는 npm 11의 허용 목록에 없어서 실행되지 않습니다. 후원 안내 문구만 출력하는 스크립트라 동작에는 영향이 없습니다.
-- `babel-preset-react-app`이 `@babel/plugin-proposal-private-property-in-object`를 의존성에 선언하지 않았다는 경고가 나옵니다. 지금은 동작하지만 언제든 깨질 수 있습니다.
-- 개발 서버를 켜면 `fs.F_OK`, `onAfterSetupMiddleware` 등 deprecation 경고가 나옵니다. Node 24와 CRA 5 조합에서 생기는 것으로 동작에는 영향이 없습니다.
+설치할 때 나오는 메시지 (2026-12-01 Vite 이전 후):
+- `npm audit`: 취약점 **8개** (critical 1 · high 6 · moderate 1). CRA 때는 79개였습니다. 남은 것은 `swiper`, `react-router`, `@babel/runtime`(MUI 하위), 개발용 `playwright`·`sharp`입니다. → [`docs/logs/npm-audit-vite.json`](docs/logs/npm-audit-vite.json) (CRA 때: [`npm-audit.json`](docs/logs/npm-audit.json))
+- `ffmpeg-static`, `sharp`의 설치 스크립트는 npm 11의 허용 목록에 없어서 실행되지 않는다는 안내가 나옵니다. 둘 다 이미지·영상 변환 스크립트에서만 쓰는 개발용 패키지입니다. 처음 설치한 환경에서 변환 스크립트가 실패하면 `npm install-scripts approve sharp ffmpeg-static` 후 다시 설치하세요.
+- (CRA 때 나오던 `core-js` 설치 스크립트, `babel-preset-react-app` 의존성 누락, 개발 서버 deprecation 경고는 `react-scripts`를 지우면서 없어졌습니다.)
 
 ### 2. 구조
 
@@ -80,7 +82,7 @@ src/
 **의존성**
 - 안 쓰는 패키지: `styled-components`, `react-material-ui-carousel`, `react-swipeable`. 소스에서 import하는 곳이 없습니다. → **2026-11-25 제거** (`@emotion/css`, `@testing-library/user-event` 포함 5개, IMPROVEMENTS.md 13번)
 - `@emotion/css`와 `@emotion/styled`, MUI `sx`를 섞어 써서 스타일 방식이 통일돼 있지 않습니다.
-- CRA는 더 이상 유지보수되지 않아 `react-scripts`를 올리는 것만으로는 보안 취약점을 해소할 수 없습니다. Vite 등으로 옮기는 것을 검토해야 합니다.
+- CRA는 더 이상 유지보수되지 않아 `react-scripts`를 올리는 것만으로는 보안 취약점을 해소할 수 없습니다. Vite 등으로 옮기는 것을 검토해야 합니다. → **2026-12-01 Vite로 이전** (취약점 79 → 8개, IMPROVEMENTS.md 14번)
 
 **품질**
 - 테스트: 기본 템플릿 테스트(`App.test.tsx`) 1개뿐이고 이마저 실패합니다. → **2026-11-25 복구: 62개 통과** ([IMPROVEMENTS.md 11번](docs/IMPROVEMENTS.md#11-결과-2026-11-25))
@@ -351,3 +353,5 @@ src/
 | [`docs/logs/build-after-likes.log`](docs/logs/build-after-likes.log) | 1번 찜 스토어 이후 `npm run build` 출력 |
 | [`docs/logs/likes-e2e.log`](docs/logs/likes-e2e.log) | 찜 흐름 브라우저 E2E 20개 항목 결과 |
 | [`docs/logs/a11y-audit-before.json`](docs/logs/a11y-audit-before.json) / [`a11y-audit-after.json`](docs/logs/a11y-audit-after.json) | 41개 경로 접근성 점검 (이름 없는 버튼·링크, alt, main, 저대비 글자) 전/후 |
+| [`docs/logs/perf-before-vite.json`](docs/logs/perf-before-vite.json) / [`perf-after-vite.json`](docs/logs/perf-after-vite.json) | 14번 CRA → Vite 이전 전/후 번들 크기·페이지 로드 지표 (`scripts/measure-perf.js`, 경로별 5회 중앙값) |
+| [`docs/logs/npm-audit-vite.json`](docs/logs/npm-audit-vite.json) | 14번 이전 전/후 `npm audit` 개수와 남은 취약점 |
