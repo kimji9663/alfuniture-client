@@ -19,6 +19,7 @@ import { won } from "../../../utils/pricing"
 import { useLikes } from "../../../store/likes"
 import { Product, brandInfo, getProduct } from "../../../data/products"
 import NotFound from "../../NotFound"
+import SoldOutLabel from "../../../components/product/SoldOutLabel"
 
 
 const globalStyle = {
@@ -85,8 +86,9 @@ const ProductDetail = ({ item }: { item: Product }) => {
     price: item.price,
     deliveryCharge: item.deliveryCharge,
   }
-  // 목업에 가격이 없는 상품은 "가격 미정"으로 보여 주고 구매를 막는다
-  const purchasable = item.price > 0
+  // 목업에 가격이 없는 상품은 "가격 미정", 품절 상품은 "품절"로 보여 주고 구매를 막는다
+  const priced = item.price > 0
+  const purchasable = priced && !item.soldOut
   const brandData = { ...brandInfo(item.shopName), isLiked: false }
 
   useEffect(() => {
@@ -208,15 +210,20 @@ const ProductDetail = ({ item }: { item: Product }) => {
               )}
             </Box>
             <Box className="product_price">
-              {purchasable ? (
-                <>
-                  <span className="price">{won(product.price)}</span>
-                  <span className="fee">배송비 및 관부가세 포함</span>
-                </>
-              ) : (
+              {!priced ? (
                 <>
                   <span className="price">가격 미정</span>
                   <span className="fee">가격이 정해지면 구매할 수 있어요</span>
+                </>
+              ) : item.soldOut ? (
+                <>
+                  <span className="price">{won(product.price)}</span>
+                  <span className="fee"><SoldOutLabel /> 지금은 구매할 수 없어요</span>
+                </>
+              ) : (
+                <>
+                  <span className="price">{won(product.price)}</span>
+                  <span className="fee">배송비 및 관부가세 포함</span>
                 </>
               )}
             </Box>
@@ -282,7 +289,7 @@ const ProductDetail = ({ item }: { item: Product }) => {
 
       <NaviWrap className="pair" sx={{ zIndex: 2 }}>
         <SecondaryButton onClick={goToCart} disabled={!purchasable}>장바구니</SecondaryButton>
-        <PrimaryButton onClick={goToOrder} disabled={!purchasable}>구매하기</PrimaryButton>
+        <PrimaryButton onClick={goToOrder} disabled={!purchasable}>{item.soldOut ? "품절" : "구매하기"}</PrimaryButton>
       </NaviWrap>
       
       <BasicModal open={modalOpen} onClose={handleClose}>

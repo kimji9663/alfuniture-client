@@ -9,6 +9,7 @@ import {RectCheckbox} from "../../../styles/checkbox.styles"
 import { handleCheckedFilterItem } from "../../../components/filterUtils"
 import { PrimaryButton } from "../../../styles/buttons.styles"
 import { useLikes, catalogEntry } from "../../../store/likes"
+import { isSoldOut } from "../../../data/products"
 
 const itemList = styleTypes.map(style => ({
   id: (styleTypes.indexOf(style) + 1).toString(),
@@ -18,6 +19,7 @@ const itemList = styleTypes.map(style => ({
 const ProductList = () => {
   const [filterItem, setFilterItem] = useState<string[]>([])
   const [isAllChecked, setIsAllChecked] = useState(true);
+  const [excludeSoldOut, setExcludeSoldOut] = useState(false)
   const message = "상품이 없습니다."
   const linkText = "홈으로 가기"
   const linkTo = "/home"
@@ -38,9 +40,11 @@ const ProductList = () => {
       colors: p.colors ?? [],
       likeCount: 0,
       name: entry?.category ?? "",
+      soldOut: isSoldOut(entry?.id),
     }
   })
-  const filteredStyles = isAllChecked ? likedProducts : likedProducts.filter((style) => filterItem.includes(style.name))
+  const filteredStyles = (isAllChecked ? likedProducts : likedProducts.filter((style) => filterItem.includes(style.name)))
+    .filter((p) => !(excludeSoldOut && p.soldOut))
 
   useEffect(() => {
     setFilterItem(itemList.map(el => el.name));
@@ -129,7 +133,14 @@ const ProductList = () => {
         }}
       >
         <FormControlLabel
-          control={<CustomCheckbox type="checkbox" style={{marginLeft:"12px", marginRight: "8px"}}/>}
+          control={
+            <CustomCheckbox
+              type="checkbox"
+              style={{marginLeft:"12px", marginRight: "8px"}}
+              checked={excludeSoldOut}
+              onChange={(e: React.ChangeEvent<HTMLInputElement>) => setExcludeSoldOut(e.target.checked)}
+            />
+          }
           label="품절 제외"
         />
         <Button

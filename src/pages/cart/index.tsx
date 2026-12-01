@@ -10,6 +10,8 @@ import { NaviWrap } from "../../components/navigationbar.styles"
 import { PrimaryButton } from "../../styles/buttons.styles"
 import { useNavigate } from "react-router-dom"
 import { useCart, productImage } from "../../store/cart"
+import { isSoldOut } from "../../data/products"
+import SoldOutLabel from "../../components/product/SoldOutLabel"
 import type { OrderState } from "../order/Order"
 import { LabelMediumGray7Typography, LabelMediumGray9ypography, TitleMediumBoldGray9Typography } from "../../components/Typography"
 
@@ -20,8 +22,10 @@ function CartPage() {
   // 선택 상태는 이 화면에서만 쓰므로 로컬 상태. 배열 위치가 아니라 장바구니 줄 ID로 관리한다.
   // "선택 해제한 ID"를 저장해서, 새로 담긴 상품은 자동으로 선택된 상태가 된다.
   const [deselected, setDeselected] = useState<Set<string>>(() => new Set());
-  const isSelected = (id: string) => !deselected.has(id);
-  const selectedItems = data.filter((product) => isSelected(product.id));
+  // 품절 상품은 장바구니에 남겨 두되 선택할 수 없다 (금액·주문에서 빠짐). 삭제는 사용자가 직접 한다
+  const isSelected = (product: { id: string; productId: string }) =>
+    !deselected.has(product.id) && !isSoldOut(product.productId);
+  const selectedItems = data.filter(isSelected);
 
   // 선택된 상품을 토글하는 함수
   const toggleProduct = (id: string) => {
@@ -91,7 +95,8 @@ function CartPage() {
                 <CustomCheckbox
                   type="checkbox"
                   aria-label={`${product.productName} 선택`}
-                  checked={isSelected(product.id)}
+                  checked={isSelected(product)}
+                  disabled={isSoldOut(product.productId)}
                   onChange={() => toggleProduct(product.id)}
                 />
                 </Box>
@@ -109,7 +114,7 @@ function CartPage() {
                       <img
                         src={productImage(product.productId)}
                         alt={product.productName}
-                        style={{ width: "100px", height: "100px", objectFit: "cover" }}
+                        style={{ width: "100px", height: "100px", objectFit: "cover", opacity: isSoldOut(product.productId) ? 0.5 : 1 }}
                       />
                     </Box>
                     <Box 
@@ -128,7 +133,10 @@ function CartPage() {
                           <IconXblack aria-hidden="true" />
                         </button>
                       </Box>
-                      <TitleMediumBoldGray9Typography>{product.productName}</TitleMediumBoldGray9Typography>
+                      <TitleMediumBoldGray9Typography>
+                        {product.productName}
+                        {isSoldOut(product.productId) && <> <SoldOutLabel /></>}
+                      </TitleMediumBoldGray9Typography>
                       <Box sx={{fontSize: "12px", height: "20px", lineHeight: "20px", letterSpacing: "-0.25px", color: "#707070"}}>
                         <span style={{marginRight: "8px"}}>{product.option1}</span>
                         <span style={{fontSize: "14px", marginRight: "8px"}}>|</span>
@@ -149,6 +157,7 @@ function CartPage() {
                               height: "20px",
                               fontWeight: "200"}}
                             aria-label={`${product.productName} 수량 줄이기`}
+                            disabled={isSoldOut(product.productId)}
                             onClick={() => decreaseQuantity(product.id, product.count)}>
                                 <span
                                   style={{
@@ -166,6 +175,7 @@ function CartPage() {
                               value={product.count}
                               onCommit={(count) => setCount(product.id, count)}
                               label={`${product.productName} 수량`}
+                              disabled={isSoldOut(product.productId)}
                               style={{
                                 padding: "0",
                                 fontSize: "12px",
@@ -186,6 +196,7 @@ function CartPage() {
                               height: "20px",
                               fontWeight: "200"}}
                             aria-label={`${product.productName} 수량 늘리기`}
+                            disabled={isSoldOut(product.productId)}
                             onClick={() => increaseQuantity(product.id, product.count)}>
                                 <span
                                   style={{

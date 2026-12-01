@@ -59,3 +59,24 @@ it("상품 카드는 그 상품의 상세 주소로 링크한다", () => {
   )
   expect(screen.getByRole("link")).toHaveAttribute("href", "/shop/product/onerain-or-205")
 })
+
+it("품절 상품: 가격과 '품절' 표시, 장바구니·구매 버튼 비활성", () => {
+  renderAt("/shop/product/henredo-hrd-210")
+  expect(screen.getByRole("heading", { level: 1, name: "1인 모던 쇼파" })).toBeInTheDocument()
+  expect(screen.getByText("6,790,000원")).toBeInTheDocument()
+  expect(screen.getByText(/지금은 구매할 수 없어요/)).toBeInTheDocument()
+  expect(screen.getByRole("button", { name: "장바구니" })).toBeDisabled()
+  expect(screen.getByRole("button", { name: "품절" })).toBeDisabled()
+})
+
+it("품절 상품 카드에는 '품절' 표시, 아닌 상품에는 없음", () => {
+  render(
+    <LikesProvider>
+      <MemoryRouter>
+        <PreviewItem id={0} shopName="Henredo" modelName="[22s] HRD-210" productName="1인 모던 쇼파 " price={6790000} />
+        <PreviewItem id={1} shopName="One Rain" modelName="[3Color] OR-205" productName="원레인 4인용 소파" price={3230000} />
+      </MemoryRouter>
+    </LikesProvider>,
+  )
+  expect(screen.getAllByTestId("sold-out")).toHaveLength(1)
+})

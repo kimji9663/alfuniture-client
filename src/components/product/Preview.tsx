@@ -1,6 +1,7 @@
 import { CardMedia, IconButton, Link, Paper } from "@mui/material"
 import { Link as RouterLink } from "react-router-dom"
-import { productPathFor } from "../../data/products"
+import { findProduct, productPathFor } from "../../data/products"
+import SoldOutLabel from "./SoldOutLabel"
 import { Box } from "@mui/system"
 import React from "react"
 import { useLikes } from "../../store/likes"
@@ -36,6 +37,7 @@ const PreviewItem: React.FC<PreviewProps> = ({
 }: PreviewProps) => {
   // 이 상품의 상세 주소 (라우터 링크라 페이지 전체를 새로 불러오지 않음)
   const detailPath = productPathFor({ shopName, modelName, productName })
+  const soldOut = !!findProduct({ shopName, modelName, productName })?.soldOut
 
   // 찜 상태는 전역 스토어(src/store/likes.tsx)에서 읽는다 → 모든 화면에서 같은 값
   const { isLiked, toggleLike } = useLikes()
@@ -57,7 +59,8 @@ const PreviewItem: React.FC<PreviewProps> = ({
         alt="상품이미지"
         loading={priority ? "eager" : "lazy"}
         sx={{
-          aspectRatio: "1 / 1"
+          aspectRatio: "1 / 1",
+          opacity: soldOut ? 0.5 : 1,
         }}
       />
       <PreviewDetailBox>
@@ -80,9 +83,12 @@ const PreviewItem: React.FC<PreviewProps> = ({
           </Gray7Typography>
         </Box>
         <FlexSpaceBetweenCenterBox>
-          <BoldGray8Typography>
-            {Intl.NumberFormat().format(price)} 원
-          </BoldGray8Typography>
+          <Box sx={{ display: "flex", alignItems: "center", gap: "6px" }}>
+            <BoldGray8Typography>
+              {Intl.NumberFormat().format(price)} 원
+            </BoldGray8Typography>
+            {soldOut && <SoldOutLabel />}
+          </Box>
           <ColorPalette
             sx={{
               gridTemplateColumns: `repeat(${colors?.length}, 10px)`
