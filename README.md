@@ -22,7 +22,7 @@
 | 언어 | TypeScript 5.9 (`strict: true`, `target: ES2020`) — 이전 4.9.5 (`target: es5`) |
 | UI | React 18.2, MUI 5.14 (+ Emotion), Swiper 14 (2026-12-01 10에서 업그레이드) |
 | 라우팅 | react-router-dom 7.18 (`createBrowserRouter`, 2026-12-01 6.15에서 업그레이드) |
-| 배포 설정 | Netlify SPA 리다이렉트 (`public/_redirects`, `src/netlify.toml`) |
+| 배포 설정 | Netlify: `netlify.toml` (빌드 명령·`build/`·**Node 24 고정**, 2026-12-01), SPA 리다이렉트 `public/_redirects`. 예전 `src/netlify.toml`은 Netlify가 읽지 않는 위치라 삭제 |
 | 코드 스타일 | Prettier 3.0 (`.prettierrc.js`: 세미콜론 없음, 작은따옴표, 120자) |
 
 ```bash
