@@ -6,7 +6,10 @@ import { collectPageErrors } from "./helpers"
 // App.tsx 라우터에 등록된 모든 경로 (새 경로를 추가하면 자동으로 포함됨, 404용 "*"는 errors.spec.ts에서 따로)
 const routes = Array.from(
   new Set([...fs.readFileSync(path.join(__dirname, "../src/App.tsx"), "utf8").matchAll(/path:\s*"([^"]+)"/g)].map((m) => m[1])),
-).filter((r) => r.startsWith("/"))
+)
+  .filter((r) => r.startsWith("/"))
+  // 매개변수 경로는 예시 값으로 (예: /shop/product/:productId → 실제 상품 ID)
+  .map((r) => r.replace(":productId", "onerain-or-205"))
 
 test.describe("모든 경로 스모크", () => {
   test("경로 목록을 읽었다", () => {

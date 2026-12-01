@@ -6,6 +6,7 @@ import { onerainDetail } from "../../assets/images/brand"
 import { Link } from "react-router-dom";
 import NavigationBar from "../../components/NavigationBar"
 import { homeStylingProductData } from "../../data"
+import { productPathFor } from "../../data/products"
 import { ScrollToTop } from "../../components/ScrollToTop"
 import { TitleSmallGray9Typography, LabelMediumGray7Typography, LabelMediumGray8Typography } from "../../components/Typography"
 
@@ -64,7 +65,7 @@ const HomeStyling = () => {
     </Box>
     
       {selectedBrandData && (
-        <Link to={"/shop/product_view"}>
+        <Link to={productPathFor(selectedBrandData)}>
           <Box sx={{position:"fixed", bottom: "74px", backgroundColor: "rgba(255, 255, 255, 0.8)", width: "100%", maxWidth:"420px", p: 2, display: "flex", zIndex:2}}>
             <Box sx={{pr: 2, borderRight: "1px solid #666666", display: "flex"}}>
               <img src={selectedBrandData.imgsrc} alt="" style={{width: "100px", height: "100px", objectFit: "cover", zIndex:10, opacity: 1, }}/>

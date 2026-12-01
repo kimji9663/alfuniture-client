@@ -1,14 +1,12 @@
 import { Global } from "@emotion/react"
-import React, { useRef, useState } from "react"
-import { useNavigate } from "react-router-dom"
+import React, { useEffect, useRef, useState } from "react"
+import { useNavigate, useParams } from "react-router-dom"
 import { Tabs, Tab, Box, IconButton, Divider, Typography, ButtonGroup } from "@mui/material"
 import { NaviWrap } from "../../../components/navigationbar.styles"
 import { SecondaryButton, PrimaryButton } from "../../../styles/buttons.styles"
 import { ProductMainInfo, OrderButton, ProductViewTabs } from "./index.styles"
 import { IconLikeOff, IconLikeOn } from "../../../assets/images"
 import { BasicModal } from "../../../styles/modal.styles"
-import { sofa01 } from "../../../assets/images/product"
-import { alfdn } from "../../../assets/images/logo"
 import NoTitle from "../../../components/title/NoTitle"
 import DetailViewPanel from "./DetailViewPanel"
 import ReviewPanel from "./ReviewPanel"
@@ -19,23 +17,8 @@ import { NewCartItem, useCart } from "../../../store/cart"
 import type { OrderState } from "../../order/Order"
 import { won } from "../../../utils/pricing"
 import { useLikes } from "../../../store/likes"
-
-// 이 화면이 보여 주는 상품 (상품 ID 라우팅·API 연동 전까지 고정)
-const product = {
-  productId: "camelfton",
-  shopName: "ALFDN",
-  modelName: "",
-  productName: "카멜프튼",
-  price: 1594500,
-  deliveryCharge: 0, // 배송비 및 관부가세 포함 가격
-}
-
-const brandData = {
-  name: "ALFDN",
-  description: "알프든",
-  image: alfdn, 
-  isLiked: true, 
-};
+import { Product, brandInfo, getProduct } from "../../../data/products"
+import NotFound from "../../NotFound"
 
 
 const globalStyle = {
@@ -90,8 +73,28 @@ const ViewTabPanel = (props: TabPanelProps) => {
   )
 }
 
-const ProductView = () => {
+/** 상품 상세 본문: 카탈로그 상품(item)을 그린다 */
+const ProductDetail = ({ item }: { item: Product }) => {
   const navigate = useNavigate()
+  // 장바구니·주문에 넘길 상품 정보
+  const product = {
+    productId: item.id,
+    shopName: item.shopName,
+    modelName: item.modelName,
+    productName: item.productName,
+    price: item.price,
+    deliveryCharge: item.deliveryCharge,
+  }
+  // 목업에 가격이 없는 상품은 "가격 미정"으로 보여 주고 구매를 막는다
+  const purchasable = item.price > 0
+  const brandData = { ...brandInfo(item.shopName), isLiked: false }
+
+  useEffect(() => {
+    document.title = `${item.productName} | Alfuniture`
+    return () => {
+      document.title = "Alfuniture"
+    }
+  }, [item.productName])
   const [tabValue, setTabValue] = useState(0)
   const { isLiked, toggleLike } = useLikes()
   const isLike = isLiked(product)
@@ -147,7 +150,7 @@ const ProductView = () => {
   }
 
   const handleClickLike = (event: React.MouseEvent) => {
-    toggleLike({ ...product, colors: ["#494A4C", "#192552", "#D67531"] })
+    toggleLike({ ...product, colors: item.colors })
   }
 
   const handleViewTab = (event:React.SyntheticEvent, newValue: number) => {
@@ -179,14 +182,14 @@ const ProductView = () => {
       <Global styles={globalStyle} />
       <NoTitle/>
       <Box ref={contentRef} sx={{ height: "calc(100vh - 74px)", overflow: "auto" }}>
-        {/* LCP 요소: 우선 로드 + 원본 비율(360x458)로 자리를 미리 잡아 레이아웃 밀림 방지 */}
-        <Box sx={{ "& > img": { width: "100%", height: "auto" } }}>
-          <img src={sofa01} alt="소파" width={360} height={458} {...{ fetchpriority: "high" }} />
+        {/* LCP 요소: 우선 로드. 상품마다 원본 크기가 달라 360:458 비율 상자에 채워 레이아웃 밀림 방지 */}
+        <Box sx={{ "& > img": { width: "100%", height: "auto", aspectRatio: "360 / 458", objectFit: "cover", display: "block" } }}>
+          <img src={item.imgsrc} alt={item.productName} width={360} height={458} {...{ fetchpriority: "high" }} />
         </Box>
         <Box sx={{ p: 2 }}>
           <ProductMainInfo>
             <Box className="product_brand">
-              <Typography className="brand_name">ALFDN</Typography>
+              <Typography className="brand_name">{item.shopName}</Typography>
               <IconButton aria-label="좋아요" aria-pressed={!!isLike}
                 onClick={handleClickLike}
               >
@@ -194,17 +197,28 @@ const ProductView = () => {
               </IconButton>
             </Box>
             <Box className="product_title">
-              <Typography>카멜프튼</Typography>
-              <Box className="color_info">
-                <Box component="span" className="text">3 COLOR</Box>
-                <Box component="span" className="color" sx={{ backgroundColor: "#494A4C" }}></Box>
-                <Box component="span" className="color" sx={{ backgroundColor: "#192552" }}></Box>
-                <Box component="span" className="color" sx={{ backgroundColor: "#D67531" }}></Box>
-              </Box>
+              <Typography component="h1">{item.productName}</Typography>
+              {item.colors.length > 0 && (
+                <Box className="color_info" aria-label={`${item.colors.length}가지 색상`}>
+                  <Box component="span" className="text">{item.colors.length} COLOR</Box>
+                  {item.colors.map((c) => (
+                    <Box key={c} component="span" className="color" sx={{ backgroundColor: c }}></Box>
+                  ))}
+                </Box>
+              )}
             </Box>
             <Box className="product_price">
-              <span className="price">{won(product.price)}</span>
-              <span className="fee">배송비 및 관부가세 포함</span>
+              {purchasable ? (
+                <>
+                  <span className="price">{won(product.price)}</span>
+                  <span className="fee">배송비 및 관부가세 포함</span>
+                </>
+              ) : (
+                <>
+                  <span className="price">가격 미정</span>
+                  <span className="fee">가격이 정해지면 구매할 수 있어요</span>
+                </>
+              )}
             </Box>
 
             <Divider sx={{ my: 3 }} />
@@ -267,8 +281,8 @@ const ProductView = () => {
       />
 
       <NaviWrap className="pair" sx={{ zIndex: 2 }}>
-        <SecondaryButton onClick={goToCart}>장바구니</SecondaryButton>
-        <PrimaryButton onClick={goToOrder}>구매하기</PrimaryButton>
+        <SecondaryButton onClick={goToCart} disabled={!purchasable}>장바구니</SecondaryButton>
+        <PrimaryButton onClick={goToOrder} disabled={!purchasable}>구매하기</PrimaryButton>
       </NaviWrap>
       
       <BasicModal open={modalOpen} onClose={handleClose}>
@@ -304,4 +318,15 @@ const ProductView = () => {
     </>
   )
 }
+/**
+ * 상품 상세 경로: /shop/product/:productId
+ * 카탈로그에 없는 ID면 404. 상품이 바뀌면 key로 다시 마운트해 옵션·모달 상태를 새로 시작한다.
+ */
+const ProductView = () => {
+  const { productId } = useParams()
+  const item = getProduct(productId)
+  if (!item) return <NotFound />
+  return <ProductDetail key={item.id} item={item} />
+}
+
 export default ProductView

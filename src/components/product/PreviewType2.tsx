@@ -1,4 +1,6 @@
 import { CardMedia, Link, Paper } from "@mui/material"
+import { Link as RouterLink } from "react-router-dom"
+import { productPathFor } from "../../data/products"
 import { Box } from "@mui/system"
 import React from "react"
 import { FlexSpaceBetweenCenterBox } from "../Box"
@@ -28,11 +30,13 @@ const PreviewItem: React.FC<PreviewProps> = ({
   price,
   colors
 }: PreviewProps) => {
+  // 이 상품의 상세 주소 (라우터 링크라 페이지 전체를 새로 불러오지 않음)
+  const detailPath = productPathFor({ shopName, modelName, productName })
 
 
   return (
     <Paper elevation={0} square>
-      <Link href="/shop/product_view" underline="none">
+      <Link component={RouterLink} to={detailPath} underline="none">
       <CardMedia
         component="img"
         image={imgsrc}

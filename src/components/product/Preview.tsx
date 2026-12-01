@@ -1,4 +1,6 @@
 import { CardMedia, IconButton, Link, Paper } from "@mui/material"
+import { Link as RouterLink } from "react-router-dom"
+import { productPathFor } from "../../data/products"
 import { Box } from "@mui/system"
 import React from "react"
 import { useLikes } from "../../store/likes"
@@ -32,6 +34,8 @@ const PreviewItem: React.FC<PreviewProps> = ({
   colors,
   priority = false,
 }: PreviewProps) => {
+  // 이 상품의 상세 주소 (라우터 링크라 페이지 전체를 새로 불러오지 않음)
+  const detailPath = productPathFor({ shopName, modelName, productName })
 
   // 찜 상태는 전역 스토어(src/store/likes.tsx)에서 읽는다 → 모든 화면에서 같은 값
   const { isLiked, toggleLike } = useLikes()
@@ -45,7 +49,7 @@ const PreviewItem: React.FC<PreviewProps> = ({
 
   return (
     <Paper elevation={0} square>
-      <Link href="/shop/product_view" underline="none">
+      <Link component={RouterLink} to={detailPath} underline="none">
       <CardMedia
         component="img"
         image={imgsrc}
