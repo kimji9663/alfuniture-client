@@ -78,3 +78,8 @@ it("장바구니에서 넘어온 One Rain + ALFDEN 주문: ONERAIN 쿠폰은 One
   expect(screen.getByText(/ONERAIN 10% -323,000원/)).toBeInTheDocument()
   expect(payButton()).toHaveTextContent("3,307,000원 결제하기")
 })
+
+it("품절 상품은 주문서에 나오지 않는다 (바로 구매로 넘어와도)", () => {
+  renderOrder({ source: "buyNow", item: { ...camelfton, productId: "henredo-hrd-210", shopName: "Henredo", productName: "1인 모던 쇼파", price: 6790000 } })
+  expect(screen.getByText("주문할 상품이 없습니다.")).toBeInTheDocument()
+})

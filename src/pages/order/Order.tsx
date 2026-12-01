@@ -14,6 +14,7 @@ import CouponSelector, { findCoupon } from "./CouponSelector"
 import NoData from "../../components/NoData"
 import { CartItem, NewCartItem, productImage, useCart } from "../../store/cart"
 import { DeliveryType, orderAmounts, won } from "../../utils/pricing"
+import { isSoldOut } from "../../data/products"
 import { OrderCompleteState, createOrderNo } from "./OrderComplete"
 
 /**
@@ -34,12 +35,14 @@ const Order = () => {
   const { items: cartItems, removeItem } = useCart()
 
   // 주문할 상품: 장바구니에서 고른 줄, 또는 바로 구매 상품
-  const lines: OrderLine[] =
+  // 품절 상품은 빼낸다 (장바구니·상세에서 막지만, 주문서에 머무는 동안 품절될 수도 있다)
+  const lines: OrderLine[] = (
     orderState?.source === "buyNow"
       ? [{ ...orderState.item, id: "buy-now", count: orderState.item.count ?? 1 }]
       : orderState?.source === "cart"
         ? cartItems.filter((item) => orderState.ids.includes(item.id))
         : []
+  ).filter((line) => !isSoldOut(line.productId))
   // 입력한 모든 정보 저장
   const [orderData, setOrderData] = useState({
     recipient: "",

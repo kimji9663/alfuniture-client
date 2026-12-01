@@ -36,6 +36,8 @@ export interface Product {
   filters?: ProductFilterAttributes
   /** 장바구니 예상 배송비 */
   deliveryCharge: number
+  /** 품절 (담기·구매 불가) */
+  soldOut: boolean
 }
 
 type ProductTarget = { shopName: string; modelName: string; productName: string }
@@ -48,12 +50,18 @@ const brandSlug = (shopName: string) => normalizeBrand(shopName.split(" - ")[0])
 const modelSlug = (modelName: string) =>
   modelName.replace(/\[[^\]]*\]/g, "").trim().toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "")
 
+/**
+ * 품절 상품 (목업 데이터에 재고 필드가 없어 여기서 지정. 백엔드 연동 때 상품 데이터의 값으로 바꾼다)
+ * 찜 목록 예시 상품 1개(1인 모던 쇼파)와 상품 목록 상품 1개(HC 아트 우든체어). 장바구니 예시 상품(camelpia, morning-desk)은 넣지 않는다
+ */
+export const SOLD_OUT_IDS: ReadonlySet<string> = new Set(["henredo-hrd-210", "hcart-hca-309"])
+
 /** 상품 상세·장바구니 예시에만 있던 상품 (ID를 고정해 기존 장바구니 저장값과 호환) */
 const FIXED: Product[] = [
   { id: "camelfton", key: "", shopName: "ALFDN", modelName: "", productName: "카멜프튼", price: 1594500, imgsrc: sofa01, colors: ["#494A4C", "#192552", "#D67531"], category: "소파", deliveryCharge: 0 },
   { id: "camelpia", key: "", shopName: "ALFDEN", modelName: "[23Series] AD-388", productName: "카멜피아", price: 240000, imgsrc: sofa01, colors: [], category: "소파", deliveryCharge: 100000 },
   { id: "morning-desk", key: "", shopName: "ALFDEN", modelName: "[23Series] AD-388", productName: "모닝 데스크", price: 300000, imgsrc: table01, colors: [], category: "테이블", deliveryCharge: 0 },
-].map((p) => ({ ...p, key: productKey(p) }))
+].map((p) => ({ ...p, key: productKey(p), soldOut: false }))
 
 /** 목업 배열 (이 순서대로 ID를 붙인다. 순서를 바꾸면 ID가 바뀔 수 있음) */
 const SOURCES: any[][] = [
@@ -92,10 +100,11 @@ function buildCatalog(): Product[] {
         category: raw.name,
         filters: raw.filters,
         deliveryCharge: 0,
+        soldOut: false,
       })
     }
   }
-  return Array.from(byKey.values())
+  return Array.from(byKey.values()).map((p) => (SOLD_OUT_IDS.has(p.id) ? { ...p, soldOut: true } : p))
 }
 
 export const PRODUCTS: Product[] = buildCatalog()
@@ -105,6 +114,8 @@ const BY_KEY = new Map(PRODUCTS.map((p) => [p.key, p]))
 export const getProduct = (id: string | undefined | null) => (id ? BY_ID.get(id) : undefined)
 export const findProductByKey = (key: string) => BY_KEY.get(key)
 export const findProduct = (p: ProductTarget) => BY_KEY.get(productKey(p))
+/** 품절 여부 (카탈로그에 없는 상품은 품절 아님) */
+export const isSoldOut = (id: string | undefined | null) => !!getProduct(id)?.soldOut
 
 /** 상품 상세 주소 */
 export const productPath = (id: string) => `/shop/product/${encodeURIComponent(id)}`

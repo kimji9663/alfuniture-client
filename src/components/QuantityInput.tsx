@@ -8,6 +8,8 @@ interface QuantityInputProps {
   /** 접근성 이름 (예: "카멜피아 수량") */
   label: string
   style?: React.CSSProperties
+  /** 수량을 바꿀 수 없음 (품절 등) */
+  disabled?: boolean
 }
 
 /**
@@ -17,7 +19,7 @@ interface QuantityInputProps {
  * - 빈 칸·숫자가 아닌 값이면 원래 수량으로 되돌린다
  * - Escape: 입력 취소
  */
-const QuantityInput: React.FC<QuantityInputProps> = ({ value, onCommit, label, style }) => {
+const QuantityInput: React.FC<QuantityInputProps> = ({ value, onCommit, label, style, disabled }) => {
   const [draft, setDraft] = useState(String(value))
   // Escape로 취소한 직후의 blur에서는 확정하지 않는다 (setDraft가 반영되기 전에 blur가 먼저 실행됨)
   const cancelled = useRef(false)
@@ -50,6 +52,7 @@ const QuantityInput: React.FC<QuantityInputProps> = ({ value, onCommit, label, s
       pattern="[0-9]*"
       maxLength={2}
       aria-label={label}
+      disabled={disabled}
       title={`1~${MAX_COUNT}`}
       value={draft}
       onChange={(e) => setDraft(e.target.value.replace(/[^0-9]/g, ""))}

@@ -1,4 +1,4 @@
-import { PRODUCTS, brandInfo, findProduct, getProduct, productPath, productPathFor } from "./products"
+import { PRODUCTS, SOLD_OUT_IDS, brandInfo, findProduct, getProduct, isSoldOut, productPath, productPathFor } from "./products"
 import { shopProductData, likeProductData, rankingProductData } from "./index"
 
 describe("상품 카탈로그", () => {
@@ -68,5 +68,29 @@ describe("brandInfo", () => {
   })
   it("로고가 없는 브랜드는 이미지 없이", () => {
     expect(brandInfo("Henredo")).toEqual({ name: "Henredo", description: "", image: "" })
+  })
+})
+
+describe("품절", () => {
+  it("품절 ID는 모두 카탈로그에 있고, 가격이 있는 상품이다", () => {
+    for (const id of Array.from(SOLD_OUT_IDS)) {
+      expect(getProduct(id)?.soldOut).toBe(true)
+      expect(getProduct(id)!.price).toBeGreaterThan(0)
+    }
+    expect(PRODUCTS.filter((p) => p.soldOut).map((p) => p.id).sort()).toEqual(Array.from(SOLD_OUT_IDS).sort())
+  })
+  it("찜 목록 예시와 상품 목록에 품절 상품이 하나 이상 있다 ('품절 제외' 확인용)", () => {
+    expect(likeProductData.some((p) => findProduct(p)?.soldOut)).toBe(true)
+    expect(shopProductData.some((p) => findProduct(p)?.soldOut)).toBe(true)
+  })
+  it("장바구니 예시 상품은 품절이 아니다", () => {
+    expect(isSoldOut("camelpia")).toBe(false)
+    expect(isSoldOut("morning-desk")).toBe(false)
+    expect(isSoldOut("camelfton")).toBe(false)
+  })
+  it("isSoldOut: 없는 ID는 품절 아님", () => {
+    expect(isSoldOut("henredo-hrd-210")).toBe(true)
+    expect(isSoldOut("nope")).toBe(false)
+    expect(isSoldOut(undefined)).toBe(false)
   })
 })

@@ -1,6 +1,7 @@
 import { CardMedia, Link, Paper } from "@mui/material"
 import { Link as RouterLink } from "react-router-dom"
-import { productPathFor } from "../../data/products"
+import { findProduct, productPathFor } from "../../data/products"
+import SoldOutLabel from "./SoldOutLabel"
 import { Box } from "@mui/system"
 import React from "react"
 import { FlexSpaceBetweenCenterBox } from "../Box"
@@ -32,6 +33,7 @@ const PreviewItem: React.FC<PreviewProps> = ({
 }: PreviewProps) => {
   // 이 상품의 상세 주소 (라우터 링크라 페이지 전체를 새로 불러오지 않음)
   const detailPath = productPathFor({ shopName, modelName, productName })
+  const soldOut = !!findProduct({ shopName, modelName, productName })?.soldOut
 
 
   return (
@@ -44,7 +46,8 @@ const PreviewItem: React.FC<PreviewProps> = ({
         alt="상품이미지"
         loading="lazy"
         sx={{
-          aspectRatio: "1 / 1.2"
+          aspectRatio: "1 / 1.2",
+          opacity: soldOut ? 0.5 : 1,
         }}
       />
       <PreviewDetailBox>
@@ -65,7 +68,7 @@ const PreviewItem: React.FC<PreviewProps> = ({
           <BoldGray8Typography sx={{fontSize:"10px"}}>
             {Intl.NumberFormat().format(price)} 원
           </BoldGray8Typography>
-          
+          {soldOut && <SoldOutLabel />}
         </FlexSpaceBetweenCenterBox>
       </PreviewDetailBox>
       </Link>
