@@ -52,7 +52,7 @@ const WriteQna = () => {
   }
 
   const handleRemovePhoto = (url: string) => () => {
-    let removePhoto = userPhoto.filter((el) => el !== url)
+    const removePhoto = userPhoto.filter((el) => el !== url)
     setUserPhoto(removePhoto)
   }
 
