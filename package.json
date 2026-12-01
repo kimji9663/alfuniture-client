@@ -26,6 +26,8 @@
     "optimize-images": "node scripts/optimize-images.js",
     "test:e2e": "npm run build && playwright test",
     "e2e": "playwright test",
+    "test:visual": "npm run build && playwright test -c playwright.visual.config.ts",
+    "test:visual:update": "npm run build && playwright test -c playwright.visual.config.ts --update-snapshots",
     "clean-svg-ids": "node scripts/clean-svg-ids.js",
     "compress-videos": "node scripts/compress-videos.js"
   },
