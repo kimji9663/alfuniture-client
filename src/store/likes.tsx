@@ -1,10 +1,6 @@
 import React, { createContext, useContext, useEffect, useMemo, useReducer } from "react"
-import {
-  likeProductData, shopProductData, homeBrandProductData, recentlyProductData, rankingProductData,
-  brandShopPanelProductData, brandStoryData, editorPickData, monthlyPostData, styleBrandProductData,
-  homeStylingProductData,
-} from "../data"
-import { sofa01 } from "../assets/images/product"
+import { likeProductData } from "../data"
+import { findProductByKey, productKey as catalogProductKey } from "../data/products"
 
 /**
  * 상품 찜(좋아요) 전역 상태 (Context + useReducer)
@@ -28,28 +24,15 @@ export interface LikedProduct extends LikeTarget {
   likedAt: number
 }
 
-export const productKey = (p: Pick<LikeTarget, "shopName" | "modelName" | "productName">) =>
-  [p.shopName, p.modelName, p.productName].map((s) => (s ?? "").trim()).join("|")
+/** 상품 키 "브랜드|모델명|상품명" (상품 카탈로그와 같은 규칙) */
+export const productKey = (p: Pick<LikeTarget, "shopName" | "modelName" | "productName">) => catalogProductKey(p)
 
-/** 상품 키 → 이미지·카테고리 (목업 데이터 전체에서 모음. 백엔드 연동 전 임시) */
-type CatalogEntry = { imgsrc: string; category?: string }
-const CATALOG = new Map<string, CatalogEntry>()
-const SOURCES: any[][] = [
-  likeProductData, shopProductData, homeBrandProductData, recentlyProductData, rankingProductData,
-  brandShopPanelProductData, brandStoryData, editorPickData, monthlyPostData, styleBrandProductData,
-  homeStylingProductData,
-]
-for (const list of SOURCES) {
-  for (const p of list) {
-    if (!p?.productName || !p?.imgsrc) continue
-    const key = productKey(p)
-    if (!CATALOG.has(key)) CATALOG.set(key, { imgsrc: p.imgsrc, category: p.name })
-  }
+/** 상품 키 → 이미지·카테고리·상세 ID (상품 카탈로그 src/data/products.ts) */
+type CatalogEntry = { imgsrc: string; category?: string; id: string }
+export const catalogEntry = (key: string): CatalogEntry | undefined => {
+  const p = findProductByKey(key)
+  return p ? { imgsrc: p.imgsrc, category: p.category, id: p.id } : undefined
 }
-// 상품 상세 화면의 상품 (ProductView의 product 상수와 같은 값)
-CATALOG.set(productKey({ shopName: "ALFDN", modelName: "", productName: "카멜프튼" }), { imgsrc: sofa01, category: "소파" })
-
-export const catalogEntry = (key: string): CatalogEntry | undefined => CATALOG.get(key)
 
 /** 처음 방문했을 때 찜 목록 (기존 likeProductData와 같은 상품, 배열 순서 = 최근 찜한 순) */
 const SEED_TIME = Date.UTC(2023, 11, 1)

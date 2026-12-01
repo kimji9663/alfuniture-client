@@ -1,11 +1,11 @@
 import React, { createContext, useContext, useEffect, useMemo, useReducer } from "react"
-import { sofa01, table01 } from "../assets/images/product"
+import { getProduct } from "../data/products"
 
 /**
  * 장바구니 전역 상태 (Context + useReducer)
  * - 앱 어디서나 useCart()로 읽고 바꾼다.
  * - localStorage에 저장해서 새로 고침·페이지 이동 후에도 유지한다. 다른 탭과도 동기화한다.
- * - 이미지 URL은 빌드마다 해시가 바뀔 수 있어 저장하지 않고, productId로 PRODUCT_IMAGES에서 찾는다.
+ * - 이미지 URL은 빌드마다 해시가 바뀔 수 있어 저장하지 않고, productId로 상품 카탈로그(src/data/products.ts)에서 찾는다.
  */
 
 export interface CartItem {
@@ -25,13 +25,8 @@ export interface CartItem {
 
 export type NewCartItem = Omit<CartItem, "id" | "count"> & { count?: number }
 
-/** 장바구니에 담을 수 있는 상품의 이미지 (백엔드 연동 전 임시 카탈로그) */
-const PRODUCT_IMAGES: Record<string, string> = {
-  camelpia: sofa01,
-  "morning-desk": table01,
-  camelfton: sofa01,
-}
-export const productImage = (productId: string) => PRODUCT_IMAGES[productId] ?? ""
+/** 상품 이미지 (카탈로그에 없으면 빈 문자열) */
+export const productImage = (productId: string) => getProduct(productId)?.imgsrc ?? ""
 
 export const lineId = (item: Pick<CartItem, "productId" | "option1" | "option2">) =>
   [item.productId, item.option1, item.option2 ?? ""].join("|")

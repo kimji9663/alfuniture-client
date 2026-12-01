@@ -1,4 +1,4 @@
-import { createBrowserRouter, RouterProvider } from "react-router-dom"
+import { createBrowserRouter, Navigate, RouterProvider } from "react-router-dom"
 import type { ComponentType } from "react"
 import Layout from "./components/Layout"
 import { CartProvider } from "./store/cart"
@@ -90,8 +90,14 @@ const router = createBrowserRouter([
         ]
       },
       {
-        path: "/shop/product_view",
+        // 상품 상세: 상품 ID(slug)로 (src/data/products.ts)
+        path: "/shop/product/:productId",
         lazy: page(() => import("./pages/shop/ProductView")),
+      },
+      {
+        // 예전 주소 (상품 ID가 없던 시절 항상 카멜프튼) → 새 주소로
+        path: "/shop/product_view",
+        element: <Navigate to="/shop/product/camelfton" replace />,
       },
       {
         path: "/shop/shop_all",

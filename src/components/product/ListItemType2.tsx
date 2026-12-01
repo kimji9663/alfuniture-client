@@ -1,4 +1,6 @@
 import { Box, Link,Typography } from "@mui/material"
+import { Link as RouterLink } from "react-router-dom"
+import { productPathFor } from "../../data/products"
 import { FlexAlignItemsCenterBox, GridBox } from "../Box"
 import { BoldGray9Typography, Gray7Typography } from "../Typography"
 
@@ -23,6 +25,8 @@ const ListItemType2: React.FC<PreviewProps> = ({
   modelName,
   productName,
 }: PreviewProps) => {
+  // 이 상품의 상세 주소 (라우터 링크라 페이지 전체를 새로 불러오지 않음)
+  const detailPath = productPathFor({ shopName, modelName, productName })
   
   return (
     <>
@@ -33,7 +37,7 @@ const ListItemType2: React.FC<PreviewProps> = ({
             borderTop: "1px solid #DADADA",
           }}
         >
-          <Link href="/shop/product_view" underline="none">
+          <Link component={RouterLink} to={detailPath} underline="none">
             <ListImageBoxType2>
               <img
                 src={imgsrc}
@@ -49,7 +53,7 @@ const ListItemType2: React.FC<PreviewProps> = ({
           </Link>
           <FlexAlignItemsCenterBox>
             <ListDetailBoxType2>
-              <Link href="/shop/product_view" underline="none">
+              <Link component={RouterLink} to={detailPath} underline="none">
                 <Box>
                   <Box sx={{mb:"5px"}}>
                     <BoldGray9Typography>

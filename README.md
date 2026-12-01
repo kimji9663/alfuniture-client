@@ -29,7 +29,7 @@
 npm ci          # package-lock.json 기준 설치
 npm start       # 개발 서버 http://localhost:3000
 npm run build   # build/ 에 프로덕션 빌드
-npm test        # Jest 110개 (단위·화면 테스트, docs/IMPROVEMENTS.md 11번)
+npm test        # Jest 128개 (단위·화면 테스트, docs/IMPROVEMENTS.md 11번)
 npm run optimize-images   # 이미지 추가·교체 시: assets-original/images → src/assets/images 에 WebP 생성
 npm run compress-videos -- <원본 폴더>   # 영상 추가·교체 시: 720p H.264 압축 + 포스터 (public/videos)
 npm run clean-svg-ids     # SVG 아이콘 추가 시: 쓰이지 않는 id 제거 (인라인 아이콘 id 중복 방지)
@@ -53,6 +53,7 @@ public/
 src/
   App.tsx               라우터 정의 (약 35개 경로, 모두 Layout 하위)
   data/index.tsx        목업 데이터 (1,759줄, 상품·브랜드·리뷰 등)
+  data/products.ts      상품 카탈로그 (54개, 상품 ID → /shop/product/:productId, 2026-11-25)
   assets/images/        이미지 193개 (44MB) → 2026-11-24 WebP로 변환해 1.5MB (아래 참고)
   components/           공통 컴포넌트 (Box, Typography, Tabs, NavigationBar, title/*, product/*)
   pages/

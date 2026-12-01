@@ -18,7 +18,7 @@ export const ProductMainInfo = styled(Box)(() => ({
     display: "flex", 
     alignItems: "center",
   },
-  "& > .product_title > p": {
+  "& > .product_title > p, & > .product_title > h1": {
     color: "#333",
     fontWeight: "bold",
   },
