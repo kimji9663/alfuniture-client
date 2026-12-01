@@ -12,6 +12,7 @@ import { Swiper, SwiperSlide } from "swiper/react"
 import { styleBannerData } from "../../data"
 import { ScrollToTop } from "../../components/ScrollToTop"
 import { TitleSmallTypography, HeadlineExtraLargeGray9Typography, TitleSmallGray8Typography } from "../../components/Typography"
+import { palette, font } from "../../styles/tokens"
 
 const brandCollectionSettings:ISwiperProps = {
   loop: true,
@@ -30,7 +31,7 @@ const Style = () => {
     <Box sx={{height: "calc(100vh - 74px)"}}>
       <LogoTitle/>
       {/* 첫번째 섹션 */}
-      <Box sx={{pt:"57px", borderTop: "1px solid #EEEEEE", pb:3}}>
+      <Box sx={{pt:"57px", borderTop: `1px solid ${palette.gray200}`, pb:3}}>
         <Swiper {...brandCollectionSettings} style={{ marginLeft: "16px", marginRight: "16px" }}>
           {styleBannerData.map((item, index) => (
             <SwiperSlide key={index}>
@@ -42,7 +43,7 @@ const Style = () => {
                         <Box sx={{ width: "243px", height: "361px", overflow: "hidden", position: "relative" }}>
                           <img src={item.img} alt="" style={{ width: "100%" }} />
                           {item.newItem && ( 
-                            <Box sx={{ px: 2, py: 1, position: "absolute", bottom: 0, right: 0, color: "#FFFFFF", backgroundColor: "#242223" }}>
+                            <Box sx={{ px: 2, py: 1, position: "absolute", bottom: 0, right: 0, color: palette.white, backgroundColor: palette.ink }}>
                               <TitleSmallTypography sx={{lineHeight: "17px"}}>NEW</TitleSmallTypography>
                             </Box>
                           )}
@@ -58,7 +59,7 @@ const Style = () => {
                         <Box sx={{ width: "243px", height: "361px", overflow: "hidden", position: "relative" }}>
                           <img src={item.img} alt="" style={{ width: "100%" }} />
                           {item.newItem && ( 
-                            <Box sx={{ px: 2, py: 1, position: "absolute", bottom: 0, right: 0, color: "#FFFFFF", backgroundColor: "#242223" }}>
+                            <Box sx={{ px: 2, py: 1, position: "absolute", bottom: 0, right: 0, color: palette.white, backgroundColor: palette.ink }}>
                               <TitleSmallTypography sx={{lineHeight: "17px"}}>NEW</TitleSmallTypography>
                             </Box>
                           )}
@@ -89,8 +90,8 @@ const Style = () => {
         <Box sx={{ 
             borderBottom: 1, 
             borderColor: "divider",
-            ".MuiTab-root.Mui-selected": { color: "#333", fontWeight: "700" },
-            ".MuiTabs-indicator": { height: "1px", backgroundColor: "#333" },
+            ".MuiTab-root.Mui-selected": { color: palette.gray900, fontWeight: font.weight.bold },
+            ".MuiTabs-indicator": { height: "1px", backgroundColor: palette.gray900 },
           }}>
             <Tabs 
               value={tabValue}

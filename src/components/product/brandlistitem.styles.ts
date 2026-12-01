@@ -1,12 +1,13 @@
 import styled from "@emotion/styled"
 import { Box } from "@mui/material"
 import { GridBox } from "../Box"
+import { palette, font } from "../../styles/tokens"
 
 export const BrandContainer = styled(GridBox)(() => ({
   gridTemplateColumns: "fit-content(100%) auto",
-  borderTop: "1px solid #DADADA",
+  borderTop: `1px solid ${palette.gray300}`,
   "&:last-child": {
-    borderBottom: "1px solid #DADADA"
+    borderBottom: `1px solid ${palette.gray300}`
   }
 }))
 
@@ -14,7 +15,7 @@ export const BrandImageBox = styled(Box)(() => ({
   position: "relative",
   padding: "1rem 1rem 0 0",
   marginBottom: "1rem",
-  borderRight: "1px solid #DADADA",
+  borderRight: `1px solid ${palette.gray300}`,
   "& img": {
     aspectRatio: "10 / 10",
     width: "5rem",
@@ -25,9 +26,9 @@ export const BrandImageBox = styled(Box)(() => ({
     bottom: 0,
     width: "1.5rem",
     height: "1.5rem",
-    backgroundColor: "#000",
-    color: "#fff",
-    fontSize: "14px",
+    backgroundColor: palette.black,
+    color: palette.white,
+    fontSize: font.size.titleSmall,
     lineHeight: "16.8px"
   }
 }))

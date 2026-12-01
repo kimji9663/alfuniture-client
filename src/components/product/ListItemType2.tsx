@@ -5,6 +5,7 @@ import { FlexAlignItemsCenterBox, GridBox } from "../Box"
 import { BoldGray9Typography, Gray7Typography } from "../Typography"
 
 import { ListDetailBoxType2, ListImageBoxType2 } from "./preview.styles"
+import { palette, font } from "../../styles/tokens"
 
 export interface PreviewProps {
   id?: number;
@@ -34,7 +35,7 @@ const ListItemType2: React.FC<PreviewProps> = ({
         <GridBox
           sx={{
             gridTemplateColumns: "96px auto",
-            borderTop: "1px solid #DADADA",
+            borderTop: `1px solid ${palette.gray300}`,
           }}
         >
           <Link component={RouterLink} to={detailPath} underline="none">
@@ -45,8 +46,8 @@ const ListItemType2: React.FC<PreviewProps> = ({
                 loading="lazy"
               />
               {rank !== undefined && (
-                <Box sx={{width:"24px", height: "24px", backgroundColor: "#242223", color:"white", position:"absolute", left:0, bottom:0, display:"flex", alignItems:"center", justifyContent:"center"}}>
-                  <Typography sx={{ fontSize: 14, fontWeight: "700" }}>{rank}</Typography>
+                <Box sx={{width:"24px", height: "24px", backgroundColor: palette.ink, color:palette.white, position:"absolute", left:0, bottom:0, display:"flex", alignItems:"center", justifyContent:"center"}}>
+                  <Typography sx={{ fontSize: font.size.titleSmall, fontWeight: font.weight.bold }}>{rank}</Typography>
                 </Box>
               )}
             </ListImageBoxType2>

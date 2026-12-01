@@ -1,5 +1,6 @@
 import { styled } from "@mui/material/styles"
 import { Box } from "@mui/material"
+import { palette, font } from "../styles/tokens"
 
 export const NaviWrap = styled(Box)(() => ({
   display: "flex",
@@ -18,22 +19,22 @@ export const NaviWrap = styled(Box)(() => ({
     justifyContent: "center",
     borderRadius: 0,
     textAlign: "center",
-    fontSize: "1rem",
+    fontSize: font.size.titleMedium,
   },
 
   "&.navi > a": {
     flex: "1 1 20%",
-    backgroundColor: "#000",
-    color: "#999",
+    backgroundColor: palette.black,
+    color: palette.nearGray.x999999,
     fontSize: ".6rem",
   },  
   "&.navi > a svg": {
     marginBottom: "4px",
-    color: "#999",
+    color: palette.nearGray.x999999,
   },
 
   "&.navi > a.active, &.navi > a.active svg": {
-    color: "#fff",
+    color: palette.white,
   },
 
   "&.pair > button": {

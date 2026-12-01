@@ -1,5 +1,6 @@
 import { FormControl} from "@mui/material"
 import { styled, useTheme } from "@mui/material/styles"
+import { palette, font } from "./tokens"
 
 export const RectCheckbox = styled(FormControl)(() => ({
   "& input": {
@@ -7,14 +8,14 @@ export const RectCheckbox = styled(FormControl)(() => ({
   },
   "& label": {
     padding: "6px 16px",
-    border: "1px solid #DADADA",
-    fontSize: "0.875rem",
-    color: "#707070",
+    border: `1px solid ${palette.gray300}`,
+    fontSize: font.size.titleSmall,
+    color: palette.gray700,
   },
   "& input:checked + label": {
-    border: "1px solid #242223",
-    backgroundColor: "#242223",
-    color: "#fff",
+    border: `1px solid ${palette.ink}`,
+    backgroundColor: palette.ink,
+    color: palette.white,
   },
 }))
 
@@ -24,9 +25,9 @@ export const RectCheckboxNonChecked = styled(FormControl)(() => ({
   },
   "& label": {
     padding: "6px 16px",
-    border: "1px solid #DADADA",
-    fontSize: "0.875rem",
-    color: "#707070",
+    border: `1px solid ${palette.gray300}`,
+    fontSize: font.size.titleSmall,
+    color: palette.gray700,
   },
 }))
 
@@ -36,7 +37,7 @@ export const CustomCheckbox = styled("input")(() => {
     WebkitAppearance: "none",
     MozAppearance: "none",
     appearance: "none",
-    background: "#DADADA",
+    background: palette.gray300,
     cursor: "pointer",
     height: "16px",
     outline: "0",
@@ -56,7 +57,7 @@ export const CustomCheckbox = styled("input")(() => {
     },
 
     "&:checked": {
-      background: "#333",
+      background: palette.gray900,
     },
 
     "&:checked:after": {
@@ -76,28 +77,28 @@ export const DeliveryCheckBox = styled(FormControl)(() => ({
     padding: "16px",
     height: "84px",
     boxSizing: "border-box",
-    border: "1px solid #dadada",
+    border: `1px solid ${palette.gray300}`,
   },
   "& > label svg": {
-    color: "#999",
+    color: palette.nearGray.x999999,
   },
   "& > label .price": {
-    fontSize: "1rem",
+    fontSize: font.size.titleMedium,
   },
   "& > label .additional": {
-    fontSize: ".875rem",
-    color: "#999",
+    fontSize: font.size.titleSmall,
+    color: palette.nearGray.x999999,
     letterSpacing: "-0.05rem",
   },
   "& > label .additional > span": {
-    color: "#FF6737",
+    color: palette.checkAccent,
   },
   "& input:checked + label": {
-    border: "1px solid #999",
-    backgroundColor: "#242223",
-    color: "#fafafa",
+    border: `1px solid ${palette.nearGray.x999999}`,
+    backgroundColor: palette.ink,
+    color: palette.gray50,
   },
   "& input:checked + label svg": {
-    color: "#fff",
+    color: palette.white,
   }
 }))

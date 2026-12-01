@@ -1,20 +1,9 @@
 import { Typography, TypographyProps } from "@mui/material";
 import { styled } from "@mui/material/styles";
+import { palette, font } from "../styles/tokens"
 
-// Font size
-// HeadlineLarge	32
-// HeadlineMedium	28
-// HeadlineSmall	24
-// TitleLarge     22
-// TitleMedium    16
-// TitleSmall     14
-// LabelMedium    12
-// LabelSmall     11
-
-//color
-//Gray9 #333333
-//Gray8 #666666
-//Gray7 #707070 (접근성: 흰 배경 대비 4.95:1. 기존 #999999는 2.84:1)
+// 글자 크기·색 단계는 src/styles/tokens.ts (font.size.*, palette.gray*)
+// 컴포넌트 이름의 Gray9·Gray8·Gray7 = palette.gray900·gray800·gray700
 
 export const SpanTypography = styled((props: TypographyProps) => (
   <Typography component="span" {...props}>
@@ -23,12 +12,12 @@ export const SpanTypography = styled((props: TypographyProps) => (
 ))(() => ({}));
 
 export const BoldTypography = styled(Typography)(() => ({
-  fontWeight: "bold"
+  fontWeight: font.weight.bold
 }));
 
 export const BoldGray9Typography = styled(BoldTypography)(() => ({
-  color: "#333",
-  fontSize: "14px",
+  color: palette.gray900,
+  fontSize: font.size.titleSmall,
   lineHeight: "1.25rem"
 }));
 
@@ -92,18 +81,18 @@ export const HoverUnderLineSpanTypography = styled((props: TypographyProps) => (
 }));
 
 export const LabelMediumRoyalBlueTypography  = styled(Typography)(() => ({
-  color: "#0066FF",
-  fontSize: "12px",
+  color: palette.royalBlue,
+  fontSize: font.size.labelMedium,
   lineHeight: "13px",
   letterSpacing: "-0.25px",
-  borderBottom:"1px solid #0066FF",
+  borderBottom:`1px solid ${palette.royalBlue}`,
 }));
 
 
 //FFF
 export const TitleLargeBoldWhiteUmasquTypography  = styled(BoldTypography)(() => ({
-  color: "#FFFFFF",
-  fontSize: 20, 
+  color: palette.white,
+  fontSize: font.size.titleLargeSmall, 
   lineHeight:"23px", 
   position:"absolute", 
   top:"50%", 
@@ -112,13 +101,13 @@ export const TitleLargeBoldWhiteUmasquTypography  = styled(BoldTypography)(() =>
 }));
 
 export const TitleLargeBoldWhiteTypography  = styled(BoldTypography)(() => ({
-  color: "#FFFFFF",
-  fontSize: "22px",
+  color: palette.white,
+  fontSize: font.size.titleLarge,
 }));
 
 export const TitleSmallWhiteTypography  = styled(Typography)(() => ({
-  color: "#FFFFFF",
-  fontSize: "14px",
+  color: palette.white,
+  fontSize: font.size.titleSmall,
 }));
 
 
@@ -128,155 +117,155 @@ export const HeadlineExtraLargeBoldTypography = styled(BoldTypography)(() => ({
 }));
 
 export const HeadlineLargeBoldGray6Typography  = styled(BoldTypography)(() => ({
-  color: "#FAFAFA",
+  color: palette.gray50,
   fontSize: "40px",
   position: "absolute",
   zIndex: 100,
 }));
 
 export const HeadlineLargeBoldTypography = styled(BoldTypography)(() => ({
-  fontSize: "32px",
+  fontSize: font.size.headlineLarge,
 }));
 
 export const HeadlineSmallTypography  = styled(Typography)(() => ({
-  fontSize: "24px"
+  fontSize: font.size.headlineSmall
 }));
 
 export const TitleLargeBoldTypography  = styled(BoldTypography)(() => ({
-  fontSize: "22px",
+  fontSize: font.size.titleLarge,
 }));
 
 export const TitleMediumTypography  = styled(Typography)(() => ({
-  fontSize: "16px",
+  fontSize: font.size.titleMedium,
   letterSpacing: "-0.25px",
 }));
 
 export const TitleMediumBoldTypography  = styled(BoldTypography)(() => ({
-  fontSize: "16px",
+  fontSize: font.size.titleMedium,
 }));
 
 export const TitleSmallTypography  = styled(Typography)(() => ({
-  fontSize: "14px",
+  fontSize: font.size.titleSmall,
   letterSpacing: "-0.25px",
 }));
 
 export const TitleSmallBoldTypography  = styled(BoldTypography)(() => ({
-  fontSize: "14px",
+  fontSize: font.size.titleSmall,
   lineHeight: "20px",
   letterSpacing: "-0.25px",
 }));
 
 export const LabelMediumBoldTypography  = styled(BoldTypography)(() => ({
-  fontSize: "12px",
+  fontSize: font.size.labelMedium,
   letterSpacing: "-0.25px",
 }));
 
 
 //333
 export const Gray9Typography = styled(Typography)(() => ({
-  color: "#333",
-  fontSize: "0.875rem",
+  color: palette.gray900,
+  fontSize: font.size.titleSmall,
   lineHeight: "1.25rem",
 }));
 
 export const HeadlineExtraLargeBoldGray9Typography = styled(BoldTypography)(() => ({
-  color: "#333333",
+  color: palette.gray900,
   fontSize: "50px",
 }));
 
 export const HeadlineExtraLargeGray9Typography = styled(Typography)(() => ({
-  color: "#333333",
+  color: palette.gray900,
   fontSize: "50px",
   lineHeight: "19px",
 }));
 
 export const TitleLargeBoldGray9Typography  = styled(BoldTypography)(() => ({
-  color: "#333333",
-  fontSize: "22px",
+  color: palette.gray900,
+  fontSize: font.size.titleLarge,
 }));
 
 export const TitleMediumBoldGray9Typography  = styled(BoldTypography)(() => ({
-  color: "#333333",
-  fontSize: "16px",
+  color: palette.gray900,
+  fontSize: font.size.titleMedium,
   lineHeight: "24px",
   letterSpacing: "0.15px",
 }));
 
 export const TitleSmallBoldGray9Typography  = styled(BoldTypography)(() => ({
-  color: "#333333",
-  fontSize: "14px",
+  color: palette.gray900,
+  fontSize: font.size.titleSmall,
   lineHeight: "20px",
   letterSpacing: "-0.25px",
 }));
 
 export const TitleSmallGray9Typography  = styled(Typography)(() => ({
-  color:"#333333",
-  fontSize: "14px",
+  color:palette.gray900,
+  fontSize: font.size.titleSmall,
 }));
 
 export const LabelMediumGray9ypography = styled(Typography)(() => ({
-  color: "#333333",
-  fontSize: "12px",
+  color: palette.gray900,
+  fontSize: font.size.labelMedium,
   lineHeight: "20px",
   letterSpacing: "-0.25px",
 }));
 
 export const LabelMediumBoldGray9Typography  = styled(BoldTypography)(() => ({
-  color: "#333333",
-  fontSize: "12px",
+  color: palette.gray900,
+  fontSize: font.size.labelMedium,
   lineHeight: "20px",
   letterSpacing: "-0.25px",
 }));
 
 export const LabelMediumGray9Typography = styled(Typography)(() => ({
-  color: "#333333",
-  fontSize: "12px",
+  color: palette.gray900,
+  fontSize: font.size.labelMedium,
   letterSpacing: "-0.25px",
 }));
 
 
 //666
 export const Gray8Typography = styled(Typography)(() => ({
-  color: "#666",
-  fontSize: "0.875rem",
+  color: palette.gray800,
+  fontSize: font.size.titleSmall,
   lineHeight: "1.25rem",
 }));
 
 export const TitleSmallGray8Typography  = styled(Typography)(() => ({
-  color: "#666666",
-  fontSize: "14px",
+  color: palette.gray800,
+  fontSize: font.size.titleSmall,
   lineHeight: "22px",
   letterSpacing: "-0.25px",
 }));
 
 export const BoldGray8Typography = styled(BoldTypography)(() => ({
-  color: "#666",
-  fontSize: "12px"
+  color: palette.gray800,
+  fontSize: font.size.labelMedium
 }));
 
 export const LabelMediumGray8Typography = styled(Typography)(() => ({
-  color: "#666666",
-  fontSize: "12px",
+  color: palette.gray800,
+  fontSize: font.size.labelMedium,
   lineHeight: "20px",
   letterSpacing: "-0.25px",
 }));
 
 export const LabelMediumBoldGray8Typography = styled(BoldTypography)(() => ({
-  color: "#666666",
-  fontSize: "12px",
+  color: palette.gray800,
+  fontSize: font.size.labelMedium,
   lineHeight: "16px",
   letterSpacing: "-0.25px",
 }));
 
 export const LabelSmallGray8Typography  = styled(Typography)(() => ({
-  color:"#666666",
-  fontSize: "11px",
+  color:palette.gray800,
+  fontSize: font.size.labelSmall,
   letterSpacing:"-0.25px", 
 }));
 
 export const LabelSmallBoldGray8Typography  = styled(BoldTypography)(() => ({
-  color:"#666666",
-  fontSize: "11px",
+  color:palette.gray800,
+  fontSize: font.size.labelSmall,
   letterSpacing:"0.4px", 
 }));
 
@@ -284,21 +273,21 @@ export const LabelSmallBoldGray8Typography  = styled(BoldTypography)(() => ({
 //999
 
 export const TitleSmallGray7Typography  = styled(Typography)(() => ({
-  color:"#707070",
-  fontSize: "14px",
+  color:palette.gray700,
+  fontSize: font.size.titleSmall,
   lineHeight:"20px",
   letterSpacing:"-0.25px", 
 }));
 
 export const Gray7Typography = styled(Typography)(() => ({
-  color: "#707070",
-  fontSize: "12px",
+  color: palette.gray700,
+  fontSize: font.size.labelMedium,
   lineHeight: "150%"
 }));
 
 export const LabelMediumGray7Typography = styled(Typography)(() => ({
-  color: "#707070",
-  fontSize: "12px",
+  color: palette.gray700,
+  fontSize: font.size.labelMedium,
   letterSpacing: "-0.25px",
 }));
 

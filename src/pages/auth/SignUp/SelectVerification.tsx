@@ -5,12 +5,13 @@ import { PrimaryButton, PrimaryLightButton } from "../../../styles/buttons.style
 import { ArrowBottom } from "../../../assets/images"
 import PhoneVerification from "./PhoneVerification"
 import EmailVerification from "./EmailVerification"
+import { font } from "../../../styles/tokens"
 
 export const VerificationButtonWrap = styled(Box)(() => ({
   "& > button": {
     borderRadius: 0, 
     height: "60px", 
-    fontSize: "1rem",
+    fontSize: font.size.titleMedium,
   }
 }))
 
@@ -44,8 +45,8 @@ const SelectVerification = ({validated, changeValidated, getUserId}:IvalidatedPr
         ) : (
           <>
             <Box sx={{ width: "100%", marginTop: 4 }}>
-              <Typography sx={{ fontSize: "1.5rem" }}>알퍼니처 이용 전</Typography>
-              <Typography sx={{ fontSize: "1.5rem" }}>본인인증이 필요해요</Typography>
+              <Typography sx={{ fontSize: font.size.headlineSmall }}>알퍼니처 이용 전</Typography>
+              <Typography sx={{ fontSize: font.size.headlineSmall }}>본인인증이 필요해요</Typography>
             </Box>
             <VerificationButtonWrap sx={{ mt: 13 }}>
               <PrimaryButton 

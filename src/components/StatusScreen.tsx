@@ -1,6 +1,7 @@
 import React from "react"
 import { Box, CircularProgress, Typography } from "@mui/material"
 import { ContentWrap } from "./layout.styles"
+import { palette, font } from "../styles/tokens"
 
 interface StatusScreenProps {
   title: string
@@ -26,12 +27,12 @@ const StatusBody: React.FC<Omit<StatusScreenProps, "standalone">> = ({ title, de
       aria-live={loading ? "polite" : undefined}
       sx={{ minHeight: "100vh", px: 2, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", textAlign: "center" }}
     >
-      {loading && <CircularProgress size={28} sx={{ color: "#333", mb: 2 }} />}
-      <Typography component="h1" sx={{ fontSize: "1.125rem", fontWeight: "bold", color: "#333" }}>
+      {loading && <CircularProgress size={28} sx={{ color: palette.gray900, mb: 2 }} />}
+      <Typography component="h1" sx={{ fontSize: font.size.titleMediumLarge, fontWeight: font.weight.bold, color: palette.gray900 }}>
         {title}
       </Typography>
       {description && (
-        <Typography sx={{ mt: 1, fontSize: ".875rem", color: "#707070", whiteSpace: "pre-line" }}>{description}</Typography>
+        <Typography sx={{ mt: 1, fontSize: font.size.titleSmall, color: palette.gray700, whiteSpace: "pre-line" }}>{description}</Typography>
       )}
       {actions && <Box sx={{ mt: 4, width: "100%", display: "flex", flexDirection: "column", gap: 1 }}>{actions}</Box>}
     </Box>

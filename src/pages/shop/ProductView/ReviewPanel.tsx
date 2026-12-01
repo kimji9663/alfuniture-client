@@ -6,6 +6,7 @@ import { ViewTitle } from "./index.styles"
 import { AverageGrade, DetailGrade, PhotoReviewWrap, ReviewerInfo, UserPhotoWrap, ProductOptions } from "./reviewPanel.styles"
 import { sofa01, sofa02, light01, light02, chair01, chair02, table01, table02 } from "../../../assets/images/product"
 import { ISwiperProps } from "../../../components/ISwiperProps"
+import { palette, font } from "../../../styles/tokens"
 
 const photoReviewList = [
   {
@@ -108,7 +109,7 @@ const ReviewPanel = () => {
               value={4}
               readOnly
               precision={0.5}
-              emptyIcon={<StarIcon style={{ color: "#eee" }} fontSize="inherit" />}
+              emptyIcon={<StarIcon style={{ color: palette.gray200 }} fontSize="inherit" />}
             />
           </div>
         </AverageGrade>
@@ -174,7 +175,7 @@ const ReviewPanel = () => {
             value={4}
             readOnly
             precision={0.5}
-            emptyIcon={<StarIcon style={{ color: "#eee" }} fontSize="inherit" />}
+            emptyIcon={<StarIcon style={{ color: palette.gray200 }} fontSize="inherit" />}
           />
         </Box>
       </ReviewerInfo>
@@ -213,7 +214,7 @@ const ReviewPanel = () => {
         </Box>
       </ProductOptions>
 
-      <Box sx={{ mt: 3, color: "#707070", fontSize: ".875rem" }}>
+      <Box sx={{ mt: 3, color: palette.gray700, fontSize: font.size.titleSmall }}>
         한 달 걸려서 받았네요. 아이보리 할까 브라운 할까 고민 많이 했는데 아이보리 하길 너무 잘한 것 같아요. 기다린 보람이 있습니다. 
         사진에서 보시다 시피 전체 인테리어와 조화를 잘 이루고 또 적당히 포인트가 되는게 정말로 취향저격입니다. 
         조금 힙하면서도 단정한  분위기를 선호한다면 저는 강추드립니다 :)

@@ -1,6 +1,7 @@
 import React, { useEffect, useState, useRef } from "react"
 import { styled } from "@mui/material/styles"
 import { Box, Button } from "@mui/material"
+import { palette, font } from "../styles/tokens"
 
 interface SelectProps {
   isopen: string
@@ -28,16 +29,16 @@ const OutlinedSelect = styled(Box)<SelectProps>((props) => ({
     position: "absolute",
     top: "8px",
     right: "16px",
-    color: "#DADADA",
-    fontSize: "20px",
+    color: palette.gray300,
+    fontSize: font.size.titleLargeSmall,
   },
   "& > .MuiButton-root": {
     padding: "6px 16px",
     minHeight: 52,
     borderRadius: 0,
-    border: "1px solid #DADADA",
+    border: `1px solid ${palette.gray300}`,
     justifyContent: "start",
-    color: "#707070"
+    color: palette.gray700
   },
   "& > .MuiButton-root > img": {
     width: "18px",
@@ -47,15 +48,15 @@ const OutlinedSelect = styled(Box)<SelectProps>((props) => ({
     display: props.isopen === "true" ? "block" : "none",
     marginTop: "-1px",
     padding: 0,
-    color:"#707070",
-    border: "1px solid #dadada",
+    color:palette.gray700,
+    border: `1px solid ${palette.gray300}`,
     borderTop: "none",
   },
   "& .dropmenu > ul > li": {
     padding: 0,
   },
   "& .dropmenu > ul > li:not(:last-of-type)": {
-    borderBottom: "1px solid #dadada",
+    borderBottom: `1px solid ${palette.gray300}`,
   },
   "& .dropmenu .MuiListItemButton-root": {
     padding: "13.5px 16px",
@@ -95,7 +96,7 @@ const SelectBox = (props: SelectBoxProps) => {
         )}
         {selected.type ? (
           <>
-            <Box component="span" sx={{ mr: 'auto', color: '#333' }}>
+            <Box component="span" sx={{ mr: 'auto', color: palette.gray900 }}>
               {selected.type}
             </Box>
             <Box component="span" sx={{ pr: 3 }}>

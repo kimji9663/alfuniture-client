@@ -3,6 +3,7 @@ import { Typography, Box } from '@mui/material'
 import { IconCart, IconNotification } from '../../assets/images'
 import BackButton from './BackButton'
 import { Link, useNavigate } from 'react-router-dom'
+import { font } from "../../styles/tokens"
 
 interface TitleProps {
   title: string[]; // props의 타입 정의
@@ -25,7 +26,7 @@ const CenterTitle : FC<TitleProps> = ({title}) => {
       <Typography
         variant="h6"
         sx={{
-          fontWeight: "bold",
+          fontWeight: font.weight.bold,
           width:"60%",
           textAlign: "center"
         }}

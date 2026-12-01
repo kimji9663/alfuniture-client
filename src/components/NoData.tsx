@@ -2,6 +2,7 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { PrimaryButton } from "../styles/buttons.styles";
 import { Typography, Box } from "@mui/material";
+import { palette, font } from "../styles/tokens"
 
 interface NoDataProps {
   message: string;
@@ -15,18 +16,18 @@ const NoData: React.FC<NoDataProps> = ({ message, linkText, linkTo, insideTheTab
     <Box sx={{height:"100%", display:"flex", alignItems:"center", justifyContent:"center", p:1}}>
       {insideTheTab ? (
         <Box sx={{ display: "flex", alignItems: "center", flexDirection: "column", justifyContent: "center", height: "calc(100vh - 57px - 140px)", width:"100%"}}>
-        <Typography sx={{ fontWeight: "bold", mb: 2 }}>{message}</Typography>
+        <Typography sx={{ fontWeight: font.weight.bold, mb: 2 }}>{message}</Typography>
         <Link to={linkTo} style={{  width: "100%" }}>
-          <PrimaryButton sx={{color: "white", borderRadius: 0, height: "60px", width: "100%", mb:5 }}>
+          <PrimaryButton sx={{color: palette.white, borderRadius: 0, height: "60px", width: "100%", mb:5 }}>
           {linkText}
           </PrimaryButton>
         </Link>
       </Box>
       ) : (
       <Box sx={{ display: "flex", alignItems: "center", flexDirection: "column", justifyContent: "center", height: "calc(100vh - 57px)", width:"100%"}}>
-        <Typography sx={{ fontWeight: "bold", mb: 2 }}>{message}</Typography>
+        <Typography sx={{ fontWeight: font.weight.bold, mb: 2 }}>{message}</Typography>
         <Link to={linkTo} style={{  width: "100%" }}>
-          <PrimaryButton sx={{color: "white", borderRadius: 0, height: "60px", width: "100%", mb:5 }}>
+          <PrimaryButton sx={{color: palette.white, borderRadius: 0, height: "60px", width: "100%", mb:5 }}>
           {linkText}
           </PrimaryButton>
         </Link>

@@ -10,6 +10,7 @@ import { FilterOption, FilterTypes } from "./Filters/filters"
 import { shopProductData } from "../../data"
 import { PriceRange, SelectedFilters, filterProducts, isPriceRangeActive, priceSummary } from "./filterProducts"
 import { PrimaryButton } from "../../styles/buttons.styles"
+import { palette, font } from "../../styles/tokens"
 
 const ProductList = () => {
   const title = ["가구"];
@@ -82,10 +83,10 @@ const ProductList = () => {
         />
         {isFiltered && (
           <Box sx={{ px: 2, pt: 2, display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-            <Typography sx={{ fontSize: ".875rem", color: "#333" }} aria-live="polite">
+            <Typography sx={{ fontSize: font.size.titleSmall, color: palette.gray900 }} aria-live="polite">
               상품 {products.length}개
             </Typography>
-            <Button onClick={resetFilters} sx={{ fontSize: ".875rem", color: "#707070", p: 0, minWidth: 0 }}>
+            <Button onClick={resetFilters} sx={{ fontSize: font.size.titleSmall, color: palette.gray700, p: 0, minWidth: 0 }}>
               필터 초기화
             </Button>
           </Box>
@@ -117,8 +118,8 @@ const ProductList = () => {
         ) : (
           // 조건에 맞는 상품이 없을 때
           <Box sx={{ p: 2, mt: 6, display: "flex", flexDirection: "column", alignItems: "center" }}>
-            <Typography sx={{ fontWeight: "bold", mb: 1 }}>조건에 맞는 상품이 없습니다.</Typography>
-            <Typography sx={{ fontSize: ".875rem", color: "#707070", mb: 3 }}>필터를 바꾸거나 초기화해 보세요.</Typography>
+            <Typography sx={{ fontWeight: font.weight.bold, mb: 1 }}>조건에 맞는 상품이 없습니다.</Typography>
+            <Typography sx={{ fontSize: font.size.titleSmall, color: palette.gray700, mb: 3 }}>필터를 바꾸거나 초기화해 보세요.</Typography>
             <PrimaryButton onClick={resetFilters} sx={{ width: "100%", height: "52px" }}>필터 초기화</PrimaryButton>
           </Box>
         )}

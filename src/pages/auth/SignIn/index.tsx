@@ -4,6 +4,7 @@ import { SnsLogin } from "./index.styles"
 import { useNavigate } from "react-router-dom"
 import { Visibility, VisibilityOff } from "@mui/icons-material"
 import { logo, ArrowBottom, icon_kakao, icon_naver, icon_facebook, icon_apple } from "../../../assets/images"
+import { palette, font } from "../../../styles/tokens"
 
 const SignIn = () => {
   const navigate = useNavigate()
@@ -52,8 +53,8 @@ const SignIn = () => {
           component={Link} 
           onClick={goToSignUp}
           sx={{ 
-            fontSize: ".875rem", 
-            color: "#666666",
+            fontSize: font.size.titleSmall, 
+            color: palette.gray800,
             textTransform: "none",
           }}
         >
@@ -61,7 +62,7 @@ const SignIn = () => {
         </Button>
       </Box>
       <Box component="h1" sx={{ mt: 7 }}>
-        <Typography sx={{ mb: "6px", fontSize: ".75rem", color: "#666666" }}>
+        <Typography sx={{ mb: "6px", fontSize: font.size.labelMedium, color: palette.gray800 }}>
           해외가구의 모든것
         </Typography>
         <img src={logo} alt="logo" />
@@ -83,7 +84,7 @@ const SignIn = () => {
             placeholder="아이디를 입력해주세요."
             type="text"
             onChange={handleChangeLoginField}
-            sx={{ "& > input": { height: "2.6875em", fontSize: ".875rem" } }}
+            sx={{ "& > input": { height: "2.6875em", fontSize: font.size.titleSmall } }}
             value={formData.login_id}
           />
         </FormControl>
@@ -100,7 +101,7 @@ const SignIn = () => {
             type={showPassword ? "text" : "password"}
             onChange={handleChangeLoginField}
             inputProps={{ inputMode: "numeric", pattern: "[a-z0-9]*" }}
-            sx={{ "& > input": { height: "2.6875em", fontSize: ".875rem" } }}
+            sx={{ "& > input": { height: "2.6875em", fontSize: font.size.titleSmall } }}
             value={formData.login_pw}
             endAdornment={
               <InputAdornment position="end">
@@ -124,9 +125,9 @@ const SignIn = () => {
           sx={{ 
             mt: 3, 
             py: 2, 
-            backgroundColor: "#242223", 
+            backgroundColor: palette.ink, 
             borderRadius: 0, 
-            fontSize: "1rem",
+            fontSize: font.size.titleMedium,
             "& > svg": {
               ml: 1
             }
@@ -139,11 +140,11 @@ const SignIn = () => {
           sx={{ 
             mt: 2, 
             textAlign: "center", 
-            color: "#707070", 
-            fontSize: ".75rem",
+            color: palette.gray700, 
+            fontSize: font.size.labelMedium,
             "& > a": { 
               ml: 1,
-              color: "#333333",
+              color: palette.gray900,
               textDecoration: "none",
             } 
           }}
@@ -154,7 +155,7 @@ const SignIn = () => {
       </Box>
 
       <SnsLogin sx={{ mt: 9 }}>
-        <Typography component="p" sx={{ mb: 1, fontSize: ".875rem", color: "#333333" }}>SNS로 간편하게 시작하기</Typography>
+        <Typography component="p" sx={{ mb: 1, fontSize: font.size.titleSmall, color: palette.gray900 }}>SNS로 간편하게 시작하기</Typography>
         <IconButton aria-label="카카오" className="kakao">
           <img src={icon_kakao} alt="" />
         </IconButton>

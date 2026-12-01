@@ -1,6 +1,7 @@
 import { styled } from "@mui/material/styles"
 import { Box } from "@mui/material"
 import { PrimaryButton } from "../../../styles/buttons.styles"
+import { palette, font } from "../../../styles/tokens"
 
 export const ProductMainInfo = styled(Box)(() => ({
   marginBottom: "23px",
@@ -10,8 +11,8 @@ export const ProductMainInfo = styled(Box)(() => ({
     justifyContent: "space-between",
   },
   "& > .product_brand .brand_name": {
-    fontSize: ".75rem",
-    color: "#666666",
+    fontSize: font.size.labelMedium,
+    color: palette.gray800,
   },
 
   "& > .product_title": {
@@ -19,21 +20,21 @@ export const ProductMainInfo = styled(Box)(() => ({
     alignItems: "center",
   },
   "& > .product_title > p, & > .product_title > h1": {
-    color: "#333",
-    fontWeight: "bold",
+    color: palette.gray900,
+    fontWeight: font.weight.bold,
   },
   "& > .product_title .color_info": {
     display: "flex",
     alignItems: "center",
     marginLeft: "24px",
     padding: "2px 8px",
-    background: "#F1F1F1",
+    background: palette.nearGray.xF1F1F1,
   },
   "& > .product_title .color_info .text": {
     marginRight: "4px",
-    fontSize: ".75rem",
-    fontWeight: "bold",
-    color: "#666666",
+    fontSize: font.size.labelMedium,
+    fontWeight: font.weight.bold,
+    color: palette.gray800,
   },
   "& > .product_title .color_info .color": {
     width: "10px",
@@ -44,14 +45,14 @@ export const ProductMainInfo = styled(Box)(() => ({
     marginTop: "8px",
 
     "& .price": {
-      color: "#333",
-      fontSize: ".875rem",
-      fontWeight: "bold",
+      color: palette.gray900,
+      fontSize: font.size.titleSmall,
+      fontWeight: font.weight.bold,
     },
     "& .fee": {
       marginLeft: "8px", 
-      color: "#707070", 
-      fontSize: ".75rem",
+      color: palette.gray700, 
+      fontSize: font.size.labelMedium,
     },
   },
   "& > .product_delivery": {
@@ -61,47 +62,47 @@ export const ProductMainInfo = styled(Box)(() => ({
       flex: "1 1 50%",
     },
     ".delivery_title": {
-      color: "#333", 
-      fontSize: ".875rem",
+      color: palette.gray900, 
+      fontSize: font.size.titleSmall,
     },
     ".delivery_info": {
       marginTop: "5px",
     },
     ".delivery_info > span": {
-      fontSize: ".75rem",
+      fontSize: font.size.labelMedium,
     }
   }
 }))
 
 export const ProductViewTabs = styled(Box)(() => ({
-  borderBottom: "1px solid #EEEEEE", 
+  borderBottom: `1px solid ${palette.gray200}`, 
   borderColor: "divider",
   ".MuiTab-root": {
-    color: "#707070",
+    color: palette.gray700,
   },
   ".MuiTab-root.Mui-selected": { 
-    color: "#333", 
-    fontWeight: "bold", 
+    color: palette.gray900, 
+    fontWeight: font.weight.bold, 
   },
   ".MuiTabs-indicator": { 
     height: "1px", 
-    backgroundColor: "#333" 
+    backgroundColor: palette.gray900 
   },
 }))
 
 export const OrderButton = styled(PrimaryButton)(() => ({
   padding: ".825rem .5rem",
-  fontSize: ".875rem",
+  fontSize: font.size.titleSmall,
   borderRadius: 0,
 }))
 
 export const ViewTitle = styled(Box)(() => ({
-  color: "#000",
-  fontSize: ".875rem",
-  fontWeight: "bold",
+  color: palette.black,
+  fontSize: font.size.titleSmall,
+  fontWeight: font.weight.bold,
   "& > span": {
-    color: "#868686",
-    fontWeight: "normal",
+    color: palette.gray600,
+    fontWeight: font.weight.regular,
   },
 }))
 

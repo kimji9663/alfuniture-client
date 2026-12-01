@@ -1,9 +1,10 @@
 import { Box } from "@mui/material"
 import { styled } from "@mui/material/styles"
+import { palette } from "../../styles/tokens"
 
 export const ShopAllList = styled(Box)(() => ({
   display: "flex",
-  borderBottom: "1px solid #DADADA",
+  borderBottom: `1px solid ${palette.gray300}`,
 
   "& > .middle_category": {
     flex: "1 1 16%",
@@ -11,7 +12,7 @@ export const ShopAllList = styled(Box)(() => ({
     alignItems: "center",
     justifyContent: "left",
     padding: "16px",
-    color: "#707070",
+    color: palette.gray700,
   },
   "& > .subdivision": {
     display: "none",
@@ -22,16 +23,16 @@ export const ShopAllList = styled(Box)(() => ({
     padding: 0,
   },
   ".subdivision .MuiListItem-root:not(:last-child)": {
-    borderBottom: "1px solid #DADADA",
+    borderBottom: `1px solid ${palette.gray300}`,
   },
   ".subdivision .MuiSvgIcon-root": {
     fontSize: ".8rem",
-    color: "rgb(102 102 102 / 50%)",
+    color: palette.alpha.gray800At50,
   },
 
   "&.open .middle_category": {
-    borderRight: "1px solid #DADADA", 
-    color: "#000",
+    borderRight: `1px solid ${palette.gray300}`, 
+    color: palette.black,
   },
   "&.open .subdivision": {
     display: "block",

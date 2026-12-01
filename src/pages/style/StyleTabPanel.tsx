@@ -5,6 +5,7 @@ import { RectCheckbox } from "../../styles/checkbox.styles";
 import { styleTabPanelStyleTypes } from "../../data";
 import { handleCheckedFilterItem } from "../../components/filterUtils";
 import { TitleSmallBoldTypography, TitleSmallTypography } from "../../components/Typography";
+import { palette } from "../../styles/tokens"
 
 const itemList = styleTabPanelStyleTypes.map(style => ({
   id: (styleTabPanelStyleTypes.indexOf(style) + 1).toString(),
@@ -105,7 +106,7 @@ const StyleTabPanel = () => {
           pb: 2,
           display: "flex",
           justifyContent: "space-between",
-          borderBottom: "1px solid #DADADA",
+          borderBottom: `1px solid ${palette.gray300}`,
         }}
       >
         <Box sx={{ mr: 1, width: "calc(50vw - 20px)"}}>
@@ -134,10 +135,10 @@ const StyleTabPanel = () => {
                     left: 0,
                     width: "100%",
                     height: "100%",
-                    background: "linear-gradient(to bottom, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.6))",
+                    background: `linear-gradient(to bottom, ${palette.alpha.black0}, ${palette.alpha.black60})`,
                   }}
                 />
-                <Box sx={{ ml: 2, mb: 2, position: "absolute", bottom: 0, left: 0, color: "white" }}>
+                <Box sx={{ ml: 2, mb: 2, position: "absolute", bottom: 0, left: 0, color: palette.white }}>
                   <TitleSmallBoldTypography sx={{ mb: "4px" }}>{style.discription}</TitleSmallBoldTypography>
                   <TitleSmallTypography>{"# "+style.name}</TitleSmallTypography>
                 </Box>
@@ -171,10 +172,10 @@ const StyleTabPanel = () => {
                     left: 0,
                     width: "100%",
                     height: "100%",
-                    background: "linear-gradient(to bottom, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.6))",
+                    background: `linear-gradient(to bottom, ${palette.alpha.black0}, ${palette.alpha.black60})`,
                   }}
                 />
-                <Box sx={{ ml: 2, mb: 2, position: "absolute", bottom: 0, left: 0, color: "#FAFAFA" }}>
+                <Box sx={{ ml: 2, mb: 2, position: "absolute", bottom: 0, left: 0, color: palette.gray50 }}>
                   <TitleSmallBoldTypography sx={{ mb: "4px" }}>{style.discription}</TitleSmallBoldTypography>
                   <TitleSmallTypography>{"# "+style.name}</TitleSmallTypography>
                 </Box>

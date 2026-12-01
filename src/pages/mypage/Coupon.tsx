@@ -8,6 +8,7 @@ import NoData from "../../components/NoData"
 import { HalfArrowDownGray } from "../../assets/images"
 import CouponCard from "./CouponCard"
 import { LabelMediumGray9ypography, LabelMediumGray7Typography } from "../../components/Typography"
+import { palette, font } from "../../styles/tokens"
 
 type CouponData = {
   imgsrc: string;
@@ -106,8 +107,8 @@ const Coupon: React.FC = () => {
         <Box sx={{ 
           borderBottom: 1, 
           borderColor: "divider",
-          ".MuiTab-root.Mui-selected": { color: "#333", fontWeight:"700" },
-          ".MuiTabs-indicator": { height: "1px", backgroundColor: "#333" },
+          ".MuiTab-root.Mui-selected": { color: palette.gray900, fontWeight:font.weight.bold },
+          ".MuiTabs-indicator": { height: "1px", backgroundColor: palette.gray900 },
         }}>
           <Tabs 
             value={tabValue}
@@ -126,7 +127,7 @@ const Coupon: React.FC = () => {
             <Box sx={{display:"flex", alignItems:"center", justifyContent:"space-between", mb:"21px"}}>
               <LabelMediumGray9ypography>{"쿠폰 "+formattedHasCouponData.length+"개"}</LabelMediumGray9ypography>
               <Box sx={{display:"flex"}}>
-                <Button sx={{color:"#333", display:"flex", borderRadius:0}} onClick={() => {
+                <Button sx={{color:palette.gray900, display:"flex", borderRadius:0}} onClick={() => {
                   const sortedDataCopy = sortData(hasCouponDataPanel);
                   if (!isSortedHasCouponPanel) {
                     setSortedHasCouponDataPanel(sortedDataCopy);
@@ -160,7 +161,7 @@ const Coupon: React.FC = () => {
           <Box sx={{display:"flex", alignItems:"center", justifyContent:"space-between", mb:"21px"}}>
             <LabelMediumGray9ypography>{"쿠폰 "+couponCount+"개"}</LabelMediumGray9ypography>
             <Box sx={{display:"flex"}}>
-              <Button sx={{color:"#333", display:"flex", borderRadius:0}} onClick={() => {
+              <Button sx={{color:palette.gray900, display:"flex", borderRadius:0}} onClick={() => {
                 const sortedDataCopy = sortData(getCouponDataPanel);
                 if (!isSortedGetCouponPanel) {
                   setSortedGetCouponDataPanel(sortedDataCopy);

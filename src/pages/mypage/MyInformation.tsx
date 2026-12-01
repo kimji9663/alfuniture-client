@@ -4,6 +4,7 @@ import NavigationBar from "../../components/NavigationBar"
 import CenterTitle from "../../components/title/CenterTitle"
 import { IconEdit, HalfArrow } from "../../assets/images"
 import { styled } from "@mui/material/styles" 
+import { palette, font } from "../../styles/tokens"
 
 const IdSection = styled(Box)(() => ({
   paddingTop: "32px", 
@@ -13,7 +14,7 @@ const IdSection = styled(Box)(() => ({
   "& > .nickname": {
     display: "inline-block", 
     position: "relative", 
-    fontSize: "1.5rem",
+    fontSize: font.size.headlineSmall,
   },
   "& > .nickname > svg": {
     position: "absolute",
@@ -23,7 +24,7 @@ const IdSection = styled(Box)(() => ({
   "& > .email": {
     marginTop: "4px", 
     textAlign: "center", 
-    fontSize: ".875rem",
+    fontSize: font.size.titleSmall,
   },
 })) 
 
@@ -32,11 +33,11 @@ const InfomationList = styled(Box)(() => ({
     justifyContent: "space-between",
     padding: "12px 16px",
     borderRadius: 0,
-    color: "#333",
-    fontSize: ".875rem",
+    color: palette.gray900,
+    fontSize: font.size.titleSmall,
   },
   "& > button.gray": {
-    color: "#707070",
+    color: palette.gray700,
   },
   "& > .MuiDivider-root": {
     margin: "6px 0"

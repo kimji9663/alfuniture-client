@@ -2,6 +2,7 @@ import React, { FC } from "react"
 import { Typography, Box } from "@mui/material"
 import { ArrowWhite } from "../../assets/images"
 import { Link, useNavigate  } from "react-router-dom"
+import { palette } from "../../styles/tokens"
 
 interface TitleProps {
   title: string[]; // props의 타입 정의
@@ -21,9 +22,9 @@ const WhiteTitle: FC<TitleProps> = ({title}) => {
         width: "100%",
         maxWidth: "420px",
         height: "50px",
-        color: "#DADADA",
+        color: palette.gray300,
         border: "1px solid white",
-        backgroundColor: "rgba(255, 255, 255, 0)",
+        backgroundColor: palette.alpha.white0,
         position :"fixed", top:0, zIndex: "999"
       }}
     >
@@ -33,7 +34,7 @@ const WhiteTitle: FC<TitleProps> = ({title}) => {
         </Link>
       </Box>
       <Typography
-        sx={{ height: "100%", pl: 2, display: "flex", alignItems: "center", borderLeft: "1px solid #DADADA" }}
+        sx={{ height: "100%", pl: 2, display: "flex", alignItems: "center", borderLeft: `1px solid ${palette.gray300}` }}
       >
         {title[0]}
       </Typography>

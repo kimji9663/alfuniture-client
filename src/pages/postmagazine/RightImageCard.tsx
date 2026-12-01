@@ -1,6 +1,7 @@
 import React from "react";
 import Box from "@mui/material/Box";
 import { TitleLargeBoldGray9Typography, TitleSmallGray7Typography } from "../../components/Typography";
+import { palette } from "../../styles/tokens"
 
 interface CardProps {
   imageSrc: string;
@@ -15,7 +16,7 @@ const RightImageCard: React.FC<CardProps> = ({ imageSrc, title, description }) =
         <Box sx={{ width: "85px" }}></Box>
         <img src={imageSrc} alt="" style={{ flex: 1 }} />
       </Box>
-      <Box sx={{ height: "55px", width: "54px", borderBottom: "1px solid #868686", mb: 3 }}></Box>
+      <Box sx={{ height: "55px", width: "54px", borderBottom: `1px solid ${palette.gray600}`, mb: 3 }}></Box>
       <TitleLargeBoldGray9Typography sx={{ mb: 2 }}>
         {title}
       </TitleLargeBoldGray9Typography>

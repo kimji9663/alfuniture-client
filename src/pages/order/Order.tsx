@@ -16,6 +16,7 @@ import { CartItem, NewCartItem, productImage, useCart } from "../../store/cart"
 import { DeliveryType, orderAmounts, won } from "../../utils/pricing"
 import { isSoldOut } from "../../data/products"
 import { OrderCompleteState, createOrderNo } from "./OrderComplete"
+import { palette, font } from "../../styles/tokens"
 
 /**
  * 주문서로 넘어오는 방법 (react-router location.state, 새로 고침해도 유지됨)
@@ -228,14 +229,14 @@ const Order = () => {
               error={validateError()}
             >
               <Box 
-                  sx={{ position: "absolute", top: "13px", fontSize: ".875rem", fontWeight: "bold" }}
+                  sx={{ position: "absolute", top: "13px", fontSize: font.size.titleSmall, fontWeight: font.weight.bold }}
               >
                 수령인
               </Box>
               <Input
                 name="recipient"
                 type="text"
-                sx={{ pl: 7, "& > input": { height: "2.5rem", fontSize: ".875rem" } }}
+                sx={{ pl: 7, "& > input": { height: "2.5rem", fontSize: font.size.titleSmall } }}
                 value={orderData.recipient}
               />
               <FormHelperText>{recipientError.errorText}</FormHelperText>
@@ -248,14 +249,14 @@ const Order = () => {
             >
               <Box>
                 <Box 
-                  sx={{ position: "absolute", top: "13px", fontSize: ".875rem", fontWeight: "bold" }}
+                  sx={{ position: "absolute", top: "13px", fontSize: font.size.titleSmall, fontWeight: font.weight.bold }}
                 >
                   배송지
                 </Box>
                 <Input
                   name="user_id"
                   type="text"
-                  sx={{ pl: 7, "& > input": { height: "2.5rem", fontSize: ".875rem" } }}
+                  sx={{ pl: 7, "& > input": { height: "2.5rem", fontSize: font.size.titleSmall } }}
                   value={orderData.zipcode}
                   readOnly
                 />
@@ -276,7 +277,7 @@ const Order = () => {
               <Input
                 name="user_id"
                 type="text"
-                sx={{ "& > input": { height: "2.5rem", fontSize: ".875rem" } }}
+                sx={{ "& > input": { height: "2.5rem", fontSize: font.size.titleSmall } }}
                 value={orderData.deliveryAddress}
                 readOnly
               />
@@ -291,7 +292,7 @@ const Order = () => {
                 name="user_id"
                 placeholder="상세주소를 입력해 주세요"
                 type="text"
-                sx={{ "& > input": { height: "2.5rem", fontSize: ".875rem" } }}
+                sx={{ "& > input": { height: "2.5rem", fontSize: font.size.titleSmall } }}
               />
             </FormControl>
             
@@ -303,19 +304,19 @@ const Order = () => {
               error={validateError()}
             >
               <Box 
-                sx={{ position: "absolute", top: "13px", fontSize: ".875rem", fontWeight: "bold" }}
+                sx={{ position: "absolute", top: "13px", fontSize: font.size.titleSmall, fontWeight: font.weight.bold }}
               >
                 연락처
               </Box>
               <Input
                 name="recipient"
                 type="text"
-                sx={{ pl: 7, "& > input": { height: "2.5rem", fontSize: ".875rem" } }}
+                sx={{ pl: 7, "& > input": { height: "2.5rem", fontSize: font.size.titleSmall } }}
                 value={orderData.phoneNumber}
               />
               <FormHelperText
                 sx={{
-                "&.error": { color: "#d32f2f" } 
+                "&.error": { color: palette.error } 
                 }}
                 className="error"
               >
@@ -338,7 +339,7 @@ const Order = () => {
           </Box>
         </Box>
 
-        <Box sx={{ p: 2, background: "#FAFAFA" }}>
+        <Box sx={{ p: 2, background: palette.gray50 }}>
           <OrderTitle>상품 정보</OrderTitle>
           {lines.map((line) => (
           <Box key={line.id} sx={{
@@ -358,7 +359,7 @@ const Order = () => {
                   width: "100%",
                   height: "100%",
                   overflow: "hidden",
-                  background: "#000",
+                  background: palette.black,
                   "& > img": { minWidth: "100%", minHeight: "100%" },
                 }}
               >
@@ -366,7 +367,7 @@ const Order = () => {
               </Box>
             </Box>
             <Box sx={{ flex: "1 1 auto" }}>
-              <Typography sx={{ fontSize: "1rem", fontWeight: "bold" }}>
+              <Typography sx={{ fontSize: font.size.titleMedium, fontWeight: font.weight.bold }}>
                 {line.shopName} - {line.productName}
               </Typography>
               <Box
@@ -375,15 +376,15 @@ const Order = () => {
                   "& > p": {
                     display: "flex",
                     justifyContent: "space-between",
-                    color: "#707070",
-                    fontSize: ".75rem",
+                    color: palette.gray700,
+                    fontSize: font.size.labelMedium,
                   },
                   "& .title, & .total": {
-                    fontWeight: "bold",
-                    color: "#333",
+                    fontWeight: font.weight.bold,
+                    color: palette.gray900,
                   },
                   '& .MuiButton-root': {
-                    fontSize: '.75rem',
+                    fontSize: font.size.labelMedium,
                     width: '62px',
                     padding: 0,
                     borderRadius: 0,
@@ -418,15 +419,15 @@ const Order = () => {
                 display: "flex",
                 justifyContent: "space-between",
                 alignItems: "center",
-                color: "#707070",
-                fontSize: ".75rem",
+                color: palette.gray700,
+                fontSize: font.size.labelMedium,
               },
               "& .title": {
-                fontWeight: "bold",
-                color: "#333",
+                fontWeight: font.weight.bold,
+                color: palette.gray900,
               },
               '& .MuiButton-root': {
-                fontSize: '.75rem',
+                fontSize: font.size.labelMedium,
                 width: '62px',
                 padding: 0,
                 borderRadius: 0,
@@ -447,8 +448,8 @@ const Order = () => {
                     onClick={() => setSelectCoupon(null)}
                     sx={{
                       ml: 1,
-                      backgroundColor: '#bdbdbd',
-                      color: '#fff',
+                      backgroundColor: palette.gray400,
+                      color: palette.white,
                     }}
                   >
                     취소

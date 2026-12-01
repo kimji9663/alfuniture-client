@@ -3,6 +3,7 @@ import { Box, Divider, FormControl } from "@mui/material"
 import {AgreeCheckbox } from "./order.styles"
 import CheckboxIcon from "../../components/CheckBoxIcon"
 import { orderTermsAgreementData } from "../../data"
+import { palette, font } from "../../styles/tokens"
 
 interface OrderTermsProps {
   termsAgree: boolean
@@ -47,7 +48,7 @@ const OrderTermsAgreement = ({termsAgree, changeOrderData}:OrderTermsProps) => {
   }
   
   const children = (
-    <Box sx={{ py: 2, background: "#FAFAFA" }}>
+    <Box sx={{ py: 2, background: palette.gray50 }}>
       {orderTermsAgreementData.map((el: any, index: any) => (
         <AgreeCheckbox
           sx={index === 0 ? { mt: 2 } : null}
@@ -77,10 +78,10 @@ const OrderTermsAgreement = ({termsAgree, changeOrderData}:OrderTermsProps) => {
               margin: 0,
             },
             "& label span": {
-              fontSize: ".75rem"
+              fontSize: font.size.labelMedium
             },
             "& > label > span": {
-              fontSize: ".875rem"
+              fontSize: font.size.titleSmall
             }
           }}
         >
@@ -96,7 +97,7 @@ const OrderTermsAgreement = ({termsAgree, changeOrderData}:OrderTermsProps) => {
             labelPlacement="end" 
             label="주문 내용 모두 동의"
           />
-          <Divider sx={{ borderColor: "#333" }} />
+          <Divider sx={{ borderColor: palette.gray900 }} />
           {children}
         </FormControl>
       </Box>

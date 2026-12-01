@@ -1,6 +1,7 @@
 import { Box, Button, MenuItem, MenuList } from '@mui/material';
 import { styled } from '@mui/material/styles';
 import { FlexAlignItemsCenterBox, FlexBox } from '../../../components/Box';
+import { palette, font } from "../../../styles/tokens"
 
 export const OptionTagContainer = styled(FlexBox)(() => ({
   columnGap: '0.5rem',
@@ -8,15 +9,15 @@ export const OptionTagContainer = styled(FlexBox)(() => ({
 }))
 
 export const OptionTag = styled(FlexAlignItemsCenterBox)(() => ({
-  backgroundColor: '#242223',
-  color: '#FFF',
+  backgroundColor: palette.ink,
+  color: palette.white,
   padding: '0.5rem 0.38rem',
   columnGap: '0.25rem',
   '& .MuiIconButton-root': {
     padding: 0,
     width: '1rem',
     height: '1rem',
-    color: '#DADADA'
+    color: palette.gray300
   }
 }))
 
@@ -25,7 +26,7 @@ export const FilterMenuContainer = styled(Box)(() => ({
   height: '70vh',
   paddingBottom: '82px',
   overflow: 'hidden',
-  backgroundColor: '#fff'
+  backgroundColor: palette.white
 }))
 
 export const FilterMenuHeader = styled(Box)(() => ({
@@ -33,7 +34,7 @@ export const FilterMenuHeader = styled(Box)(() => ({
   position: 'sticky',
   top: 0,
   zIndex: 999,
-  backgroundColor: '#fff'
+  backgroundColor: palette.white
 }))
 
 export const FilterMenuBody = styled(MenuList)(() => ({
@@ -45,22 +46,22 @@ export const FilterMenuItem = styled(MenuItem)(() => ({
   display: 'flex',
   columnGap: '1rem',
   padding: '1rem',
-  borderBottom: '1px solid #DADADA',
+  borderBottom: `1px solid ${palette.gray300}`,
   '&.priceType': {
     paddingTop: '2.12rem',
     paddingBottom: '1.12rem',
     justifyContent: 'right'
   },
   '&.Mui-selected': {
-    backgroundColor: '#242223',
+    backgroundColor: palette.ink,
     '& .MuiTypography-root': {
-      color: '#F7F7F7'
+      color: palette.gray100
     }
   },
   '&.Mui-selected:hover': {
-    backgroundColor: '#242223',
+    backgroundColor: palette.ink,
     '& .MuiTypography-root': {
-      color: '#F7F7F7'
+      color: palette.gray100
     }
   },
   '& .MuiInput-input': {
@@ -75,12 +76,12 @@ export const ShowProductButton = styled(Button)(() => ({
   padding: '1.12rem',
   position: 'fixed',
   bottom: 0,
-  color: '#FFF',
-  backgroundColor: '#000',
+  color: palette.white,
+  backgroundColor: palette.black,
   '&:hover': {
-    backgroundColor: '#000'
+    backgroundColor: palette.black
   },
-  fontSize: '1rem',
-  fontWeight: 500,
+  fontSize: font.size.titleMedium,
+  fontWeight: font.weight.medium,
   lineHeight: '1.5rem'
 }))

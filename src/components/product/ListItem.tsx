@@ -8,6 +8,7 @@ import { PreviewProps } from "./Preview"
 import { ListDetailBox, ListImageBox } from "./preview.styles"
 import { IconLikeOff, IconLikeOn } from "../../assets/images"
 import { useLikes } from "../../store/likes"
+import { palette } from "../../styles/tokens"
 
 const ListItem: React.FC<PreviewProps> = ({
   imgsrc,
@@ -33,9 +34,9 @@ const ListItem: React.FC<PreviewProps> = ({
         <GridBox
           sx={{
             gridTemplateColumns: "119px auto",
-            borderTop: "1px solid #DADADA",
+            borderTop: `1px solid ${palette.gray300}`,
             "&:last-child": {
-              borderBottom: "1px solid #DADADA"
+              borderBottom: `1px solid ${palette.gray300}`
             }
           }}
         >

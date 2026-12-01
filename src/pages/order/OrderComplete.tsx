@@ -6,6 +6,7 @@ import { NaviWrap } from "../../components/navigationbar.styles"
 import { PrimaryButton, SecondaryButton } from "../../styles/buttons.styles"
 import { productImage } from "../../store/cart"
 import { OrderAmounts, won } from "../../utils/pricing"
+import { palette, font } from "../../styles/tokens"
 
 /** 주문서 → 주문 완료로 넘기는 내용 (react-router location.state) */
 export interface OrderCompleteState {
@@ -23,7 +24,7 @@ export const createOrderNo = (now = new Date(), random = Math.random) => {
 }
 
 const Row = ({ label, value, bold }: { label: string; value: string; bold?: boolean }) => (
-  <Box sx={{ display: "flex", justifyContent: "space-between", py: 0.75, fontSize: bold ? ".9375rem" : ".8125rem", fontWeight: bold ? "bold" : "normal", color: bold ? "#333" : "#707070" }}>
+  <Box sx={{ display: "flex", justifyContent: "space-between", py: 0.75, fontSize: bold ? ".9375rem" : ".8125rem", fontWeight: bold ? "bold" : "normal", color: bold ? palette.gray900 : palette.gray700 }}>
     <span>{label}</span>
     <span>{value}</span>
   </Box>
@@ -49,25 +50,25 @@ const OrderComplete: React.FC = () => {
     <>
       <Box sx={{ minHeight: "calc(100vh - 74px)", px: 2, pt: 7, pb: 4 }}>
         <Box sx={{ textAlign: "center" }}>
-          <Typography component="h1" sx={{ fontSize: "1.25rem", fontWeight: "bold", color: "#333" }}>
+          <Typography component="h1" sx={{ fontSize: font.size.titleLargeSmall, fontWeight: font.weight.bold, color: palette.gray900 }}>
             주문이 완료되었어요
           </Typography>
-          <Typography sx={{ mt: 1, fontSize: ".875rem", color: "#707070" }}>
-            주문번호 <strong style={{ color: "#333" }}>{order.orderNo}</strong>
+          <Typography sx={{ mt: 1, fontSize: font.size.titleSmall, color: palette.gray700 }}>
+            주문번호 <strong style={{ color: palette.gray900 }}>{order.orderNo}</strong>
           </Typography>
         </Box>
 
         <Box component="section" aria-labelledby="order-items" sx={{ mt: 5 }}>
-          <Typography id="order-items" component="h2" sx={{ fontSize: ".9375rem", fontWeight: "bold", mb: 2 }}>
+          <Typography id="order-items" component="h2" sx={{ fontSize: ".9375rem", fontWeight: font.weight.bold, mb: 2 }}>
             주문 상품 {order.lines.length}개
           </Typography>
           {order.lines.map((line, i) => (
             <Box key={`${line.productId}-${i}`} sx={{ display: "flex", gap: 2, mb: 2 }}>
-              <img src={productImage(line.productId)} alt={line.productName} width={72} height={72} style={{ objectFit: "cover", background: "#F7F7F7" }} />
-              <Box sx={{ flex: 1, fontSize: ".8125rem", color: "#707070" }}>
-                <Typography sx={{ fontSize: ".875rem", fontWeight: "bold", color: "#333" }}>{line.shopName} - {line.productName}</Typography>
+              <img src={productImage(line.productId)} alt={line.productName} width={72} height={72} style={{ objectFit: "cover", background: palette.gray100 }} />
+              <Box sx={{ flex: 1, fontSize: ".8125rem", color: palette.gray700 }}>
+                <Typography sx={{ fontSize: font.size.titleSmall, fontWeight: font.weight.bold, color: palette.gray900 }}>{line.shopName} - {line.productName}</Typography>
                 <div>{[line.option1, line.option2].filter(Boolean).join(" / ")} · {line.count}개</div>
-                <div style={{ color: "#333" }}>{won(line.price * line.count)}</div>
+                <div style={{ color: palette.gray900 }}>{won(line.price * line.count)}</div>
               </Box>
             </Box>
           ))}

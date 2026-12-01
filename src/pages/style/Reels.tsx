@@ -4,6 +4,7 @@ import WhiteTitle from "../../components/title/WhiteTitle"
 import NavigationBar from "../../components/NavigationBar"
 import { TitleSmallWhiteTypography } from "../../components/Typography"
 import { IconSpeechBubble, IconHeartWhite, user_profile } from "../../assets/images/"
+import { palette, font } from "../../styles/tokens"
 
 function Reels() {
   return (
@@ -16,10 +17,10 @@ function Reels() {
         <Box>
           <WhiteTitle title={["모던한 인테리어 디자인"]}/>
         </Box>
-        <Box sx={{position:"fixed", bottom:"74px", backgroundColor: "rgba(255, 255, 255, 0)", width: "100%", maxWidth:"420px", p: 2}}>
+        <Box sx={{position:"fixed", bottom:"74px", backgroundColor: palette.alpha.white0, width: "100%", maxWidth:"420px", p: 2}}>
           <Box sx={{display:"flex", alignItems:"center", mb:2}}>
             <img src={user_profile} alt="" style={{marginRight:"8px"}}/>
-            <TitleSmallWhiteTypography sx={{fontWeight:"bold"}}>
+            <TitleSmallWhiteTypography sx={{fontWeight:font.weight.bold}}>
               forebomi
             </TitleSmallWhiteTypography>
           </Box>

@@ -1,19 +1,20 @@
 import { styled } from "@mui/material/styles"
 import { Box } from "@mui/material"
+import { palette, font } from "../../../styles/tokens"
 
 export const AverageGrade = styled(Box)(() => ({
   textAlign: "center",
 
   "& .now, & .all": {
-    fontWeight: 500,
+    fontWeight: font.weight.medium,
   },
   "& .now": {
-    color: "#242223",
+    color: palette.ink,
     fontSize: "3rem",
   },
   "& .all": {
-    color: "#E4E4E4",
-    fontSize: "2rem",
+    color: palette.gray250,
+    fontSize: font.size.headlineLarge,
   },
   "& .grade_star": {
     display: "flex",
@@ -23,7 +24,7 @@ export const AverageGrade = styled(Box)(() => ({
   "& .grade_star .MuiSvgIcon-root": {
     width: "18px", 
     height: "18px", 
-    color: "#F95029"
+    color: palette.reviewAccent
   }
 }))
 
@@ -34,8 +35,8 @@ export const DetailGrade = styled(Box)(() => ({
     marginBottom: "4px",
   },
   "& .grade_number": {
-    color: "#707070",
-    fontSize: ".75rem",
+    color: palette.gray700,
+    fontSize: font.size.labelMedium,
   },
   "& .grade_pipe": {
     position: "relative",
@@ -43,14 +44,14 @@ export const DetailGrade = styled(Box)(() => ({
     flex: "1 1 auto",
     marginLeft: "4px",
     height: "8px",
-    backgroundColor: "#eee",
+    backgroundColor: palette.gray200,
   },
   "& .grade_pipe > span": {
     position: "absolute",
     top: 0,
     left: 0,
     height: "100%",
-    backgroundColor: "#242223",
+    backgroundColor: palette.ink,
   },
 }))
 
@@ -74,13 +75,13 @@ export const ReviewerInfo = styled(Box)(() => ({
     justifyContent: "space-between",
   },
   "& .nickname_date .nickname": {
-    color: "#000",
-    fontSize: ".875rem", 
-    fontWeight: "bold",
+    color: palette.black,
+    fontSize: font.size.titleSmall, 
+    fontWeight: font.weight.bold,
   },
   "& .nickname_date .date": {
-    color: "#000",
-    fontSize: ".75rem",
+    color: palette.black,
+    fontSize: font.size.labelMedium,
   },
   "& .grade_star": {
     display: "flex",
@@ -89,7 +90,7 @@ export const ReviewerInfo = styled(Box)(() => ({
   "& .grade_star .MuiSvgIcon-root": {
     width: "14px", 
     height: "14px", 
-    color: "#242223"
+    color: palette.ink
   }
 }))
 
@@ -112,37 +113,37 @@ export const UserPhotoWrap = styled(Box)(() => ({
     right: 12, 
     zIndex: 1, 
     padding: "3px 11px",
-    backgroundColor: "#000", 
-    color: "#fff",
-    fontSize: ".75rem",
+    backgroundColor: palette.black, 
+    color: palette.white,
+    fontSize: font.size.labelMedium,
   }
 }))
 
 export const ProductOptions = styled(Box)(() => ({
   "& .title": {
     flex: "0 0 66px", 
-    fontSize: ".75rem", 
-    color: "#666", 
-    fontWeight: "bold",
+    fontSize: font.size.labelMedium, 
+    color: palette.gray800, 
+    fontWeight: font.weight.bold,
   },
   "& .options": {
     display: "flex", 
   },
   "& .options > span": {
     marginRight: "20px",
-    color: "#707070", 
-    fontSize: ".75rem",
+    color: palette.gray700, 
+    fontSize: font.size.labelMedium,
   },
   "& .hash_tags": {
     display: "flex", 
     flexWrap: "wrap", 
-    color: "#707070", 
-    fontSize: ".75rem", 
+    color: palette.gray700, 
+    fontSize: font.size.labelMedium, 
   },
   "& .hash_tags > span": { 
     marginBottom: "8px", 
     marginRight: "8px",
     padding: "2px 4px", 
-    border: "1px solid #BDBDBD", 
+    border: `1px solid ${palette.gray400}`, 
   }
 }))

@@ -1,5 +1,6 @@
 import React, { useState } from "react"
 import { Box, Typography, FormControl, Input, FormHelperText } from "@mui/material"
+import { font } from "../../../styles/tokens"
 
 type IvalidatedProps = {
   validated: boolean[]
@@ -43,8 +44,8 @@ const UserId = ({validated, changeValidated, createUserId, changeUserData}:Ivali
   return (
     <Box sx={{ p: 2 }}>
       <Box sx={{ width: "100%", marginTop: 4 }}>
-        <Typography sx={{ fontSize: "1.5rem" }}>로그인에 사용할</Typography>
-        <Typography sx={{ fontSize: "1.5rem" }}>아이디를 입력해주세요</Typography>
+        <Typography sx={{ fontSize: font.size.headlineSmall }}>로그인에 사용할</Typography>
+        <Typography sx={{ fontSize: font.size.headlineSmall }}>아이디를 입력해주세요</Typography>
       </Box>
 
       <Box 
@@ -63,7 +64,7 @@ const UserId = ({validated, changeValidated, createUserId, changeUserData}:Ivali
             name="user_id"
             placeholder="이메일을 입력해주세요."
             type="text"
-            sx={{ "& > input": { height: "2.6875em", fontSize: ".875rem" } }}
+            sx={{ "& > input": { height: "2.6875em", fontSize: font.size.titleSmall } }}
             value={userId}
           />
           <FormHelperText>{idError.errorText}</FormHelperText>

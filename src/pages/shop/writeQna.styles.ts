@@ -1,11 +1,12 @@
 import { styled } from "@mui/material/styles"
 import { Box } from "@mui/material"
+import { palette, font } from "../../styles/tokens"
 
 export const ProductInfomation = styled(Box)(() => ({
   display: "flex", 
   alignItems: "center", 
   padding: "16px", 
-  background: "#FAFAFA",
+  background: palette.gray50,
   "& .image": {
     flex: "0 0 56px", 
     display: "flex", 
@@ -19,14 +20,14 @@ export const ProductInfomation = styled(Box)(() => ({
     }
   },
   "& > .text > p": { 
-    color: "#333", 
-    fontWeight: 500,
+    color: palette.gray900, 
+    fontWeight: font.weight.medium,
   }, 
   "& > .text .brand": { 
-    fontSize: ".75rem",
+    fontSize: font.size.labelMedium,
   }, 
   "& > .text .product": { 
-    fontSize: ".875rem",
+    fontSize: font.size.titleSmall,
   },
 }))
 
@@ -46,17 +47,17 @@ export const QnaTextField = styled(Box)(() => ({
   "& > input": {
     marginTop: "16px",
     width: "100%",
-    border: "1px solid #BDBDBD",
-    background: "#FAFAFA",
-    fontSize: ".75rem",
+    border: `1px solid ${palette.gray400}`,
+    background: palette.gray50,
+    fontSize: font.size.labelMedium,
     padding: "14px",
     boxSizing: "border-box",
   },
   "& > input + textarea": {
     marginTop: "16px",
     width: "100%",
-    border: "1px solid #BDBDBD",
-    fontSize: ".75rem",
+    border: `1px solid ${palette.gray400}`,
+    fontSize: font.size.labelMedium,
     padding: "14px",
     boxSizing: "border-box",
   }
@@ -79,7 +80,7 @@ export const QnaImageField = styled(Box)(() => ({
       width: "100%",
       height: "100%",
       overflow: "hidden",
-      background: "#000",
+      background: palette.black,
     },
     "& > div > img": {
       maxWidth: "100%",
@@ -89,8 +90,8 @@ export const QnaImageField = styled(Box)(() => ({
       position: 'absolute',
       top: 0,
       right: 0,
-      color: '#fff',
-      backgroundColor: '#242223',
+      color: palette.white,
+      backgroundColor: palette.ink,
     }
   },
   "& > .MuiButtonBase-root": {
@@ -98,10 +99,10 @@ export const QnaImageField = styled(Box)(() => ({
     width: "25%",
     padding: "25% 0 0 0",
     borderRadius: 0,
-    backgroundColor: "#242223",
-    color: "#fff",
+    backgroundColor: palette.ink,
+    color: palette.white,
     "&:hover": {
-      backgroundColor: "#242223",
+      backgroundColor: palette.ink,
     },
     "& > svg": {
       position: "absolute",
@@ -112,9 +113,9 @@ export const QnaImageField = styled(Box)(() => ({
 }))
 
 export const UploadNotice = styled(Box)(() => ({ 
-  fontSize: ".75rem", 
-  color: "#707070", 
+  fontSize: font.size.labelMedium, 
+  color: palette.gray700, 
   "p > span": { 
-    color: "#D32F2F" 
+    color: palette.error 
   } 
 }))

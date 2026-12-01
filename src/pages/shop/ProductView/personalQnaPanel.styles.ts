@@ -1,19 +1,20 @@
 import { styled } from "@mui/material/styles"
 import { Box, ButtonGroup } from "@mui/material"
 import { PrimaryButton } from "../../../styles/buttons.styles"
+import { palette, font } from "../../../styles/tokens"
 
 export const QnaButton = styled(PrimaryButton)(() => ({
   padding: "1.11rem .5rem",
-  fontSize: ".875rem",
+  fontSize: font.size.titleSmall,
   borderRadius: 0,
 }))
 
 export const CustomerService = styled(Box)(() => ({
   "& .title": {
     flex: "0 0 66px", 
-    fontSize: ".75rem", 
-    color: "#666", 
-    fontWeight: "bold",
+    fontSize: font.size.labelMedium, 
+    color: palette.gray800, 
+    fontWeight: font.weight.bold,
   },
   "& .information": {
     display: "flex", 
@@ -21,55 +22,55 @@ export const CustomerService = styled(Box)(() => ({
   },
   "& .information > span": {
     margin: "0 20px 4px 0",
-    color: "#666", 
-    fontSize: ".75rem",
+    color: palette.gray800, 
+    fontSize: font.size.labelMedium,
   },
 }))
 
 export const SellerInfomation = styled(Box)(() => ({
   "& .title": {
     flex: "0 0 120px", 
-    fontSize: ".75rem", 
-    color: "#707070", 
+    fontSize: font.size.labelMedium, 
+    color: palette.gray700, 
   },
   "& .information": {
-    color: "#333", 
-    fontSize: ".75rem",
+    color: palette.gray900, 
+    fontSize: font.size.labelMedium,
   },
 }))
 
 export const QnaListItem = styled(Box)(() => ({
   marginBottom: "20px",
-  border: "1px solid #DADADA",
+  border: `1px solid ${palette.gray300}`,
   "& .content": {
     padding: "13px", 
     width: "100%", 
     border: "none", 
     boxSizing: "border-box", 
-    fontSize: ".75rem",
+    fontSize: font.size.labelMedium,
   },
   "& .content.locked": {
-    color: "#707070", 
+    color: palette.gray700, 
   },
   "& .content_info": {
     display: "flex", 
-    borderTop: "1px solid #DADADA", 
+    borderTop: `1px solid ${palette.gray300}`, 
   },
   "& .content_info > div": { 
     flex: "1 1 auto", 
-    fontSize: ".75rem", 
+    fontSize: font.size.labelMedium, 
     boxSizing: "border-box",
   },
   "& .content_info .answer": {
     padding: "7px 0", 
-    borderRight: "1px solid #DADADA", 
+    borderRight: `1px solid ${palette.gray300}`, 
     maxWidth: "23%", 
-    fontWeight: "bold",
+    fontWeight: font.weight.bold,
     textAlign: "center",
   },
   "& .content_info .user_id": {
     padding: "7px 16px", 
-    borderRight: "1px solid #DADADA", 
+    borderRight: `1px solid ${palette.gray300}`, 
     maxWidth: "24%",
   },
   "& .content_info .date": {
@@ -80,12 +81,12 @@ export const QnaListItem = styled(Box)(() => ({
 export const QnaButtonGroup = styled(ButtonGroup)(() => ({
   "& > button": { 
     padding: "7px 15px", 
-    borderColor: "#DADADA", 
+    borderColor: palette.gray300, 
     borderRadius: 0, 
-    color: "#666666", 
-    fontSize: ".75rem" 
+    color: palette.gray800, 
+    fontSize: font.size.labelMedium 
   },
   "& > .MuiButton-root:hover": {
-    borderColor: "#DADADA",
+    borderColor: palette.gray300,
   }
 }))

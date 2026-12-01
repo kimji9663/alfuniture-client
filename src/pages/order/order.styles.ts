@@ -1,10 +1,11 @@
 import { styled } from "@mui/material/styles"
 import { Box, FormControl, FormControlLabel } from "@mui/material"
+import { palette, font } from "../../styles/tokens"
 
 export const OrderTitle = styled(Box)(() => ({
-  color: "#333",
-  fontSize: "1rem",
-  fontWeight: "bold",
+  color: palette.gray900,
+  fontSize: font.size.titleMedium,
+  fontWeight: font.weight.bold,
 })) 
 
 export const SearchZipcodeWrap = styled(FormControl)(() => ({
@@ -22,20 +23,20 @@ export const SearchZipcodeWrap = styled(FormControl)(() => ({
     width: "100%",
   },
   "& .MuiInputBase-root > input": {
-    fontSize: ".875rem",
+    fontSize: font.size.titleSmall,
   },
   "& .MuiButtonBase-root": {
     padding: 0,
     borderRadius: 0,
-    fontSize: ".875rem",
+    fontSize: font.size.titleSmall,
   },
 }))
 
 export const AgreeCheckbox = styled(FormControlLabel)(() => ({
   "& > span": {
-    color: "#333",
+    color: palette.gray900,
   },
   "& .sub": {
-    color: "#707070",
+    color: palette.gray700,
   }
 }))
