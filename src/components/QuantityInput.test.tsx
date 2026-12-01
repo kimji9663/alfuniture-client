@@ -3,7 +3,7 @@ import { fireEvent, render, screen } from "@testing-library/react"
 import QuantityInput from "./QuantityInput"
 
 const setup = (value = 2) => {
-  const onCommit = jest.fn()
+  const onCommit = vi.fn()
   const utils = render(<QuantityInput value={value} onCommit={onCommit} label="카멜피아 수량" />)
   const input = screen.getByRole("textbox", { name: "카멜피아 수량" }) as HTMLInputElement
   return { ...utils, input, onCommit }
@@ -69,7 +69,7 @@ it("같은 수량이면 확정하지 않는다", () => {
 })
 
 it("+/− 버튼 등으로 값이 바뀌면 표시를 맞춘다", () => {
-  const onCommit = jest.fn()
+  const onCommit = vi.fn()
   const { rerender } = render(<QuantityInput value={2} onCommit={onCommit} label="수량" />)
   rerender(<QuantityInput value={4} onCommit={onCommit} label="수량" />)
   expect(screen.getByRole("textbox", { name: "수량" })).toHaveValue("4")

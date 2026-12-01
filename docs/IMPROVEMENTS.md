@@ -21,8 +21,8 @@
 | 10 | P2 | 접근성 ✅ 완료 (2026-11-24, [결과](#10-결과-2026-11-24)) | S |
 | 11 | P2 | 테스트 복구 ✅ 완료 (2026-11-25, [결과](#11-결과-2026-11-25)) | S |
 | 12 | P2 | ESLint 경고 정리 ✅ 완료 (2026-11-25, [결과](#12-결과-2026-11-25)) | S |
-| 13 | P3 | 안 쓰는 패키지 제거 — 🔶 패키지 5개 제거 완료, 스타일 방식 통일 남음 (2026-11-25, [결과](#13-결과-2026-11-25)) | S |
-| 14 | P3 | CRA → Vite 이전 | L |
+| 13 | P3 | 안 쓰는 패키지 제거 — 🔶 패키지 5개 제거·의존성 분류 완료, 스타일 방식 통일 남음 (2026-11-25, [결과](#13-결과-2026-11-25)) | S |
+| 14 | P3 | CRA → Vite 이전 ✅ 완료 (2026-12-01, [결과](#14-결과-2026-12-01)) | L |
 
 ---
 
@@ -653,13 +653,93 @@
 
 **남은 일**
 - **스타일 방식 통일:** 화면 전체를 바꾸는 큰 작업이라 이번에 하지 않았습니다. 14번(Vite 이전) 이후, 디자인 시스템을 정할 때 함께 하는 것을 권합니다.
-- **의존성 분류:** 테스트용 패키지(`@testing-library/*`, `@types/jest`)가 `devDependencies`가 아닌 `dependencies`에 있습니다 (CRA 템플릿 기본값). 동작에는 영향이 없어 그대로 두었습니다.
+- **의존성 분류:** 테스트용 패키지(`@testing-library/*`, `@types/jest`)가 `devDependencies`가 아닌 `dependencies`에 있습니다 (CRA 템플릿 기본값). 동작에는 영향이 없어 그대로 두었습니다. → **해결 (2026-12-01, 14번):** 테스트·타입 패키지를 `devDependencies`로 옮김, `@types/jest`는 삭제
 
 ### 14. CRA → Vite 이전 (L)
 
 - `npm audit` 취약점 76개(critical 6, high 37) 대부분이 지원이 끝난 `react-scripts` 5에서 옵니다.
 - 빌드 시간(107초)도 크게 줄어듭니다.
 - 다른 작업이 안정된 뒤에 진행하는 게 안전합니다.
+
+#### 14. 결과 (2026-12-01)
+
+**결정 (권장안)**
+- 테스트는 **Vitest**로 옮깁니다. Vite 설정을 같이 써서 swiper ESM 우회 설정이 필요 없습니다.
+- ESLint는 **새 설정(flat config)**으로 바꾸고, CRA와 같은 수준의 규칙을 씁니다.
+- 지원 브라우저는 **Vite 기본값**(최신 브라우저)을 씁니다. legacy 플러그인은 넣지 않았습니다.
+- **PR 1개**로 진행하고, 커밋은 단계별로 나눕니다.
+
+**한 일**
+- **빌드:** `react-scripts`를 지우고 Vite 8(Rolldown)로 바꿨습니다 (`vite.config.mts`).
+  - 출력 폴더는 CRA와 같은 `build/`입니다. 그래서 Netlify 설정, `serve-build.js`, E2E는 고치지 않았습니다.
+  - 개발 서버 포트도 3000 그대로입니다.
+  - `index.html`을 루트로 옮기고, `%PUBLIC_URL%`과 CRA 안내 주석을 지웠습니다.
+- **SVG:** `vite-plugin-svgr`를 이름 export 모드로 설정해서 `import { ReactComponent as X } from "*.svg"` 44곳을 **그대로** 씁니다. 파일 URL이 필요한 7곳만 `?url`을 붙였습니다.
+- **이미지 인라인 끔** (`assetsInlineLimit: 0`)
+  - Vite 기본값은 4KB 미만 이미지를 base64로 JS 안에 넣습니다.
+  - 그 결과 썸네일 webp 50개가 첫 화면 JS에 들어가 gzip 282KB가 됐습니다. CRA는 webp를 인라인하지 않았습니다.
+  - 끄고 나서 194KB가 됐습니다.
+- **청크 묶기** (`codeSplitting.groups`)
+  - 기본 자동 분할은 MUI 공용 코드를 작은 파일 수십 개로 나눴습니다. 그래서 `/shop`을 처음 열 때 JS 요청이 26개였고, Slow 4G에서 LCP가 CRA보다 약 300ms 느렸습니다 (2,958ms vs 2,663ms).
+  - 4가지 방식을 측정해서 비교했고, **첫 화면 코드(`initial`)와 페이지 2개 이상이 함께 쓰는 코드(`shared`)를 각각 한 파일로** 묶는 방식을 골랐습니다.
+  - 홈은 JS 1개, `/shop`과 상품 상세는 3개를 받습니다.
+- **TypeScript 4.9 → 5.9:** `moduleResolution: "bundler"`, `target: ES2020`, `src/vite-env.d.ts`(SVG 타입 포함)
+- **Vitest 5** (jsdom)
+  - `jest.*` 15곳을 `vi.*`로 바꿨습니다. `jest.mock`은 `vi.mock(importOriginal)`로 바꿨습니다.
+  - `jest-dom`을 v6으로 올렸습니다 (`@testing-library/jest-dom/vitest`).
+  - `package.json`의 swiper 우회 설정(`transformIgnorePatterns`·`moduleNameMapper`)을 지웠습니다.
+  - React가 다시 던지는 의도된 오류를 jsdom이 "uncaught"로 출력하던 것을 테스트 2곳에서 숨겼습니다.
+- **ESLint 9** (`eslint.config.mjs`)
+  - `typescript-eslint`, `react-hooks`, `jsx-a11y`를 씁니다. CRA(`react-app`)가 켜 둔 접근성 규칙과 같은 목록입니다.
+  - `no-explicit-any`는 끄고 22곳은 남은 일로 둡니다.
+  - 새로 나온 `prefer-const` 7곳은 자동 수정했습니다 (`let` → `const`, 동작 변화 없음).
+- **타입 검사:** Vite는 타입 검사를 하지 않으므로 `npm run build`가 `tsc --noEmit`을 먼저 실행합니다.
+- **청크 로드 실패 복구:** Vite의 오류 문구(`Failed to fetch dynamically imported module`, `Unable to preload`)도 인식합니다.
+  - 처음에는 `vite:preloadError`에서 바로 새로 고쳤는데, 라우터가 이동하기 전이라 **이전 주소(홈)로 새로 고쳐지는 문제**가 있었습니다.
+  - 그래서 CRA 때처럼 라우터 오류 화면(`RouteError`)에서 새로 고치도록 두었습니다.
+- **E2E**
+  - 청크 경로를 `/static/js/*.chunk.js`에서 `/assets/*.js`로 바꿨습니다.
+  - "계속 실패" 테스트가 진입 파일까지 깨뜨려 빈 화면이 되던 것을 고쳐서, 코드 분할 청크만 실패하게 했습니다.
+  - 찜 화면이 그려지기 전에 카드를 세던 테스트 2곳에 대기를 추가했습니다. 청크 로드 시점이 바뀌면서 드러난 기존 경쟁 상태입니다.
+- **CI:** Vitest, 타입 검사와 빌드, `npm run lint`를 실행하도록 바꿨습니다.
+- **의존성 정리:** 테스트·타입 패키지를 `devDependencies`로 옮기고(13번 남은 일), `@types/node`를 16에서 24로 올렸습니다.
+- **측정 스크립트** `scripts/measure-perf.js`: 번들 크기와 경로별 5회 로드 중앙값을 잽니다 (모바일, CPU 4x, Slow 4G, gzip, 캐시 끔).
+
+**결과** (같은 PC, 같은 측정 스크립트. 원본: [`perf-before-vite.json`](logs/perf-before-vite.json) → [`perf-after-vite.json`](logs/perf-after-vite.json), [`npm-audit-vite.json`](logs/npm-audit-vite.json))
+
+| 항목 | CRA | Vite | 변화 |
+| --- | --: | --: | --- |
+| `npm audit` | 79개 (C7 · H39 · M19 · L14) | **8개** (C1 · H6 · M1) | −71 |
+| 설치 패키지 수 | 1,541 | **524** | −66% |
+| 빌드 시간 (`npm run build`, 타입 검사 포함) | 36~49초 | **13초** (Vite 자체 5.4초) | 약 −70% |
+| 단위 테스트 실행 (138개) | Jest 55초 | **Vitest 34초** | −38% |
+| JS 전체 (gzip) | 404KB · 53파일 | **294KB · 37파일** | −27% |
+| 첫 화면 JS (`/` 전송량) | 196.6KB | **187.9KB** | −4% |
+| 빌드 폴더 | 9.8MB | **4.7MB** | 소스맵(.map)을 만들지 않음 (CRA는 배포 폴더에 소스맵 포함) |
+
+| 페이지 (중앙값) | FCP | LCP | TBT | JS 요청 |
+| --- | --: | --: | --: | --: |
+| `/` | 2,003 → **1,912ms** | 2,316 → **2,228ms** | 505 → **444ms** | 1 → 1 |
+| `/shop` | 1,728 → **1,583ms** | 2,663 → **2,556ms** | 518 → **423ms** | 7 → 3 |
+| `/shop/product/camelfton` | 1,704 → **1,579ms** | 2,704 → **2,569ms** | 552 → **486ms** | 8 → 3 |
+
+- 측정값은 실행할 때마다 ±100ms 정도 흔들립니다. 세 페이지 모두 같은 방향(개선)이라 CRA보다 느려지지 않았다고 판단합니다.
+- README 4절의 Lighthouse(DevTools) 수치와는 측정 방법이 달라서 직접 비교하지 않습니다.
+
+**검증**
+- `tsc`, ESLint 0, Vitest 138개 통과
+- E2E 96개를 3번씩 반복해서 모두 통과 (288회, 청크 묶기 적용 뒤 다시 2번씩 192회)
+- 개발 서버(`npm start`)에서 주요 5개 경로를 오류 없이 렌더링
+
+**남은 일**
+- **남은 취약점 8개:** 모두 개별 패키지 업그레이드로 해결할 수 있습니다. 별도 PR을 권합니다.
+  - `react-router` 6.15: 오픈 리다이렉트, high. 6.x 안에서 업데이트하면 됩니다.
+  - `swiper` 10: 프로토타입 오염, critical. 메이저 업그레이드라 화면 확인이 필요합니다.
+  - `@babel/runtime`: MUI 하위 의존성
+  - 개발용 `playwright`·`sharp`
+- **첫 화면 JS 194KB (gzip):** React, MUI, Emotion, 라우터, 홈 화면이 들어 있습니다. 홈 아래쪽 섹션이나 목업 데이터를 나누면 더 줄일 수 있습니다.
+- **지원 브라우저:** 최신 브라우저(Vite 기본값)입니다. 오래된 브라우저 지원이 필요해지면 `@vitejs/plugin-legacy`를 넣습니다.
+- **스타일 방식 통일** (13번): 이제 진행할 수 있습니다.
 
 ---
 

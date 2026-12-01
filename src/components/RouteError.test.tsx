@@ -5,11 +5,11 @@ import RouteError from "./RouteError"
 import NotFound from "../pages/NotFound"
 import { reloadOnceForChunkError } from "../utils/chunkError"
 
-jest.mock("../utils/chunkError", () => ({
-  ...jest.requireActual("../utils/chunkError"),
-  reloadOnceForChunkError: jest.fn(),
+vi.mock("../utils/chunkError", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("../utils/chunkError")>()),
+  reloadOnceForChunkError: vi.fn(),
 }))
-const reloadMock = reloadOnceForChunkError as jest.Mock
+const reloadMock = vi.mocked(reloadOnceForChunkError)
 
 const Boom = () => {
   throw new Error("렌더링 중 오류")
@@ -36,13 +36,18 @@ const renderAt = (path: string) => {
   return render(<RouterProvider router={router} />)
 }
 
+// 렌더링 오류는 React가 다시 던지는데, jsdom이 이를 "uncaught"로 출력하지 않게 한다 (의도된 오류)
+const silence = (e: ErrorEvent) => e.preventDefault()
+beforeAll(() => window.addEventListener("error", silence))
+afterAll(() => window.removeEventListener("error", silence))
+
 beforeEach(() => {
   reloadMock.mockReset()
   // 라우터·React가 잡은 오류를 콘솔에 찍는 것은 의도된 동작이라 테스트 출력에서 숨긴다
-  jest.spyOn(console, "error").mockImplementation(() => {})
-  jest.spyOn(console, "warn").mockImplementation(() => {})
+  vi.spyOn(console, "error").mockImplementation(() => {})
+  vi.spyOn(console, "warn").mockImplementation(() => {})
 })
-afterEach(() => jest.restoreAllMocks())
+afterEach(() => vi.restoreAllMocks())
 
 it("렌더링 오류 → 흰 화면 대신 '문제가 발생했어요'와 버튼", async () => {
   renderAt("/boom")

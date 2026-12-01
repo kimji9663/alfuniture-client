@@ -73,14 +73,14 @@ const FilterDrawer: React.FC<FilterDrawerProps> = ({
     : clickShowProduct(selected)
 
   const handleClickOption = (item: FilterOption) => () => {
-    let copy = [...selected]
-    let idx = copy.indexOf(item)
+    const copy = [...selected]
+    const idx = copy.indexOf(item)
     idx === -1 ? copy.push(item) : copy.splice(idx, 1)
     setSelected(copy)
   };
   const handleClickX = (item: FilterOption) => {
-    let copy = [...selected]
-    let idx = copy.indexOf(item)
+    const copy = [...selected]
+    const idx = copy.indexOf(item)
     if (idx !== -1) copy.splice(idx, 1)
     setSelected(copy)
   }

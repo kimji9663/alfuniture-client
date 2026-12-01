@@ -1,0 +1,98 @@
+{
+  "before_cra": {
+    "vulnerabilities": {
+      "info": 0,
+      "low": 14,
+      "moderate": 19,
+      "high": 39,
+      "critical": 7,
+      "total": 79
+    },
+    "dependencies": 1541
+  },
+  "after_vite": {
+    "vulnerabilities": {
+      "info": 0,
+      "low": 0,
+      "moderate": 1,
+      "high": 6,
+      "critical": 1,
+      "total": 8
+    },
+    "dependencies": 524,
+    "remaining": {
+      "@babel/runtime": {
+        "severity": "moderate",
+        "via": [
+          "Babel has inefficient RegExp complexity in generated code with .replace when transpiling named capturing groups"
+        ],
+        "fixAvailable": true
+      },
+      "@playwright/test": {
+        "severity": "high",
+        "via": [
+          "playwright"
+        ],
+        "fixAvailable": true
+      },
+      "@remix-run/router": {
+        "severity": "high",
+        "via": [
+          "React Router vulnerable to XSS via Open Redirects",
+          "React Router's same-origin redirect with path starting // causes open redirect via protocol-relative URL reinterpretation"
+        ],
+        "fixAvailable": true
+      },
+      "playwright": {
+        "severity": "high",
+        "via": [
+          "Playwright downloads and installs browsers without verifying the authenticity of the SSL certificate"
+        ],
+        "fixAvailable": true
+      },
+      "react-router": {
+        "severity": "high",
+        "via": [
+          "@remix-run/router",
+          "React Router has unexpected external redirect via untrusted paths",
+          "React Router: Open redirect via backslash in <Link> and useNavigate (CVE-2025-68470 bypass)",
+          "React Router: Arbitrary Constructor Injection via deserializeErrors() in React Router SSR Hydration",
+          "React Router's same-origin redirect with path starting // causes open redirect via protocol-relative URL reinterpretation"
+        ],
+        "fixAvailable": true
+      },
+      "react-router-dom": {
+        "severity": "high",
+        "via": [
+          "@remix-run/router",
+          "react-router"
+        ],
+        "fixAvailable": true
+      },
+      "sharp": {
+        "severity": "high",
+        "via": [
+          "sharp inherited vulnerabilities in libvips: CVE-2026-33327, CVE-2026-33328, CVE-2026-35590, CVE-2026-35591",
+          "sharp: Vulnerabilities in libheif: GHSA-g89c-p67h-r497 and GHSA-2jg2-4ch7-h545",
+          "sharp : Vulnerability in librsvg dependency CVE-2026-96889"
+        ],
+        "fixAvailable": {
+          "name": "sharp",
+          "version": "0.35.6",
+          "isSemVerMajor": true
+        }
+      },
+      "swiper": {
+        "severity": "critical",
+        "via": [
+          "Prototype pollution in swiper"
+        ],
+        "fixAvailable": {
+          "name": "swiper",
+          "version": "14.5.0",
+          "isSemVerMajor": true
+        }
+      }
+    }
+  }
+}

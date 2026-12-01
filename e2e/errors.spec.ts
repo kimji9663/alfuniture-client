@@ -8,9 +8,15 @@ const indexHtml = fs.readFileSync(path.join(__dirname, "../build/index.html"), "
  * 새 버전 배포 직후 상황 재현: 예전 청크 파일이 지워져서
  * Netlify(_redirects: /* /index.html 200)가 JS 대신 index.html을 돌려주는 경우
  */
+/** index.html이 직접 불러오는 JS (진입 파일·런타임): 새 배포에도 새 index.html이 가리키므로 항상 있다 */
+const entryFiles = Array.from(indexHtml.matchAll(/(?:src|href)="(\/assets\/[^"]+\.js)"/g), (m) => m[1])
+
 async function serveHtmlForChunks(page: Page, shouldBreak: () => boolean) {
-  await page.route(/\/static\/js\/.+\.chunk\.js$/, (route) =>
-    shouldBreak() ? route.fulfill({ status: 200, contentType: "text/html", body: indexHtml }) : route.continue(),
+  // Vite 빌드의 JS는 모두 /assets/*.js. 진입 파일을 뺀 나머지가 코드 분할 청크
+  await page.route(/\/assets\/.+\.js$/, (route) =>
+    shouldBreak() && !entryFiles.includes(new URL(route.request().url()).pathname)
+      ? route.fulfill({ status: 200, contentType: "text/html", body: indexHtml })
+      : route.continue(),
   )
 }
 

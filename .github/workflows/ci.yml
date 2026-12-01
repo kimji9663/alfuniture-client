@@ -26,16 +26,16 @@ jobs:
       - name: 의존성 설치
         run: npm ci
 
-      - name: 단위·화면 테스트 (Jest)
-        run: npm test -- --watchAll=false
+      - name: 단위·화면 테스트 (Vitest)
+        run: npx vitest run
 
-      # CRA는 CI=true(Actions 기본값)이면 ESLint 경고를 오류로 보고 빌드를 실패시킨다.
-      # 경고를 0개로 정리했으므로(docs/IMPROVEMENTS.md 12번) 새 경고가 생기면 여기서 막힌다.
-      - name: 프로덕션 빌드
+      # Vite는 타입 검사를 하지 않으므로 build 스크립트가 tsc --noEmit을 먼저 실행한다 (타입 오류면 실패)
+      - name: 타입 검사 + 프로덕션 빌드
         run: npm run build
 
+      # CRA 때는 빌드가 ESLint도 실행했지만 Vite는 하지 않으므로 여기서만 검사한다
       - name: ESLint (src 전체, 테스트 파일 포함, 경고 0개 유지)
-        run: npx eslint "src/**/*.{ts,tsx}" --max-warnings=0
+        run: npm run lint
 
       - name: Playwright 브라우저 설치
         run: npx playwright install --with-deps chromium

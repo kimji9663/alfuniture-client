@@ -66,7 +66,7 @@ const OrderInfomation = ({ selectedCard, setSelectedCard, selectedDelivery, setS
 
   const handleCheckDelivery = (event: React.SyntheticEvent) => {
     setSelectDelivery(event.currentTarget.id)
-    let deliveryName = event.currentTarget.id === 'check_quick' ? '빠른배송' : '일반배송'
+    const deliveryName = event.currentTarget.id === 'check_quick' ? '빠른배송' : '일반배송'
     setSelectedOption({...selectedOption, delivery: deliveryName })
     setSelectedDelivery(deliveryName)
   }

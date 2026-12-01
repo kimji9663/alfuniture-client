@@ -37,7 +37,7 @@ const PersonalQnaPanel = () => {
 
   const hideUserId = (id:string) => {
     let maskedId = ""
-    let slicedId = id.split("@")[0] // @뒤 이메일 도메인 생략
+    const slicedId = id.split("@")[0] // @뒤 이메일 도메인 생략
     if (slicedId.length < 7) {
       // 아이디가 7자리 미만일 경우 자릿수 절반 마스킹
       const regex = slicedId.slice(slicedId.length / 2)

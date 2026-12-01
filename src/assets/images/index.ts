@@ -1,6 +1,6 @@
-import icon_cart from "./icon_cart.svg"
-import icon_notice from "./icon_notice.svg"
-import icon_back from "./icon_notice.svg"
+import icon_cart from "./icon_cart.svg?url"
+import icon_notice from "./icon_notice.svg?url"
+import icon_back from "./icon_notice.svg?url"
 
 // Component
 import { ReactComponent as IconHome } from "./icon_home.svg"
@@ -51,10 +51,10 @@ import { ReactComponent as IconHeartWhite } from "./icon_heart_white.svg"
 // Image
 import logo from "./logo.webp"
 import thumb_brand01 from "./thumb_brand01.webp"
-import icon_kakao from "./icon_sns_kakao.svg"
-import icon_naver from "./icon_sns_naver.svg"
-import icon_facebook from "./icon_sns_facebook.svg"
-import icon_apple from "./icon_sns_apple.svg"
+import icon_kakao from "./icon_sns_kakao.svg?url"
+import icon_naver from "./icon_sns_naver.svg?url"
+import icon_facebook from "./icon_sns_facebook.svg?url"
+import icon_apple from "./icon_sns_apple.svg?url"
 import img_Aclass from "./img_a_class.webp"
 import user_profile from "./user_profile.webp"
 

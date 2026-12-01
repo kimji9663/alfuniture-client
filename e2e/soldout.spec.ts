@@ -8,8 +8,11 @@ import { CART_KEY, cartBuyButton, cartPayment, collectPageErrors, orderAmounts }
  */
 
 /** 찜 목록 화면의 상품명 (표시 순서대로) */
-const likedNames = (page: Page) =>
-  page.locator(".MuiPaper-root").evaluateAll((cards) => cards.map((c) => c.querySelectorAll("p")[2]?.textContent?.trim() ?? ""))
+const likedNames = async (page: Page) => {
+  // 찜 화면은 코드 분할 청크라 카드가 그려질 때까지 기다린 뒤 읽는다
+  await page.locator(".MuiPaper-root").first().waitFor()
+  return page.locator(".MuiPaper-root").evaluateAll((cards) => cards.map((c) => c.querySelectorAll("p")[2]?.textContent?.trim() ?? ""))
+}
 
 /** 상품 카드: 상품명을 포함하는 카드(Paper) */
 const productCard = (page: Page, productName: string) =>

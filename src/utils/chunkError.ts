@@ -2,7 +2,8 @@
  * 코드 분할 청크 로드 실패 처리
  *
  * 새 버전을 배포하면 예전 main.js를 들고 있던 사용자가 이미 지워진 청크를 요청하게 된다.
- * (Netlify _redirects가 없는 파일에 index.html을 돌려줘서 webpack이 ChunkLoadError를 던짐)
+ * (Netlify _redirects가 없는 파일에 index.html을 돌려줘서 import()가 "Failed to fetch dynamically imported module"로 실패.
+ *  CRA(webpack) 시절의 ChunkLoadError 문구도 계속 인식한다)
  * 이 경우 페이지를 한 번 새로 고치면 새 main.js를 받아 해결된다.
  * 단, 네트워크가 끊긴 경우 등 새로 고쳐도 계속 실패하면 무한 새로 고침이 되므로 일정 시간 안에는 한 번만 한다.
  */
@@ -18,6 +19,8 @@ export function isChunkLoadError(error: unknown): boolean {
     e?.name === "ChunkLoadError" ||
     /Loading (CSS )?chunk [\w-]+ failed/i.test(message) ||
     /Failed to fetch dynamically imported module/i.test(message) ||
+    // Vite: 청크가 함께 쓰는 CSS·JS를 미리 받지 못함 (vite:preloadError)
+    /Unable to preload (CSS|JS)? ?for/i.test(message) ||
     /error loading dynamically imported module/i.test(message)
   )
 }
