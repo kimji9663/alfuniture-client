@@ -2,8 +2,11 @@ import { Page, expect, test } from "@playwright/test"
 import { LIKES_KEY, collectPageErrors, likeButton } from "./helpers"
 
 /** 찜 목록 화면의 상품명 (표시 순서대로) */
-const likedNames = (page: Page) =>
-  page.locator(".MuiPaper-root").evaluateAll((cards) => cards.map((c) => c.querySelectorAll("p")[2]?.textContent?.trim() ?? ""))
+const likedNames = async (page: Page) => {
+  // 찜 화면은 코드 분할 청크라 카드가 그려질 때까지 기다린 뒤 읽는다
+  await page.locator(".MuiPaper-root").first().waitFor()
+  return page.locator(".MuiPaper-root").evaluateAll((cards) => cards.map((c) => c.querySelectorAll("p")[2]?.textContent?.trim() ?? ""))
+}
 
 test.describe("찜", () => {
   test("첫 방문: 예시 4개, 하트가 모두 켜져 있다", async ({ page }) => {
@@ -75,6 +78,7 @@ test.describe("찜", () => {
     const errors = collectPageErrors(page)
     await page.goto("/like")
     const pressed = page.locator('button[aria-label="좋아요"][aria-pressed="true"]')
+    await pressed.first().waitFor() // 찜 화면(코드 분할 청크)이 그려진 뒤에 센다
     while ((await pressed.count()) > 0) await pressed.first().click()
     await expect(page.getByText("상품이 없습니다.")).toBeVisible()
 

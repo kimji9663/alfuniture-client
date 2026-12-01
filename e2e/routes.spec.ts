@@ -24,7 +24,7 @@ test.describe("모든 경로 스모크", () => {
       await page.goto(route)
       await expect(page.locator("#root")).not.toBeEmpty()
       await expect.poll(async () => (await page.locator("#root").innerText()).trim().length).toBeGreaterThan(0)
-      expect(failed.filter((u) => u.includes("/static/js/"))).toEqual([])
+      expect(failed.filter((u) => /\/assets\/.+\.js$/.test(u))).toEqual([])
       // 같은 id가 두 번 나오면 라벨·스크린리더가 엉뚱한 요소를 가리킨다
       const duplicateIds = await page.evaluate(() => {
         const seen = new Map<string, number>()
