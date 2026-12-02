@@ -1,4 +1,3 @@
-/** @jsxImportSource @emotion/react */
 import NavigationBar from "../../components/NavigationBar"
 import { Box } from "@mui/material"
 import RightImageCard from "./RightImageCard"

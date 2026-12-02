@@ -1,4 +1,3 @@
-/** @jsxImportSource @emotion/react */
 import NavigationBar from "../../components/NavigationBar"
 import { Box } from "@mui/material"
 import {aerobiey02, aerobiey03, aerobiey04, aerobiey05} from "../../assets/images/brand"

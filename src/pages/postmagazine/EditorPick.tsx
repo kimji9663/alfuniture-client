@@ -1,4 +1,3 @@
-/** @jsxImportSource @emotion/react */
 import NoTitle from "../../components/title/NoTitle"
 import NavigationBar from "../../components/NavigationBar"
 import { Box } from "@mui/material"

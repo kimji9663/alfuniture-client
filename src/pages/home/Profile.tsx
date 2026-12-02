@@ -1,4 +1,3 @@
-/** @jsxImportSource @emotion/react */
 import React, { useState } from "react"
 import NavigationBar from "../../components/NavigationBar"
 import { jamesLee } from "../../assets/images/brand"

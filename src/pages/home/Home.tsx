@@ -1,4 +1,3 @@
-/** @jsxImportSource @emotion/react */
 import React from "react"
 import LogoTitle from "../../components/title/LogoTitle"
 import NavigationBar from "../../components/NavigationBar"

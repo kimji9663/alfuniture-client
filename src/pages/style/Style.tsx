@@ -1,4 +1,3 @@
-/** @jsxImportSource @emotion/react */
 import React, { useState } from "react"
 import LogoTitle from "../../components/title/LogoTitle"
 import {TabPanel, TabProps} from "../../components/Tabs"

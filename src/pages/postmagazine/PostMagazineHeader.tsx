@@ -1,4 +1,3 @@
-/** @jsxImportSource @emotion/react */
 import NoTitle from "../../components/title/NoTitle"
 import { Box } from "@mui/material"
 import { IconDownWhite } from "../../assets/images"

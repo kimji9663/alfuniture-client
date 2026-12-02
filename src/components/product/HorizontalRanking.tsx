@@ -1,4 +1,3 @@
-/** @jsxImportSource @emotion/react */
 import { Typography, Box } from "@mui/material"
 import { palette, font } from "../../styles/tokens"
 
