@@ -1,4 +1,5 @@
-import React, { MouseEvent, useRef, useState } from "react"
+import React, { MouseEvent, useMemo, useRef, useState } from "react"
+import { useSearchParams } from "react-router-dom"
 import PreviewItem from "../../components/product/Preview"
 import { Box, Button, Typography } from "@mui/material"
 import NavigationBar from "../../components/NavigationBar"
@@ -9,6 +10,8 @@ import FilterMenu from "./Filters"
 import { FilterOption, FilterTypes } from "./Filters/filters"
 import { shopProductData } from "../../data"
 import { PriceRange, SelectedFilters, filterProducts, isPriceRangeActive, priceSummary } from "./filterProducts"
+import { FilterOptionsState, parseFilterParams, toFilterParams } from "./filterParams"
+import { useScrollRestoration } from "../../utils/useScrollRestoration"
 import { PrimaryButton } from "../../styles/buttons.styles"
 import { palette, font } from "../../styles/tokens"
 
@@ -16,10 +19,18 @@ const ProductList = () => {
   const title = ["가구"];
   const [filterType, setFilterType] = useState<any>();
   const [isFilterOpen, setIsFilterOpen] = useState(false);
-  const [filterOptions, setFilterOptions] = useState<typeof FilterTypes>({});
-  const [priceRange, setPriceRange] = useState<PriceRange>({});
+
+  // 고른 필터는 주소에 둔다: 상품 상세에 갔다가 돌아와도, 새로 고쳐도, 링크를 공유해도 같은 목록 (filterParams.ts)
+  const [searchParams, setSearchParams] = useSearchParams()
+  const { options: filterOptions, price: priceRange } = useMemo(() => parseFilterParams(searchParams), [searchParams])
+  // 필터를 바꿀 때마다 기록을 쌓지 않고 교체한다 (뒤로 가기는 필터 단계가 아니라 이전 페이지로)
+  const setFilters = (options: FilterOptionsState, price: PriceRange) =>
+    setSearchParams(toFilterParams({ options, price }), { replace: true, preventScrollReset: true })
 
   const filterRef = useRef<HTMLDivElement | null>(null);
+  // 목록 상자의 스크롤 위치: 상세에서 돌아오면 보던 위치로
+  const listRef = useRef<HTMLDivElement | null>(null);
+  const onListScroll = useScrollRestoration(listRef);
 
   // 고른 필터로 목록을 거른다 (같은 분류 안은 OR, 분류끼리는 AND, 가격은 범위)
   const selected: SelectedFilters = Object.fromEntries(
@@ -35,17 +46,11 @@ const ProductList = () => {
   const handleClickShow = (options: FilterOption[], price?: PriceRange) => (event: MouseEvent<HTMLElement>) => {
     setIsFilterOpen(false)
     setFilterType(undefined)
-    if (filterType === "가격") setPriceRange(price ?? {})
-    else addOptions(options)
+    if (filterType === "가격") setFilters(filterOptions, price ?? {})
+    else setFilters({ ...filterOptions, [filterType]: options }, priceRange)
   };
 
-  const addOptions = (options: FilterOption[]) => {
-    setFilterOptions({ ...filterOptions, [filterType]: options })
-  };
-  const resetFilters = () => {
-    setFilterOptions({})
-    setPriceRange({})
-  }
+  const resetFilters = () => setFilters({}, {})
   const isTypeActive = (type: string) =>
     type === "가격" ? isPriceRangeActive(priceRange) : !!filterOptions[type]?.length
   const getFilterSummary = (type: string) => {
@@ -60,7 +65,7 @@ const ProductList = () => {
   return (
     <>
       <LeftTitle title={title} />
-      <Box sx={{ height: "calc(100vh - 131px)", overflow: "auto" }}>
+      <Box ref={listRef} onScroll={onListScroll} sx={{ height: "calc(100vh - 131px)", overflow: "auto" }}>
         <FilterContainer ref={filterRef}>
           <FilterTypeContainer>
             {Object.keys(FilterTypes).map((type, idx) => (
