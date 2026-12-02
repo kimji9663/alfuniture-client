@@ -89,7 +89,7 @@ const ProductDetail = ({ item }: { item: Product }) => {
   // 목업에 가격이 없는 상품은 "가격 미정", 품절 상품은 "품절"로 보여 주고 구매를 막는다
   const priced = item.price > 0
   const purchasable = priced && !item.soldOut
-  const brandData = { ...brandInfo(item.shopName), isLiked: false }
+  const brandData = brandInfo(item.shopName)
 
   useEffect(() => {
     document.title = `${item.productName} | Alfuniture`

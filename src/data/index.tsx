@@ -1,5 +1,5 @@
 import { sofa01, sofa02, sofa03, sofa04, sofa05, table01, chair01, chair02, chair03, chair04, light01, rankingItem01, rankingItem02, rankingItem03, rankingItem04, rankingItem05, rankingItem06, jamesLee01, jamesLee02, jamesLee03, jamesLee04, onerain01, onerain02, onerain03, aerobiey06, aerobiey07, aerobiey08, aerobiey09, henredn04, henredn05, henredn06, henredn07, umasqu04, umasqu05, umasqu06, umasqu07, recentlyProduct01, recentlyProduct02, recentlyProduct03, recentlyProduct04, recentlyProduct05, recentlyProduct06, recentlyProduct07, recentlyProduct08, recentlyProduct09, onerain_coupon03, deliveryProduct } from "./../assets/images/product"
-import { aerobiey, alfdn, clods, jameslee, onerain } from "../assets/images/logo"
+import { aerobiey, clods, jameslee, onerain } from "../assets/images/logo"
 import { onerainBrand, aerobiey01, alfdn01, alfdn02, alfdn03, alfdn04 } from "../assets/images/brand"
 import { thumb_brand01, logo as appLogo } from "../assets/images"
 import { styleBanner01, styleBanner03, styleBanner04, styleBanner05, styleBanner06, styleBanner07, brandCollectionVideo01, brandCollectionVideo02 } from "../assets/images/banner"
@@ -331,29 +331,6 @@ export const profileTagData = [
   },
 ]
 
-export const brandListData = [
-  {
-    id: "james_lee",
-    name: "James Lee",
-    logo: jameslee
-  },
-  {
-    id: "alfdn",
-    name: "ALFDN",
-    logo: alfdn
-  },
-  {
-    id: "rerobiey",
-    name: "Rerobiey",
-    logo: aerobiey
-  },
-  {
-    id: "clods",
-    name: "CLODS",
-    logo: clods
-  }
-]
-
 export const hasCouponData = [
   {
     imgsrc: onerain_coupon03,
@@ -401,7 +378,6 @@ export const getCouponData = [
     endDate: "20231128",
   },
 ]
-
 
 export const myDeliveryInfo = [
   {

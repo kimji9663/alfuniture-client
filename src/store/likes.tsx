@@ -1,6 +1,7 @@
 import React, { createContext, useContext, useEffect, useMemo, useReducer } from "react"
 import { likeProductData } from "../data"
 import { findProductByKey, productKey as catalogProductKey } from "../data/products"
+import { BrandLikesProvider } from "./brandLikes"
 
 /**
  * 상품 찜(좋아요) 전역 상태 (Context + useReducer)
@@ -121,7 +122,12 @@ export const LikesProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     }
   }, [items])
 
-  return <LikesContext.Provider value={value}>{children}</LikesContext.Provider>
+  // 브랜드 찜도 함께 제공한다 (src/store/brandLikes.tsx)
+  return (
+    <LikesContext.Provider value={value}>
+      <BrandLikesProvider>{children}</BrandLikesProvider>
+    </LikesContext.Provider>
+  )
 }
 
 export function useLikes(): LikesContextValue {

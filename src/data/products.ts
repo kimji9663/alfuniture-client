@@ -139,16 +139,29 @@ export const productPathFor = (p: ProductTarget) => {
   return found ? productPath(found.id) : "/shop"
 }
 
+/**
+ * 철자가 다른 같은 브랜드 (2026-12-02 결정)
+ * - ALFDEN = ALFDN (기존 코드도 둘 다 "알프든" 로고를 썼다)
+ * - Rerobiey = Aerobiey (찜 브랜드 목록 목업의 오타)
+ * Henredo와 Henredn은 별개 브랜드로 둔다 (/editor_pick/henredn 경로가 따로 있음)
+ */
+const BRAND_ALIASES: Record<string, string> = { alfden: "alfdn", rerobiey: "aerobiey" }
+
+/** 브랜드 키: 대소문자·띄어쓰기·" - Sofa" 차이를 없애고 같은 브랜드의 다른 철자를 합친다 ("One Rain"·"ONERAIN" → "onerain") */
+export const brandKey = (shopName: string) => {
+  const slug = brandSlug(shopName)
+  return BRAND_ALIASES[slug] ?? slug
+}
+
 /** 브랜드 버튼에 보여 줄 로고·한글 이름 (목업에 있는 브랜드만) */
 const BRANDS: Record<string, { logo?: string; description?: string }> = {
   aerobiey: { logo: aerobiey, description: "에어로우뷔" },
   alfdn: { logo: alfdn, description: "알프든" },
-  alfden: { logo: alfdn, description: "알프든" },
   clods: { logo: clods },
   jameslee: { logo: jameslee, description: "제임스 리" },
   onerain: { logo: onerain, description: "원레인" },
 }
 export const brandInfo = (shopName: string) => {
-  const b = BRANDS[brandSlug(shopName)] ?? {}
+  const b = BRANDS[brandKey(shopName)] ?? {}
   return { name: shopName.split(" - ")[0], description: b.description ?? "", image: b.logo ?? "" }
 }

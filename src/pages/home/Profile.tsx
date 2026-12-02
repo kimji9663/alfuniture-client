@@ -1,4 +1,5 @@
 import React, { useState } from "react"
+import { useBrandLikes } from "../../store/brandLikes"
 import NavigationBar from "../../components/NavigationBar"
 import { jamesLee } from "../../assets/images/brand"
 import { IconHeartBig, IconHeartBigRed } from "../../assets/images"
@@ -14,13 +15,13 @@ import { palette, font } from "../../styles/tokens"
 
 const Profile = () => {
   const [tabValue, setTabValue] = useState(0)
-  const [isLike, setIsLike] = useState(false)
+  // 브랜드 찜 (James Lee). 저장되어 찜 목록 브랜드 탭에도 보인다
+  const { isBrandLiked, toggleBrandLike } = useBrandLikes()
+  const isLike = isBrandLiked("James Lee")
   const handleLikeTab = (event:React.SyntheticEvent, newValue: number) => {
     setTabValue(newValue)
   }
-  const handleClickLike = (event: React.MouseEvent) => {
-    setIsLike(!isLike)
-  }
+  const handleClickLike = () => toggleBrandLike("James Lee")
   ScrollToTop();
   return (
     <>
@@ -32,10 +33,11 @@ const Profile = () => {
         </Box>
         <Box sx={{ mr: 2}}>
           
-          <IconButton aria-label="좋아요"
+          {/* 예전에는 아이콘이 반대였다 (찜하지 않았는데 빨간 하트) */}
+          <IconButton aria-label="James Lee 브랜드 찜" aria-pressed={isLike}
             onClick={handleClickLike}
           >
-            {isLike ? <IconHeartBig /> : <IconHeartBigRed />}
+            {isLike ? <IconHeartBigRed /> : <IconHeartBig />}
           </IconButton>
         </Box>
       </Box>
