@@ -767,8 +767,32 @@
 - **검증:** `tsc`, ESLint 0, Vitest 138개, E2E 96개, **스크린샷 비교 53개 픽셀 일치**
 
 **남은 일**
-- **거의 같은 회색 9가지 합치기** (`palette.nearGray.*`): 디자인 확인이 필요합니다. 합치면 `npm run test:visual:update`로 기준 이미지를 새로 만듭니다.
-- **같은 모양을 각 화면에서 따로 만든 스타일 컴포넌트:** 예를 들어 `FilterButton`·`FilterContainer`가 `like/List.styles.ts`와 `shop/productList.styles.ts`에 따로 있습니다. 공용 컴포넌트로 합칠 수 있지만, 화면별로 미세하게 다른지 확인이 필요해서 이번에는 하지 않았습니다.
+- **거의 같은 회색 9가지 합치기** (`palette.nearGray.*`): 디자인 확인이 필요합니다. 합치면 `npm run test:visual:update`로 기준 이미지를 새로 만듭니다. → **그대로 두기로 결정 (2026-12-02).** 화면을 바꾸지 않습니다. 새 코드에는 쓰지 않는다는 규칙만 유지합니다.
+- **같은 모양을 각 화면에서 따로 만든 스타일 컴포넌트:** 예를 들어 `FilterButton`·`FilterContainer`가 `like/List.styles.ts`와 `shop/productList.styles.ts`에 따로 있습니다. 공용 컴포넌트로 합칠 수 있지만, 화면별로 미세하게 다른지 확인이 필요해서 이번에는 하지 않았습니다. → **해결 (2026-12-02, 아래 ④)**
+
+**④ 같은 모양의 스타일 컴포넌트 합치기 (2026-12-02)**
+- **찾은 방법:** TypeScript 파서로 `styled(...)` 정의 130개를 읽고, 공백·따옴표·주석을 맞춘 뒤 내용이 같은 것끼리 묶었습니다. **완전히 같은 정의가 6묶음(12개)** 있었습니다.
+- **먼저 드러난 것: 실제로는 쓰지 않는 사본**
+  - 위에서 예로 든 찜 목록의 `FilterButton`·`FilterContainer`는 **`like/List.styles.ts` 파일 전체를 아무도 import하지 않았습니다.**
+  - `shop/productList.styles.ts`의 `FilterButton`, `order/couponSelector.styles.ts`의 `OutlinedTag`·`OutlinedCheckbox`도 쓰지 않는 사본이었습니다.
+  - ③에서 안 쓰는 컴포넌트를 지울 때 **이름만 비교해서** 다른 파일에 같은 이름이 있으면 쓰는 것으로 잘못 셌기 때문에 놓쳤습니다. 이번에는 **import 경로까지 보고** 다시 찾았습니다.
+  - 그 결과 6개와, 지운 파일만 쓰던 `FlexSpaceBetweenBox`까지 모두 7개를 지웠습니다.
+- **합친 것 (실제로 두 곳에서 쓰던 같은 정의)**
+
+  | 공용 컴포넌트 | 위치 | 쓰는 곳 |
+  | --- | --- | --- |
+  | `InputButtonRow` (입력칸 + 버튼 한 줄) | `src/styles/form.styles.ts` (새 파일) | 회원가입 인증 요청 (`VerificationRequestWrap`이었음), 주문서 우편번호 검색 (`SearchZipcodeWrap`이었음) |
+  | `AgreeCheckbox` (약관 동의) | `src/styles/checkbox.styles.ts` | 회원가입 약관, 주문서 약관·배송지 저장 |
+  | `AvatarList` (아이콘이 있는 선택 목록) | `src/pages/order/order.styles.ts` | 주문서 쿠폰 선택, 결제 카드 선택 |
+
+  `order/couponSelector.styles.ts`는 남은 정의가 없어서 지웠습니다.
+- **합치지 않은 것 (이름은 같지만 내용이 다름)**
+  - 홈 프로필과 상품 상세의 `DetailView`·`CoverBox`: 상품 상세 쪽에 이미지·여백·그라데이션 스타일이 더 있습니다.
+  - 찜 브랜드 목록의 `AvatarList`: 테두리 스타일이 다른 별개 컴포넌트입니다.
+- **같이 고친 것:** 토큰 변환(②)이 3·6자리 hex만 찾아서, 투명도가 있는 4·8자리 hex 5곳(`#fff6`, `#ffffffbf` 등)이 남아 있었습니다. 이것도 토큰(`palette.alpha.*`)으로 옮겼습니다. 소수로 정확히 바꿀 수 없는 값은 반올림 차이가 없도록 hex 그대로 토큰에 두었습니다.
+- **결과:** `styled` 정의 130개 → 121개, 완전히 같은 정의 0묶음, 안 쓰는 스타일 export 0개
+- **검증:** `tsc`, ESLint 0, Vitest 158개, E2E 111개, **스크린샷 비교 53개 픽셀 일치**
+  - 회원가입 인증 단계 화면은 스크린샷 비교 범위 밖입니다. 다만 합친 정의가 글자 하나까지 같아서 화면이 같습니다.
 - **의존성 분류:** 테스트용 패키지(`@testing-library/*`, `@types/jest`)가 `devDependencies`가 아닌 `dependencies`에 있습니다 (CRA 템플릿 기본값). 동작에는 영향이 없어 그대로 두었습니다. → **해결 (2026-12-01, 14번):** 테스트·타입 패키지를 `devDependencies`로 옮김, `@types/jest`는 삭제
 
 ### 14. CRA → Vite 이전 (L)

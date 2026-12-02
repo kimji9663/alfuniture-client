@@ -9,7 +9,7 @@ export const PrimaryButton = styled(Button)(() => ({
     backgroundColor: palette.black,
   },
   "&[disabled]": {
-    color: "#ffffff5c",
+    color: palette.alpha.white36,
   },
 }))
 
@@ -36,6 +36,6 @@ export const OutlineButton = styled(Button)(() => ({
     borderColor: palette.gray900,
   },
   "&[disabled]": {
-    borderColor: "#00000042",
+    borderColor: palette.alpha.black26,
   },
 }))

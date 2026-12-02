@@ -24,11 +24,6 @@ export const FlexCenterCenterFullBox = styled(Box)(() => ({
   height: "100%"
 }));
 
-export const FlexSpaceBetweenBox = styled(Box)(() => ({
-  display: "flex",
-  justifyContent: "space-between"
-}));
-
 export const FlexSpaceBetweenCenterBox = styled(Box)(() => ({
   display: "flex",
   justifyContent: "space-between",

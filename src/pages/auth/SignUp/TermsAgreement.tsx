@@ -1,17 +1,8 @@
 import React, { useState } from "react"
-import { Box, Typography, FormControl, FormControlLabel, Divider } from "@mui/material"
-import { styled } from "@mui/material/styles"
+import { Box, Typography, FormControl, Divider } from "@mui/material"
 import CheckboxIcon from "../../../components/CheckBoxIcon"
 import { palette, font } from "../../../styles/tokens"
-
-export const AgreeCheckbox = styled(FormControlLabel)(() => ({
-  "& > span": {
-    color: palette.gray900,
-  },
-  "& .sub": {
-    color: palette.gray700,
-  }
-}))
+import { AgreeCheckbox } from "../../../styles/checkbox.styles"
 
 type IvalidatedProps = {
   validated: boolean[]

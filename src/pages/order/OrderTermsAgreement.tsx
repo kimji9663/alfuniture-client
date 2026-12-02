@@ -1,9 +1,9 @@
 import React, { useState } from "react"
 import { Box, Divider, FormControl } from "@mui/material"
-import {AgreeCheckbox } from "./order.styles"
 import CheckboxIcon from "../../components/CheckBoxIcon"
 import { orderTermsAgreementData } from "../../data"
 import { palette, font } from "../../styles/tokens"
+import { AgreeCheckbox } from "../../styles/checkbox.styles"
 
 interface OrderTermsProps {
   termsAgree: boolean
