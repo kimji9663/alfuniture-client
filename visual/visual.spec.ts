@@ -126,6 +126,19 @@ test.describe("상태", () => {
     await snap(page, "state_shop-filter")
   })
 
+  test("상품 목록: 정렬 메뉴", async ({ page }) => {
+    await page.goto("/shop")
+    await page.getByRole("button", { name: /^정렬:/ }).click()
+    await expect(page.getByRole("menu")).toBeVisible()
+    await snap(page, "state_shop-sort-menu")
+  })
+
+  test("상품 목록: 낮은 가격순 + 필터", async ({ page }) => {
+    await page.goto("/shop?sort=price_asc&style=" + encodeURIComponent("모던"))
+    await expect(page.getByText("상품 2개")).toBeVisible()
+    await snap(page, "state_shop-sorted-filtered")
+  })
+
   test("찜: 품절 제외", async ({ page }) => {
     await page.goto("/like")
     await page.getByRole("checkbox", { name: "품절 제외" }).check()
