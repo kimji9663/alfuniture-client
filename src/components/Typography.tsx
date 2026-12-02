@@ -1,15 +1,6 @@
-import { Typography, TypographyProps } from "@mui/material";
+import { Typography } from "@mui/material";
 import { styled } from "@mui/material/styles";
 import { palette, font } from "../styles/tokens"
-
-// 글자 크기·색 단계는 src/styles/tokens.ts (font.size.*, palette.gray*)
-// 컴포넌트 이름의 Gray9·Gray8·Gray7 = palette.gray900·gray800·gray700
-
-export const SpanTypography = styled((props: TypographyProps) => (
-  <Typography component="span" {...props}>
-    {props.children}
-  </Typography>
-))(() => ({}));
 
 export const BoldTypography = styled(Typography)(() => ({
   fontWeight: font.weight.bold
@@ -21,63 +12,11 @@ export const BoldGray9Typography = styled(BoldTypography)(() => ({
   lineHeight: "1.25rem"
 }));
 
-export const ColorInheritTypography = styled(Typography)(() => ({
-  color: "inherit"
-}));
-
-export const FontSizeInheritTypography = styled(Typography)(() => ({
-  fontSize: "inherit"
-}));
-
-export const InheritSpanTypography = styled((props: TypographyProps) => (
-  <Typography component="span" {...props}>
-    {props.children}
-  </Typography>
-))(({ theme }) => ({
-  fontSize: "inherit",
-  color: "inherit"
-}));
-
-export const InheritTypography = styled(Typography)(() => ({
-  fontSize: "inherit",
-  color: "inherit"
-}));
-
 // 부모의 고정된 크기가 있어야 하고 overflow: hidden이 있어야 한다.
 export const EllipsisTypography = styled(Typography)(() => ({
   overflow: "hidden",
   whiteSpace: "nowrap",
   textOverflow: "ellipsis"
-}));
-
-export const BreakSpacesTypography = styled(Typography)(() => ({
-  wordBreak: "keep-all",
-  overflowWrap: "anywhere"
-}));
-
-export const BreakAllTypography = styled(Typography)(() => ({
-  wordBreak: "break-all",
-  overflowWrap: "break-word"
-}));
-
-export const PreWrapTypography = styled(Typography)(() => ({
-  whiteSpace: "pre-wrap"
-}));
-
-export const PreLineTypography = styled(Typography)(() => ({
-  whiteSpace: "pre-line"
-}));
-
-export const HoverUnderLineSpanTypography = styled((props: TypographyProps) => (
-  <Typography component="span" {...props}>
-    {props.children}
-  </Typography>
-))(() => ({
-  wordBreak: "break-all",
-  cursor: "pointer",
-  "&:hover": {
-    textDecoration: "underline"
-  }
 }));
 
 export const LabelMediumRoyalBlueTypography  = styled(Typography)(() => ({
@@ -87,7 +26,6 @@ export const LabelMediumRoyalBlueTypography  = styled(Typography)(() => ({
   letterSpacing: "-0.25px",
   borderBottom:`1px solid ${palette.royalBlue}`,
 }));
-
 
 //FFF
 export const TitleLargeBoldWhiteUmasquTypography  = styled(BoldTypography)(() => ({
@@ -109,7 +47,6 @@ export const TitleSmallWhiteTypography  = styled(Typography)(() => ({
   color: palette.white,
   fontSize: font.size.titleSmall,
 }));
-
 
 //000
 export const HeadlineExtraLargeBoldTypography = styled(BoldTypography)(() => ({
@@ -158,14 +95,6 @@ export const TitleSmallBoldTypography  = styled(BoldTypography)(() => ({
 export const LabelMediumBoldTypography  = styled(BoldTypography)(() => ({
   fontSize: font.size.labelMedium,
   letterSpacing: "-0.25px",
-}));
-
-
-//333
-export const Gray9Typography = styled(Typography)(() => ({
-  color: palette.gray900,
-  fontSize: font.size.titleSmall,
-  lineHeight: "1.25rem",
 }));
 
 export const HeadlineExtraLargeBoldGray9Typography = styled(BoldTypography)(() => ({
@@ -223,7 +152,6 @@ export const LabelMediumGray9Typography = styled(Typography)(() => ({
   letterSpacing: "-0.25px",
 }));
 
-
 //666
 export const Gray8Typography = styled(Typography)(() => ({
   color: palette.gray800,
@@ -269,7 +197,6 @@ export const LabelSmallBoldGray8Typography  = styled(BoldTypography)(() => ({
   letterSpacing:"0.4px", 
 }));
 
-
 //999
 
 export const TitleSmallGray7Typography  = styled(Typography)(() => ({
@@ -290,61 +217,4 @@ export const LabelMediumGray7Typography = styled(Typography)(() => ({
   fontSize: font.size.labelMedium,
   letterSpacing: "-0.25px",
 }));
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
