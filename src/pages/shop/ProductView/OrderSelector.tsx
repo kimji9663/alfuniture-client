@@ -161,9 +161,9 @@ const OptionSelectType = ({ option, onChange }: OptionSelectProps) => {
   const [open, setOpen] = useState(false)
 
   useEffect(() => {
-    const handleOutsideClose = (e: {target: any}) => {
+    const handleOutsideClose = (e: MouseEvent) => {
       // 바깥 클릭 시 메뉴 닫힘
-      if(open && (!dropMenuRef.current?.contains(e.target))) setOpen(false)
+      if(open && (!dropMenuRef.current?.contains(e.target as Node | null))) setOpen(false)
     }
     document.addEventListener("click", handleOutsideClose)
     return () => document.removeEventListener("click", handleOutsideClose)

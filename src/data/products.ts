@@ -63,13 +63,26 @@ const FIXED: Product[] = [
   { id: "morning-desk", key: "", shopName: "ALFDEN", modelName: "[23Series] AD-388", productName: "모닝 데스크", price: 300000, imgsrc: table01, colors: [], category: "테이블", deliveryCharge: 0 },
 ].map((p) => ({ ...p, key: productKey(p), soldOut: false }))
 
+/** 목업 배열의 상품 한 개 (배열마다 있는 필드가 달라서 모두 선택) */
+interface RawProduct {
+  shopName?: string
+  modelName?: string
+  productName?: string
+  price?: number | string
+  imgsrc?: string
+  colors?: string[]
+  /** 카테고리 (소파·의자 등) */
+  name?: string
+  filters?: ProductFilterAttributes
+}
+
 /** 목업 배열 (이 순서대로 ID를 붙인다. 순서를 바꾸면 ID가 바뀔 수 있음) */
-const SOURCES: any[][] = [
+const SOURCES: RawProduct[][] = [
   shopProductData, likeProductData, homeBrandProductData, rankingProductData, recentlyProductData,
   brandShopPanelProductData, brandStoryData, editorPickData, monthlyPostData, styleBrandProductData,
   homeStylingProductData,
   // 브랜드 랭킹은 브랜드 아래에 상품 목록이 중첩되어 있다
-  (brandRakingSwiperData as any[]).flatMap((brand) => brand.productList ?? []),
+  brandRakingSwiperData.flatMap((brand) => brand.productList ?? []),
 ]
 
 function buildCatalog(): Product[] {
@@ -81,8 +94,9 @@ function buildCatalog(): Product[] {
   }
   for (const list of SOURCES) {
     for (const raw of list) {
-      if (!raw?.productName || !raw?.imgsrc) continue
-      const key = productKey(raw)
+      if (!raw?.productName || !raw?.imgsrc || !raw.shopName) continue
+      const target = { shopName: raw.shopName, modelName: raw.modelName ?? "", productName: raw.productName }
+      const key = productKey(target)
       if (byKey.has(key)) continue
       const base = [brandSlug(raw.shopName), modelSlug(raw.modelName ?? "")].filter(Boolean).join("-") || "product"
       let id = base

@@ -5,7 +5,7 @@ import { SecondaryButton, PrimaryButton } from "../../styles/buttons.styles"
 import { NaviWrap } from "../../components/navigationbar.styles"
 import NoTitle from "../../components/title/NoTitle"
 import {OrderTitle, SearchZipcodeWrap, AgreeCheckbox } from "./order.styles"
-import DaumPostcodeEmbed from "react-daum-postcode"
+import DaumPostcodeEmbed, { Address } from "react-daum-postcode"
 import { BasicModal } from "../../styles/modal.styles"
 import OrderInfomation from "./OrderInfomation"
 import OrderTermsAgreement from "./OrderTermsAgreement"
@@ -178,7 +178,7 @@ const Order = () => {
     setOrderData({ ...orderData, addressSave: event.currentTarget.checked })
   }
 
-  const onCompletePost = (data:any) => {
+  const onCompletePost = (data: Address) => {
     setModalOpen(false)
     setOrderData({
       ...orderData, 

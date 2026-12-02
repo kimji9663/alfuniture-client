@@ -67,9 +67,12 @@ function reducer(items: CartItem[], action: Action): CartItem[] {
   }
 }
 
-const isCartItem = (v: any): v is CartItem =>
-  v && typeof v.id === "string" && typeof v.productId === "string" && typeof v.productName === "string" &&
+const isCartItem = (value: unknown): value is CartItem => {
+  if (typeof value !== "object" || value === null) return false
+  const v = value as Record<string, unknown>
+  return typeof v.id === "string" && typeof v.productId === "string" && typeof v.productName === "string" &&
   typeof v.price === "number" && typeof v.count === "number" && typeof v.deliveryCharge === "number"
+}
 
 /** 저장된 장바구니를 읽는다. 저장된 적이 없으면 예시 상품, 깨진 값이면 빈 장바구니 */
 function load(): CartItem[] {

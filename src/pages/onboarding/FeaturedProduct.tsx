@@ -21,7 +21,7 @@ const FeaturedProduct = () => {
       <TitleTwoLine title={title} />
       <Box sx={{ px: 2, height: "calc(100vh - 194px)", overflow: "auto" }}>
         {/* 가구리스트 */}
-        {shopProductData.map((product: any, index: any) =>
+        {shopProductData.map((product, index) =>
           <ListItem
             key={index}
             id={product.id}

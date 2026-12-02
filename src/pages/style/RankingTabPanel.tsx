@@ -46,7 +46,7 @@ const RankingTabPanel = () => {
                         </Box>
                         <Box sx={{ width: "calc(100vw - 48px)", maxWidth:"calc(420px - 48px)"}}>
                           {/* 가구리스트 */}
-                            {item.productList.map((product: any, index) =>
+                            {item.productList.map((product, index) =>
                               <ListItemType2
                                 key={index}
                                 id={product.id}
@@ -73,7 +73,7 @@ const RankingTabPanel = () => {
                         </Box>
                         <Box sx={{ width: "calc(100vw - 48px)", maxWidth:"calc(420px - 48px)"}}>
                           {/* 가구리스트 */}
-                            {item.productList.map((product: any, index) =>
+                            {item.productList.map((product, index) =>
                               <ListItemType2
                                 key={index}
                                 id={product.id}

@@ -105,7 +105,7 @@ const RankingList = () => {
       <Box sx={{px: 2, minHeight: "calc(100vh - 213.6px)"}}>
         {/* 가구리스트 */}
         {filteredStyles.length !== 0 ? (
-          filteredStyles.map((product: any, index: any) =>
+          filteredStyles.map((product, index) =>
           <ListItemType2
             key={index}
             rank={index + 1}

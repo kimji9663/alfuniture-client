@@ -39,7 +39,7 @@ const HorizontalRanking: React.FC<HorizontalRankingProps> = ({ data, title, subT
         </Box>
 
         <Box sx={{ display: "flex", justifyContent: "space-between" }}>
-          {data.slice(1, 5).map((item: any, index: any) => (
+          {data.slice(1, 5).map((item, index) => (
             // <Link href="/shop/product_view" underline="none" key={index}>
               <Box sx={{borderTop: item.rank === 2 ? `1px solid ${palette.gray300}` : "none",}} key={index}>
                 <Box  sx={{position: "relative", display: "flex", mt:3 }}>

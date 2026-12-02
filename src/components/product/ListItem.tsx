@@ -25,7 +25,7 @@ const ListItem: React.FC<PreviewProps> = ({
   // 찜 상태는 전역 스토어(src/store/likes.tsx)에서 읽는다 → 모든 화면에서 같은 값
   const { isLiked, toggleLike } = useLikes()
   const isLike = isLiked({ shopName, modelName, productName })
-  const handleClickLike = (event: any) => {
+  const handleClickLike = () => {
     toggleLike({ shopName, modelName, productName, price, colors })
   }
   return (

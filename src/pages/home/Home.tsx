@@ -100,7 +100,7 @@ const Home = () => {
         <Box sx={{ mx:2 }}>
           <Box>
             {/* 가구리스트 */}
-          {homeBrandProductData.map((product: any, index: any) =>
+          {homeBrandProductData.map((product, index) =>
             <ListItem
               key={index}
               id={product.id}
@@ -109,7 +109,6 @@ const Home = () => {
               modelName={product.modelName}
               productName={product.productName}
               price={product.price}
-              colors={product.colors}
               likeCount={product.likeCount}
             />
           )}

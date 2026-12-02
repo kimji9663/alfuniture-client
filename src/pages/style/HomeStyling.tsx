@@ -19,7 +19,7 @@ const HomeStyling = () => {
     { top: "340px", left: "210px" }, // 아이콘 2의 좌표
   ];
 
-  const handleIconClick = (index: any) => {
+  const handleIconClick = (index: number) => {
     setSelectedIconIndex(index);
   };
 

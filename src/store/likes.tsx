@@ -60,9 +60,12 @@ function reducer(items: LikedProduct[], action: Action): LikedProduct[] {
   }
 }
 
-const isLikedProduct = (v: any): v is LikedProduct =>
-  v && typeof v.key === "string" && typeof v.productName === "string" && typeof v.shopName === "string" &&
+const isLikedProduct = (value: unknown): value is LikedProduct => {
+  if (typeof value !== "object" || value === null) return false
+  const v = value as Record<string, unknown>
+  return typeof v.key === "string" && typeof v.productName === "string" && typeof v.shopName === "string" &&
   typeof v.price === "number" && typeof v.likedAt === "number"
+}
 
 /** 저장된 찜 목록을 읽는다. 저장된 적이 없으면 예시, 깨진 값이면 빈 목록 */
 function load(): LikedProduct[] {

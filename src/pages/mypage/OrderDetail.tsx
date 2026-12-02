@@ -9,12 +9,12 @@ import { LabelMediumBoldGray9Typography, LabelMediumRoyalBlueTypography, TitleMe
 import { palette, font } from "../../styles/tokens"
 
 interface cartData {
-  imgsrc: any,
+  imgsrc: string,
   shopName: string,
   modelName: string,
   productName: string,
   option1: string,
-  option2: any,
+  option2: string | null,
   price: number,
   discount: number,
   totalPrice: number,
