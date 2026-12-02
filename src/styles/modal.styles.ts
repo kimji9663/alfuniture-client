@@ -1,5 +1,6 @@
 import { styled } from "@mui/material/styles"
 import { Modal } from "@mui/material"
+import { palette } from "./tokens"
 
 export const BasicModal = styled(Modal)(() => ({
     display: "flex",
@@ -10,7 +11,7 @@ export const BasicModal = styled(Modal)(() => ({
       margin: "0 16px",
       "& .content": {
         padding: "40px 32px",
-        backgroundColor: "white",
+        backgroundColor: palette.white,
         textAlign: "center",
       }
     },

@@ -2,13 +2,14 @@ import React, { useState } from "react"
 import { Box, Typography, FormControl, FormControlLabel, Divider } from "@mui/material"
 import { styled } from "@mui/material/styles"
 import CheckboxIcon from "../../../components/CheckBoxIcon"
+import { palette, font } from "../../../styles/tokens"
 
 export const AgreeCheckbox = styled(FormControlLabel)(() => ({
   "& > span": {
-    color: "#333",
+    color: palette.gray900,
   },
   "& .sub": {
-    color: "#707070",
+    color: palette.gray700,
   }
 }))
 
@@ -107,8 +108,8 @@ const TermsAgreement = ({validated, changeValidated}:IvalidatedProps) => {
   return (
     <Box sx={{ p: 2 }}>
       <Box sx={{ width: "100%", marginTop: 4 }}>
-        <Typography sx={{ fontSize: "1.5rem" }}>알퍼니처 서비스 이용약관에</Typography>
-        <Typography sx={{ fontSize: "1.5rem" }}>동의해주세요</Typography>
+        <Typography sx={{ fontSize: font.size.headlineSmall }}>알퍼니처 서비스 이용약관에</Typography>
+        <Typography sx={{ fontSize: font.size.headlineSmall }}>동의해주세요</Typography>
       </Box>
 
       <Box sx={{ mt: 13 }}>
@@ -125,7 +126,7 @@ const TermsAgreement = ({validated, changeValidated}:IvalidatedProps) => {
             labelPlacement="end" 
             label={<>모두동의 <span className="sub">[선택정보 포함]</span></>}
           />
-          <Divider sx={{ borderColor: "#333" }} />
+          <Divider sx={{ borderColor: palette.gray900 }} />
           {children}
         </FormControl>
       </Box>

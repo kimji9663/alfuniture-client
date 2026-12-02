@@ -20,6 +20,7 @@ import { useLikes } from "../../../store/likes"
 import { Product, brandInfo, getProduct } from "../../../data/products"
 import NotFound from "../../NotFound"
 import SoldOutLabel from "../../../components/product/SoldOutLabel"
+import { palette } from "../../../styles/tokens"
 
 
 const globalStyle = {
@@ -236,10 +237,10 @@ const ProductDetail = ({ item }: { item: Product }) => {
                   배송정보
                 </Box>
                 <Box component="p" className="delivery_info">
-                  <Box component="span" sx={{ color: "#666" }}>
+                  <Box component="span" sx={{ color: palette.gray800 }}>
                     빠른배송
                   </Box>
-                  <Box component="span" sx={{ ml: 1, color: "#D32F2F" }}>
+                  <Box component="span" sx={{ ml: 1, color: palette.error }}>
                     불가능
                   </Box>
                 </Box>

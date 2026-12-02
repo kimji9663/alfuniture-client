@@ -8,6 +8,7 @@ import List from "../like/Like/List"
 import { brandStoryData } from "../../data"
 import { ScrollToTop } from "../../components/ScrollToTop"
 import { TitleLargeBoldGray9Typography, TitleSmallGray7Typography } from "../../components/Typography"
+import { palette } from "../../styles/tokens"
 
 const BrandStory = () => {
   ScrollToTop();
@@ -21,8 +22,8 @@ const BrandStory = () => {
         />
       {/* 두번째 섹션 */}
       <Box sx={{mt:"50px"}}>
-        <Box sx={{mr:2, borderRight:"0.5px solid #868686"}}>
-          <Box sx={{pr:2, pb:3, display:"flex", borderBottom:"0.5px solid #868686"}}>
+        <Box sx={{mr:2, borderRight:`0.5px solid ${palette.gray600}`}}>
+          <Box sx={{pr:2, pb:3, display:"flex", borderBottom:`0.5px solid ${palette.gray600}`}}>
             <img src={aerobiey03} alt="" style={{width:"100%", objectFit:"cover"}}/>
           </Box>
           <Box sx={{px:2, pt:3}}>
@@ -38,7 +39,7 @@ const BrandStory = () => {
             </TitleSmallGray7Typography>
           </Box>
         </Box>
-        <Box sx={{mt:6, ml:2, pt:4, borderLeft:"0.5px solid #868686"}}>
+        <Box sx={{mt:6, ml:2, pt:4, borderLeft:`0.5px solid ${palette.gray600}`}}>
           <Box sx={{position:"relative", display: "flex", flexDirection:"row-reverse", mb:3}}>
             <Box sx={{bottom:0, right:0, height:"250px"}}>
               <img src={aerobiey05} alt="" style={{height:"100%", objectFit:"cover"}}/>
@@ -47,7 +48,7 @@ const BrandStory = () => {
               <img src={aerobiey04} alt="" style={{height:"100%", objectFit:"cover"}}/>
             </Box>
           </Box>
-          <Box sx={{pl:2, pt:3, pr:5, borderTop:"0.5px solid #868686"}}>
+          <Box sx={{pl:2, pt:3, pr:5, borderTop:`0.5px solid ${palette.gray600}`}}>
             <TitleLargeBoldGray9Typography sx={{ mb: 2 }}>친환경적 브랜드계의 거장</TitleLargeBoldGray9Typography>
             <TitleSmallGray7Typography sx={{ mb: 2 }}>
               Aerobiey 의 브랜드 제품 생산 시 환경 개선을 위해

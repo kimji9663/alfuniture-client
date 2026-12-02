@@ -4,17 +4,18 @@ import { styled } from "@mui/material/styles"
 import { HalfArrow } from "../../../assets/images"
 import { brandListData } from "../../../data"
 import { useNavigate } from "react-router-dom"
+import { palette, font } from "../../../styles/tokens"
 
 const AvatarList = styled(List)(() => ({
   "& > .MuiButtonBase-root": {
-    borderTop: "1px solid #DADADA",
+    borderTop: `1px solid ${palette.gray300}`,
   },
   "& > .MuiButtonBase-root.Mui-selected": {
     backgroundColor: "transparent",
   },
   "& .MuiTypography-root": {
-    color: "#666",
-    fontSize: ".875rem",
+    color: palette.gray800,
+    fontSize: font.size.titleSmall,
   },
 }))
 const BrandList = () => {
@@ -25,7 +26,7 @@ const BrandList = () => {
 
   return (
     <>
-      <Typography sx={{ py: 3, px: 2, fontSize: "0.875rem" }}>{brandListData.length+"개의 브랜드"}</Typography>
+      <Typography sx={{ py: 3, px: 2, fontSize: font.size.titleSmall }}>{brandListData.length+"개의 브랜드"}</Typography>
       <AvatarList sx={{ py: 0 }}>
       {brandListData.map((el, index) => (
           <ListItemButton

@@ -1,5 +1,6 @@
 import { Box } from "@mui/material"
 import { styled } from "@mui/material/styles"
+import { palette, font } from "../../styles/tokens"
 
 export const SwiperWrap = styled(Box)(() => ({
   width: '100%',
@@ -23,17 +24,17 @@ export const SwiperWrap = styled(Box)(() => ({
     position: "absolute",
     bottom: 0,
     margin: "16px",
-    color: "#fff",
+    color: palette.white,
     overflow: "hidden",
     maxHeight: "35px",
     transition: "all .5s linear",
-    fontSize: ".75rem",
+    fontSize: font.size.labelMedium,
   },
   "& .slide_item .text .title": {
     fontSize: "1.66rem",
   },
   "& .slide_item .text .brif": {
-    fontSize: ".75rem",
+    fontSize: font.size.labelMedium,
   },
 
   "& .swiper-slide.swiper-slide-active": {
@@ -43,6 +44,6 @@ export const SwiperWrap = styled(Box)(() => ({
     maxHeight: "calc(100% - 32px)",
   },
   "& .swiper-slide.swiper-slide-active .title": {
-    fontSize: "1.25rem",
+    fontSize: font.size.titleLargeSmall,
   },
 }))

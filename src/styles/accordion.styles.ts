@@ -1,5 +1,6 @@
 import { Accordion } from "@mui/material"
 import { styled } from "@mui/material/styles" 
+import { palette, font } from "./tokens"
 
 export const OrderInfoAccordionMenu = styled(Accordion)(() => ({
   margin: "0 16px",
@@ -13,7 +14,7 @@ export const OrderInfoAccordionMenu = styled(Accordion)(() => ({
   },
   "& .MuiAccordionSummary-root": {
     padding: 0,
-    borderBottom: "1px solid #dadada",
+    borderBottom: `1px solid ${palette.gray300}`,
     "&.Mui-expanded": {
       minHeight: 0,
     },
@@ -25,23 +26,23 @@ export const OrderInfoAccordionMenu = styled(Accordion)(() => ({
       margin: "16px 0",
     },
     "& p": {
-      color: "#707070",
+      color: palette.gray700,
     },
     "& .title, & .total_amount": {
-      color: "#333",
-      fontWeight: "bold",
+      color: palette.gray900,
+      fontWeight: font.weight.bold,
     },
   },
   "& .MuiAccordionDetails-root": {
     padding: "16px 0",
-    borderTop: "1px solid #333",
+    borderTop: `1px solid ${palette.gray900}`,
   }
 }))
 
 export const OrderAccordionMenu = styled(Accordion)(() => ({
   margin: "16px 16px 0",
   boxShadow: "none",
-  borderBottom: "1px solid #dadada",
+  borderBottom: `1px solid ${palette.gray300}`,
   "&.Mui-expanded": {
     margin: "16px 16px 0",
   },
@@ -61,15 +62,15 @@ export const OrderAccordionMenu = styled(Accordion)(() => ({
       margin: "16px 0",
     },
     "& p": {
-      color: "#707070",
+      color: palette.gray700,
     },
     "& .title, & .total_amount": {
-      color: "#333",
-      fontWeight: "bold",
+      color: palette.gray900,
+      fontWeight: font.weight.bold,
     },
   },
   "& .MuiAccordionDetails-root": {
     padding: "8px 0 16px",
-    borderTop: "1px solid #333",
+    borderTop: `1px solid ${palette.gray900}`,
   }
 }))

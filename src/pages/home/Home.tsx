@@ -12,6 +12,7 @@ import ListItem from "../../components/product/ListItem"
 import { homeBannerData, homeBrandProductData, rankingProductData, brandRankingData } from "../../data"
 import HorizontalRanking from "../../components/product/HorizontalRanking"
 import { HeadlineLargeBoldTypography, TitleMediumTypography, TitleLargeBoldTypography, TitleMediumBoldTypography, LabelMediumBoldTypography } from "../../components/Typography"
+import { palette } from "../../styles/tokens"
 
 const Home = () => {
   
@@ -62,10 +63,10 @@ const Home = () => {
             alignItems: "center",
             justifyContent: "center",
             pb:3,
-            borderBottom: "1px solid #DADADA"
+            borderBottom: `1px solid ${palette.gray300}`
           }}>
           <IconButton aria-label="아래로 스크롤" sx={{
-            border: "0.5px solid #616161",
+            border: `0.5px solid ${palette.nearGray.x616161}`,
             borderRadius: "50%", 
             width: "28px", 
             height: "28px",
@@ -88,7 +89,7 @@ const Home = () => {
             <Box sx={{position:"relative", display:"flex"}}>
               <Link to="/profile">
                 <img src={jamesLee} alt="이달의 아티스트 James Lee" loading="lazy" width={320} height={359} />
-                <Box sx={{ ml: 4, mb: "33px", position:"absolute", bottom:0, left:0, color:"white"}}>
+                <Box sx={{ ml: 4, mb: "33px", position:"absolute", bottom:0, left:0, color:palette.white}}>
                   <HeadlineLargeBoldTypography sx={{ mb: 1}}>James Lee</HeadlineLargeBoldTypography>
                   <TitleMediumTypography>알퍼니처가 선정한</TitleMediumTypography>
                   <TitleMediumTypography>노르웨이 출신의 이달의 작가</TitleMediumTypography>
@@ -150,9 +151,9 @@ const Home = () => {
                     <img src={item.imgsrc} alt={`${index + 1}순위 이미지`} loading="lazy" style={{ width: "100%" }} />
                   </Box>
                   {/* 텍스트 */}
-                  <Box sx={{ pl: 2, pt: 2, border: "1px solid #DADADA", borderLeft: "none" }}>
+                  <Box sx={{ pl: 2, pt: 2, border: `1px solid ${palette.gray300}`, borderLeft: "none" }}>
                     <TitleMediumBoldTypography>{item.title}</TitleMediumBoldTypography>
-                    <LabelMediumBoldTypography sx={{letterSpacing: "-0.25px", color: "#707070" }}>{item.discription}</LabelMediumBoldTypography>
+                    <LabelMediumBoldTypography sx={{letterSpacing: "-0.25px", color: palette.gray700 }}>{item.discription}</LabelMediumBoldTypography>
                     <Box sx={{ display: "flex", flexDirection: "row-reverse", mr: 2, mb: 2 }}>
                       <HalfArrowRigth/>
                     </Box>

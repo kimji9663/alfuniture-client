@@ -10,6 +10,7 @@ import { handleCheckedFilterItem } from "../../../components/filterUtils"
 import { PrimaryButton } from "../../../styles/buttons.styles"
 import { useLikes, catalogEntry } from "../../../store/likes"
 import { isSoldOut } from "../../../data/products"
+import { palette, font } from "../../../styles/tokens"
 
 const itemList = styleTypes.map(style => ({
   id: (styleTypes.indexOf(style) + 1).toString(),
@@ -129,7 +130,7 @@ const ProductList = () => {
           display: "flex",
           justifyContent: "space-between",
           alignItems: "center",
-          borderBottom: "1px solid #DADADA",
+          borderBottom: `1px solid ${palette.gray300}`,
         }}
       >
         <FormControlLabel
@@ -145,8 +146,8 @@ const ProductList = () => {
         />
         <Button
           sx={{
-            color: "#333",
-            fontSize: ".875rem",
+            color: palette.gray900,
+            fontSize: font.size.titleSmall,
             "& > svg": {
               ml: 1 / 2,
               verticalAlign: "middle"
@@ -167,9 +168,9 @@ const ProductList = () => {
             : 
             // 데이터가 없을 때 렌더링
             <Box sx={{ p: 1, mt: 6, display: "flex", alignItems: "center", flexDirection: "column", justifyContent: "center", boxSizing: 'border-box' }}>
-              <Typography sx={{ fontWeight: "bold", mb: 2 }}>{message}</Typography>
+              <Typography sx={{ fontWeight: font.weight.bold, mb: 2 }}>{message}</Typography>
               <Link to={linkTo} style={{  width: "100%" }}>
-                <PrimaryButton sx={{color: "white", borderRadius: 0, height: "60px", width: "100%", mb:5 }}>
+                <PrimaryButton sx={{color: palette.white, borderRadius: 0, height: "60px", width: "100%", mb:5 }}>
                 {linkText}
                 </PrimaryButton>
               </Link>

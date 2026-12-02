@@ -6,6 +6,7 @@ import { Link } from "react-router-dom";
 import OrderInformation from "./OrderInformation"
 import { myPageOrderDetailData } from "../../data"
 import { LabelMediumBoldGray9Typography, LabelMediumRoyalBlueTypography, TitleMediumBoldGray9Typography, LabelMediumGray7Typography, LabelMediumGray9ypography } from "../../components/Typography"
+import { palette, font } from "../../styles/tokens"
 
 interface cartData {
   imgsrc: any,
@@ -37,7 +38,7 @@ const OrderDetail = () => {
                 sx={{
                   p: "24px 16px",
                   display: "flex",
-                  background: "#F7F7F7",
+                  background: palette.gray100,
                   mb: "26px",
                   alignItems: "flex-start",
                 }}
@@ -72,13 +73,13 @@ const OrderDetail = () => {
                         </Link>
                       </Box>
                       <TitleMediumBoldGray9Typography >{product.productName}</TitleMediumBoldGray9Typography>
-                      <Box sx={{fontSize: "12px", height: "20px", lineHeight: "20px", letterSpacing: "-0.25px", color: "#707070"}}>
+                      <Box sx={{fontSize: font.size.labelMedium, height: "20px", lineHeight: "20px", letterSpacing: "-0.25px", color: palette.gray700}}>
                         <span style={{marginRight: "8px"}}>{product.option1}</span>
-                        <span style={{fontSize: "14px", marginRight: "8px"}}>|</span>
+                        <span style={{fontSize: font.size.titleSmall, marginRight: "8px"}}>|</span>
                         {product.option2 && 
                         <span>
                           <span style={{marginRight: "8px"}}>{product.option2}</span>
-                          <span style={{fontSize: "14px", marginRight: "8px"}}>|</span>
+                          <span style={{fontSize: font.size.titleSmall, marginRight: "8px"}}>|</span>
                         </span>}
                         <span><span>{product.count}</span>개</span>
                       </Box>

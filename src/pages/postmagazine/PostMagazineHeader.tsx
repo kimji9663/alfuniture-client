@@ -3,6 +3,7 @@ import NoTitle from "../../components/title/NoTitle"
 import { Box } from "@mui/material"
 import { IconDownWhite } from "../../assets/images"
 import { HeadlineExtraLargeBoldTypography, LabelMediumGray9Typography, TitleLargeBoldWhiteTypography, TitleSmallWhiteTypography } from "../../components/Typography"
+import { palette } from "../../styles/tokens"
 
 interface PostMagazineHeaderProps {
   title: string;
@@ -33,7 +34,7 @@ const PostMagazineHeader: React.FC<PostMagazineHeaderProps> = (props) => {
           </> 
         )}
         <TitleSmallWhiteTypography sx={{ mb: 2 }}>브랜드 스토리 보러가기</TitleSmallWhiteTypography>
-        <Box sx={{ border: "1px solid #FFFFFF", borderRadius: 100, width: "26px", height: "26px", display: "flex", alignItems: "center", justifyContent: "center" }}>
+        <Box sx={{ border: `1px solid ${palette.white}`, borderRadius: 100, width: "26px", height: "26px", display: "flex", alignItems: "center", justifyContent: "center" }}>
           <IconDownWhite />
         </Box>
       </Box>

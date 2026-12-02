@@ -1,5 +1,6 @@
 import React, { useState } from "react"
 import { Box, Typography, FormControl, Input, FormHelperText } from "@mui/material"
+import { palette, font } from "../../../styles/tokens"
 
 type IvalidatedProps = {
   validated: boolean[]
@@ -106,8 +107,8 @@ const UserPassword = ({validated, changeValidated}:IvalidatedProps) => {
   return (
     <Box sx={{ p: 2 }}>
       <Box sx={{ width: "100%", marginTop: 4 }}>
-        <Typography sx={{ fontSize: "1.5rem" }}>로그인에 사용할</Typography>
-        <Typography sx={{ fontSize: "1.5rem" }}>비밀번호를 입력해주세요</Typography>
+        <Typography sx={{ fontSize: font.size.headlineSmall }}>로그인에 사용할</Typography>
+        <Typography sx={{ fontSize: font.size.headlineSmall }}>비밀번호를 입력해주세요</Typography>
       </Box>
 
       <Box 
@@ -126,7 +127,7 @@ const UserPassword = ({validated, changeValidated}:IvalidatedProps) => {
             name="user_pw"
             placeholder="비밀번호를 입력해주세요."
             type="password"
-            sx={{ "& > input": { height: "2.6875em", fontSize: ".875rem" } }}
+            sx={{ "& > input": { height: "2.6875em", fontSize: font.size.titleSmall } }}
             value={userPassword}
           />
           <FormHelperText 
@@ -134,7 +135,7 @@ const UserPassword = ({validated, changeValidated}:IvalidatedProps) => {
               display: "flex",
               justifyContent: "space-around",
               "& > span": { color: "#00000099" }, 
-              "& > .error": { color: "#d32f2f" } 
+              "& > .error": { color: palette.error } 
             }}
           >
             <Box component="span" className={activeClass.alphabet}>{pwError.errorAlphabet}</Box>
@@ -155,7 +156,7 @@ const UserPassword = ({validated, changeValidated}:IvalidatedProps) => {
             name="user_pw_confirm"
             placeholder="비밀번호를 입력해주세요."
             type="password"
-            sx={{ "& > input": { height: "2.6875em", fontSize: ".875rem" } }}
+            sx={{ "& > input": { height: "2.6875em", fontSize: font.size.titleSmall } }}
             value={userPasswordConfirm}
           />
           <FormHelperText>{pwConfirmError.errorText}</FormHelperText>

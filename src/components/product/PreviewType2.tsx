@@ -7,6 +7,7 @@ import React from "react"
 import { FlexSpaceBetweenCenterBox } from "../Box"
 import { BoldGray8Typography, BoldGray9Typography, Gray7Typography } from "../Typography"
 import { PreviewDetailBox } from "./preview.styles"
+import { font } from "../../styles/tokens"
 
 export interface PreviewProps {
   id: number;
@@ -52,20 +53,20 @@ const PreviewItem: React.FC<PreviewProps> = ({
       />
       <PreviewDetailBox>
         <FlexSpaceBetweenCenterBox>
-          <BoldGray9Typography sx={{fontSize:"12px"}}>
+          <BoldGray9Typography sx={{fontSize:font.size.labelMedium}}>
             {shopName}
           </BoldGray9Typography>
         </FlexSpaceBetweenCenterBox>
         <Box sx={{mb:1}}>
-          <Gray7Typography sx={{fontSize:"10px"}}>
+          <Gray7Typography sx={{fontSize:font.size.labelXSmall}}>
             {modelName}
           </Gray7Typography>
-          <Gray7Typography sx={{fontSize:"10px"}}>
+          <Gray7Typography sx={{fontSize:font.size.labelXSmall}}>
             {productName}
           </Gray7Typography>
         </Box>
         <FlexSpaceBetweenCenterBox>
-          <BoldGray8Typography sx={{fontSize:"10px"}}>
+          <BoldGray8Typography sx={{fontSize:font.size.labelXSmall}}>
             {Intl.NumberFormat().format(price)} 원
           </BoldGray8Typography>
           {soldOut && <SoldOutLabel />}

@@ -1,13 +1,14 @@
 import { styled } from "@mui/material/styles"
 import { Step, Box, FormControl } from "@mui/material"
+import { palette, font } from "../../../styles/tokens"
 
 export const StepBar = styled(Step)<{ active?: boolean }>(
   ({ active }) => ({
-    backgroundColor: "#E4E4E4",
+    backgroundColor: palette.gray250,
     width: "100%",
     height: 1,
     ...(active && {
-      backgroundColor: "#000",
+      backgroundColor: palette.black,
     }),
   }),
 )
@@ -27,12 +28,12 @@ export const VerificationRequestWrap = styled(FormControl)(() => ({
     width: "100%",
   },
   "& .MuiInputBase-root > input": {
-    fontSize: ".875rem",
+    fontSize: font.size.titleSmall,
   },
   "& .MuiButtonBase-root": {
     padding: 0,
     borderRadius: 0,
-    fontSize: ".875rem",
+    fontSize: font.size.titleSmall,
   },
 }))
 
@@ -40,6 +41,6 @@ export const CountBox = styled(Box)(() => ({
   position: "absolute",
   top: "17px",
   right: 0,
-  color: "#f11111",
-  fontSize: ".875rem",
+  color: palette.signUpError,
+  fontSize: font.size.titleSmall,
 }))

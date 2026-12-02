@@ -8,6 +8,7 @@ import { PrimaryButton } from "../../styles/buttons.styles"
 import { NaviWrap } from "../../components/navigationbar.styles"
 import { BasicModal } from "../../styles/modal.styles"
 import { useNavigate } from "react-router-dom"
+import { palette, font } from "../../styles/tokens"
 
 interface Tag {
   name: string;
@@ -96,7 +97,7 @@ const WriteReviewPanel: React.FC = () => {
               상품에 대한 만족도
             </TitleSmallBoldGray9Typography>
             <Box sx={{position:"relative"}}>
-              <Typography style={{color:'#D32F2F', position:'absolute', left:0, top:"-3px"}}>*</Typography>
+              <Typography style={{color:palette.error, position:'absolute', left:0, top:"-3px"}}>*</Typography>
             </Box>
           </Box>
           <Box sx={{ display: "flex", alignItems: "center", justifyContent: "center" }}>
@@ -126,9 +127,9 @@ const WriteReviewPanel: React.FC = () => {
                     width: "100%",
                     height: "100%",
                     borderRadius: 0,
-                    backgroundColor: "#F7F7F7",
-                    color: "#707070",
-                    border: "0.5px solid #BDBDBD",
+                    backgroundColor: palette.gray100,
+                    color: palette.gray700,
+                    border: `0.5px solid ${palette.gray400}`,
                   }}
                   >
                     사진 추가
@@ -174,7 +175,7 @@ const WriteReviewPanel: React.FC = () => {
               상품 후기
             </TitleSmallBoldGray9Typography>
             <Box sx={{position:"relative"}}>
-              <Typography style={{color:'#D32F2F', position:'absolute', left:0, top:"-3px"}}>*</Typography>
+              <Typography style={{color:palette.error, position:'absolute', left:0, top:"-3px"}}>*</Typography>
             </Box>
           </Box>
           <TextareaAutosize 
@@ -184,8 +185,8 @@ const WriteReviewPanel: React.FC = () => {
             placeholder="사이즈 / 재질 / 색감 등 상품 디테일을 작성해주세요."
             style={{
             width: "100%",
-            border: "1px solid #BDBDBD",
-            fontSize: ".75rem",
+            border: `1px solid ${palette.gray400}`,
+            fontSize: font.size.labelMedium,
             padding: "14px",
             boxSizing: "border-box",
           }}
@@ -220,7 +221,7 @@ const WriteReviewPanel: React.FC = () => {
       <BasicModal open={modalOpen} onClose={handleClose}>
         <Box>
           <>
-            <div className="content" style={{fontWeight:"bold"}}>
+            <div className="content" style={{fontWeight:font.weight.bold}}>
               {modalType === "rating" && "별점을 설정해주세요"} 
               {modalType === "reviewText" && "후기를 작성해주세요"}
             </div>

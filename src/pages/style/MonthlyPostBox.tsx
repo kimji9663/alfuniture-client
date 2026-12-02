@@ -2,6 +2,7 @@ import React from "react";
 import { Box, Button } from "@mui/material";
 import { Link } from "react-router-dom";
 import { TitleLargeBoldGray9Typography, LabelMediumGray7Typography, TitleSmallGray9Typography } from "../../components/Typography";
+import { palette, font } from "../../styles/tokens"
 
 interface MonthlyPostBoxProps {
   data: {
@@ -31,7 +32,7 @@ const MonthlyPostBox: React.FC<MonthlyPostBoxProps> = ({data}) => {
       </Box>
       {/* <Link to={linkTo}> */}
       <Link to="/monthly_post/umasqu">
-        <Button sx={{ color: "#333333", fontSize: "14px", border: "1px solid #999999", borderRadius: 0, px: 2 }}>
+        <Button sx={{ color: palette.gray900, fontSize: font.size.titleSmall, border: `1px solid ${palette.nearGray.x999999}`, borderRadius: 0, px: 2 }}>
           <TitleSmallGray9Typography>보러가기 &gt;</TitleSmallGray9Typography>
         </Button>
       </Link>

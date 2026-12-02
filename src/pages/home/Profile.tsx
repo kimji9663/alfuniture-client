@@ -11,6 +11,7 @@ import {profileTagData} from "../../data"
 import { ScrollToTop } from "../../components/ScrollToTop"
 import { TabPanel, TabProps } from "../../components/Tabs"
 import { LabelMediumGray9ypography, HeadlineSmallTypography } from "../../components/Typography"
+import { palette, font } from "../../styles/tokens"
 
 const Profile = () => {
   const [tabValue, setTabValue] = useState(0)
@@ -53,8 +54,8 @@ const Profile = () => {
       <Box sx={{ 
           borderBottom: 1, 
           borderColor: "divider",
-          ".MuiTab-root.Mui-selected": { color: "#333", fontWeight: "700" },
-          ".MuiTabs-indicator": { height: "1px", backgroundColor: "#333" },
+          ".MuiTab-root.Mui-selected": { color: palette.gray900, fontWeight: font.weight.bold },
+          ".MuiTabs-indicator": { height: "1px", backgroundColor: palette.gray900 },
         }}>
           <Tabs 
             value={tabValue}

@@ -5,6 +5,7 @@ import {TabPanel, TabProps} from "../../../components/Tabs"
 import ProductList from "./ProductList"
 import BrandList from "./BrandList"
 import TitleOneLine from "../../../components/title/TitleOneLine"
+import { palette } from "../../../styles/tokens"
 
 const title = ["Like"];
 const Like = () => {
@@ -20,8 +21,8 @@ const Like = () => {
         <Box sx={{ 
           borderBottom: 1, 
           borderColor: "divider",
-          ".MuiTab-root.Mui-selected": { color: "#333" },
-          ".MuiTabs-indicator": { height: "1px", backgroundColor: "#333" },
+          ".MuiTab-root.Mui-selected": { color: palette.gray900 },
+          ".MuiTabs-indicator": { height: "1px", backgroundColor: palette.gray900 },
         }}>
           <Tabs 
             value={tabValue}

@@ -9,6 +9,7 @@ import { ISwiperProps } from "../../components/ISwiperProps"
 import MonthlyPostBox from "./MonthlyPostBox"
 import { HeadlineLargeBoldTypography, TitleSmallWhiteTypography, HeadlineExtraLargeBoldGray9Typography, TitleSmallGray8Typography, LabelMediumGray9Typography, LabelMediumGray7Typography, TitleLargeBoldGray9Typography } from "../../components/Typography"
 import { useNavigate } from "react-router-dom"
+import { palette } from "../../styles/tokens"
 
 const brandCollectionSettings:ISwiperProps = {
   loop: false,
@@ -48,11 +49,11 @@ const PostMagazineTabPanel = () => {
       
       {/* 두번째 섹션 */}
       <Link to="/editor_pick/henredn">
-        <Box sx={{borderTop: "0.5px solid #868686", borderBottom: "0.5px solid #868686", width: "100%", display:"flex"}}>
-          <Box sx={{ borderRight: "0.5px solid #868686", flex:1, display: "flex", pt: "51px", px: 2, pb: 2, position: "relative" }}>
+        <Box sx={{borderTop: `0.5px solid ${palette.gray600}`, borderBottom: `0.5px solid ${palette.gray600}`, width: "100%", display:"flex"}}>
+          <Box sx={{ borderRight: `0.5px solid ${palette.gray600}`, flex:1, display: "flex", pt: "51px", px: 2, pb: 2, position: "relative" }}>
             {/* 이미지 */}
             <img loading="lazy" src={designer} alt="" style={{ objectFit: "cover", width: "100%" }} />
-            <Box sx={{ position: "absolute", zIndex: 1, backgroundColor: "#000000", bottom: "0", left:"16px", px:2, py:1 }}>
+            <Box sx={{ position: "absolute", zIndex: 1, backgroundColor: palette.black, bottom: "0", left:"16px", px:2, py:1 }}>
               <TitleSmallWhiteTypography sx={{textAlign: "center"}}>에디터 pick</TitleSmallWhiteTypography>
             </Box>
           </Box>
@@ -62,8 +63,8 @@ const PostMagazineTabPanel = () => {
             </Box>
           </Box>
         </Box>
-        <Box sx={{borderBottom: "0.5px solid #868686", width: "100%", display:"flex"}}>
-          <Box sx={{ borderRight: "0.5px solid #868686", flex:1, display: "flex", px: 2, py: 2, position: "relative" }}>
+        <Box sx={{borderBottom: `0.5px solid ${palette.gray600}`, width: "100%", display:"flex"}}>
+          <Box sx={{ borderRight: `0.5px solid ${palette.gray600}`, flex:1, display: "flex", px: 2, py: 2, position: "relative" }}>
             <TitleSmallGray8Typography>새로운 감각의 가구 디자이너</TitleSmallGray8Typography>
           </Box>
           <Box sx={{display: "flex", width:"135px" , alignItems:"center", justifyContent: "center"}}>
@@ -71,11 +72,11 @@ const PostMagazineTabPanel = () => {
         </Box>
       </Link>
       {/* 세번째 섹션 */}
-      <Box sx={{borderLeft: "0.5px solid #868686", width: "calc(100% - 32px)", display:"flex", ml:2, pt: 10, pr:2, flexDirection:"column"}}>
+      <Box sx={{borderLeft: `0.5px solid ${palette.gray600}`, width: "calc(100% - 32px)", display:"flex", ml:2, pt: 10, pr:2, flexDirection:"column"}}>
         <Box sx={{display: "flex", justifyContent: "space-between", width: "100%"}}>
           <HeadlineLargeBoldTypography sx={{ py:1 }}>Brand Story</HeadlineLargeBoldTypography>
           <Link to="/brand_story/aerobiey" style={{display:"flex", alignItems:"center"}}>
-            <Button sx={{borderRadius:0, display: "flex", p:0, color:"#333333"}}>
+            <Button sx={{borderRadius:0, display: "flex", p:0, color:palette.gray900}}>
               <LabelMediumGray9Typography sx={{ pr:1}}>
                 ALL
               </LabelMediumGray9Typography>
@@ -92,8 +93,8 @@ const PostMagazineTabPanel = () => {
           <LabelMediumGray7Typography sx={{lineHeight: "20px"}}>일상속에서 자연스러운 아름다움을 느껴보세요.</LabelMediumGray7Typography>
         </Box>
         <Box sx={{width: "100%", display:"flex"}}>
-          <Box sx={{width: "49px", height: "29px", borderBottom: "1px solid #3D3D3D"}}></Box>
-          <Box sx={{flex:1, borderBottom: "0.5px solid #E2E2E2"}}></Box>
+          <Box sx={{width: "49px", height: "29px", borderBottom: `1px solid ${palette.nearGray.x3D3D3D}`}}></Box>
+          <Box sx={{flex:1, borderBottom: `0.5px solid ${palette.nearGray.xE2E2E2}`}}></Box>
         </Box>
       </Box>
 

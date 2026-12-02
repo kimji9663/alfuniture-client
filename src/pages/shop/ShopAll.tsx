@@ -7,6 +7,7 @@ import NavigationBar from "../../components/NavigationBar"
 import { useNavigate } from "react-router-dom"
 import { shopJson } from "../../data"
 import { TabPanel, TabProps } from "../../components/Tabs"
+import { palette } from "../../styles/tokens"
 
 const ShopAll = () => {
   const navigate = useNavigate()
@@ -37,8 +38,8 @@ const ShopAll = () => {
         <Box sx={{ 
           borderBottom: 1, 
           borderColor: "divider",
-          ".MuiTab-root.Mui-selected": { color: "#333" },
-          ".MuiTabs-indicator": { height: "1px", backgroundColor: "#333" },
+          ".MuiTab-root.Mui-selected": { color: palette.gray900 },
+          ".MuiTabs-indicator": { height: "1px", backgroundColor: palette.gray900 },
         }}>
           <Tabs 
             value={tabValue}

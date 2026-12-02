@@ -5,6 +5,7 @@ import { ViewTitle } from "./index.styles"
 import { OutlinedTag, OutlinedCheckbox } from "./orderSelector.styles"
 import { brown, white, black, green, blue, grey } from "../../../assets/images/filterIcon/colors"
 import { IconX } from "../../../assets/images"
+import { palette } from "../../../styles/tokens"
 
 export interface OptionsProps {
   id?: string | undefined
@@ -121,7 +122,7 @@ const OptionTagType = ({ colors, onChange }: OptionTagProps) => {
                   border: 0,
                   background: 'none',
                   cursor: 'pointer',
-                  '& > svg': { display: 'block', color: '#8C8C8C' }
+                  '& > svg': { display: 'block', color: palette.gray500 }
                 }}
               >
                 <IconX aria-hidden="true" />
@@ -130,7 +131,7 @@ const OptionTagType = ({ colors, onChange }: OptionTagProps) => {
           ))
         )}
       </Box>
-      <Box sx={{ overflow: "auto", whiteSpace: "nowrap", backgroundColor: "#FAFAFA", padding: "16px 8px 0 16px" }}>
+      <Box sx={{ overflow: "auto", whiteSpace: "nowrap", backgroundColor: palette.gray50, padding: "16px 8px 0 16px" }}>
         {colorScheme.map((color) => (
           <OutlinedCheckbox key={color.name} sx={{ mr: 1, mb: 2 }}>
             <input 

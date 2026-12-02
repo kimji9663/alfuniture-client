@@ -9,6 +9,7 @@ import List from "../like/Like/List"
 import { editorPickData } from "../../data"
 import { ScrollToTop } from "../../components/ScrollToTop"
 import { TitleMediumBoldGray9Typography, HeadlineExtraLargeBoldGray9Typography, TitleSmallWhiteTypography, TitleSmallGray8Typography, TitleLargeBoldGray9Typography, TitleSmallGray7Typography } from "../../components/Typography"
+import { palette } from "../../styles/tokens"
 
 const EditorPick = () => {
   ScrollToTop();
@@ -29,7 +30,7 @@ const EditorPick = () => {
 
           <Box sx={{minWidth:"259px", flex:1, position:"relative", display:"flex"}}>
             <img src={henredn01} alt="" style={{width:"100%", objectFit:"cover"}}/>
-            <Box sx={{ position: "absolute", zIndex: 1, backgroundColor: "#000000", bottom: "0", right:"0", px:2, py:1 }}>
+            <Box sx={{ position: "absolute", zIndex: 1, backgroundColor: palette.black, bottom: "0", right:"0", px:2, py:1 }}>
               <TitleSmallWhiteTypography sx={{textAlign: "center"}}>에디터 pick</TitleSmallWhiteTypography>
             </Box>
           </Box>
@@ -52,7 +53,7 @@ const EditorPick = () => {
         Aerobiey 만의 60년 이상의 경험과 노하우로
         최고의 제품을 고객에게 전달합니다."/>
       {/* 세번째 섹션 */}
-      <Box sx={{mt:10, px:2, pb:"26px", borderBottom:"0.5px solid #868686"}}>
+      <Box sx={{mt:10, px:2, pb:"26px", borderBottom:`0.5px solid ${palette.gray600}`}}>
         <img src={henredn03} alt="" style={{width:"100%", objectFit:"cover"}}/>
         <TitleLargeBoldGray9Typography sx={{ mb: 1, mt:2 }}>Brand story</TitleLargeBoldGray9Typography>
         <TitleSmallGray7Typography>

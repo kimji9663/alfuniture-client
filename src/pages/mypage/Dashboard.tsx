@@ -3,6 +3,7 @@ import NavigationBar from "../../components/NavigationBar"
 import LeftTitle from "../../components/title/LeftTitle"
 import { HalfArrow, IconMyCoupon, IconMyOrder, IconMyPoint, IconMyReview, img_Aclass } from "../../assets/images"
 import { useNavigate } from "react-router-dom"
+import { palette, font } from "../../styles/tokens"
 
 const title = ["My page"]
 
@@ -37,8 +38,8 @@ const Dashboard = () => {
               borderBottom: 1, 
               borderColor: "divider",
               borderRadius: 0,
-              color: "#666",
-              fontSize: "1rem",
+              color: palette.gray800,
+              fontSize: font.size.titleMedium,
               "& > .MuiButton-endIcon": {
                 marginRight: 0
               } 
@@ -49,7 +50,7 @@ const Dashboard = () => {
             홍길동님 안녕하세요!
           </Button>
 
-          <Box sx={{ padding: "32px 16px", borderBottom: "1px solid #D9D9D9"}}>
+          <Box sx={{ padding: "32px 16px", borderBottom: `1px solid ${palette.nearGray.xD9D9D9}`}}>
             <Box sx={{ display: "flex", alignItems: "center", "& > div": { width: "50%" } }}>
               <Box>
                 <img src={img_Aclass} alt="" />
@@ -59,10 +60,10 @@ const Dashboard = () => {
                   "& > button": { 
                     flexDirection: "column",
                     alignItems: "start",
-                    color: "#707070", 
-                    fontSize: "0.75rem" 
+                    color: palette.gray700, 
+                    fontSize: font.size.labelMedium 
                   }, 
-                  "& > button > span": { color: "#242223" },
+                  "& > button > span": { color: palette.ink },
                 }}
               >
                 <Button fullWidth sx={{ borderRadius: 0 }}>
@@ -75,7 +76,7 @@ const Dashboard = () => {
               sx={{
                 mt: 5,
                 display: "flex",
-                borderTop: "1px solid #dadada",
+                borderTop: `1px solid ${palette.gray300}`,
                 "& > button": {
                   flexDirection: "column",
                   padding: "16px 8px 0",
@@ -89,8 +90,8 @@ const Dashboard = () => {
                 },
                 "& > button > p": {
                   marginTop: "11px",
-                  color: "#666",
-                  fontSize: ".75rem",
+                  color: palette.gray800,
+                  fontSize: font.size.labelMedium,
                 }
               }}
             >
@@ -122,14 +123,14 @@ const Dashboard = () => {
               "& .MuiBox-root": {
                 px: 2,
                 py: 2.5,
-                color: "#333",
-                fontSize: ".875rem",
-                fontWeight: "bold",
+                color: palette.gray900,
+                fontSize: font.size.titleSmall,
+                fontWeight: font.weight.bold,
               },
               "& .MuiButtonBase-root": {
                 py: 2.5,
-                color: "#707070",
-                fontSize: ".875rem",
+                color: palette.gray700,
+                fontSize: font.size.titleSmall,
               }
             }}
           >

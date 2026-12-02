@@ -8,6 +8,7 @@ import {RectCheckbox} from "../../styles/checkbox.styles"
 import { handleCheckedFilterItem } from "../../components/filterUtils";
 import { ScrollToTop } from "../../components/ScrollToTop"
 import { TitleMediumTypography } from "../../components/Typography"
+import { font } from "../../styles/tokens"
 
 const itemList = styleTypes.map(style => ({
   id: (styleTypes.indexOf(style) + 1).toString(),
@@ -114,7 +115,7 @@ const RankingList = () => {
             productName={product.productName}
           />)
           ) : (
-          <TitleMediumTypography sx={{ fontSize: 16, fontWeight: "500", letterSpacing: "-0.25px" }}>
+          <TitleMediumTypography sx={{ fontSize: font.size.titleMedium, fontWeight: font.weight.medium, letterSpacing: "-0.25px" }}>
             데이터가 없습니다
           </TitleMediumTypography>
           )}

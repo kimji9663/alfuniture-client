@@ -3,6 +3,7 @@ import { Box, CircularProgress, Typography } from "@mui/material"
 import { useNavigate } from "react-router-dom"
 import { backGroundImg } from "../../assets/images/onBoarding"
 import { LoadingBox } from "./loadingCuration.styles"
+import { palette } from "../../styles/tokens"
 
 const LoadingCuration = () => {
   const navigate = useNavigate()
@@ -17,7 +18,7 @@ const LoadingCuration = () => {
       <Box sx={{
         height: "100%",
         overflow: "auto",
-        backgroundImage: `linear-gradient(0deg, rgba(0, 0, 0, 0.80) 0%, rgba(0, 0, 0, 0.80) 100%), url(${backGroundImg})`,
+        backgroundImage: `linear-gradient(0deg, ${palette.alpha.black80} 0%, ${palette.alpha.black80} 100%), url(${backGroundImg})`,
         backgroundPosition: "center",
         backgroundSize: "cover",
       }}>

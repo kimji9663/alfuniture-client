@@ -3,6 +3,7 @@ import { Box, Typography, FormHelperText, Input } from "@mui/material"
 import { OutlineButton, PrimaryButton } from "../../../styles/buttons.styles"
 import { VerificationRequestWrap } from "./index.styles"
 import CountDown from "../../../components/CountDown"
+import { palette, font } from "../../../styles/tokens"
 
 type IvalidatedProps = {
   validated: boolean[]
@@ -100,8 +101,8 @@ const EmailVerification = ({validated, changeValidated, getUserId}:IvalidatedPro
   return (
     <Box>
       <Box sx={{ width: "100%", marginTop: 4 }}>
-        <Typography sx={{ fontSize: "1.5rem" }}>이메일을</Typography>
-        <Typography sx={{ fontSize: "1.5rem" }}>입력해주세요</Typography>
+        <Typography sx={{ fontSize: font.size.headlineSmall }}>이메일을</Typography>
+        <Typography sx={{ fontSize: font.size.headlineSmall }}>입력해주세요</Typography>
       </Box>
 
       <Box sx={{ mt: 13 }}>
@@ -133,7 +134,7 @@ const EmailVerification = ({validated, changeValidated, getUserId}:IvalidatedPro
             />
             <FormHelperText
               sx={{
-              "&.error": { color: "#d32f2f" } 
+              "&.error": { color: palette.error } 
               }}
               className={
                 complete.completeText === "인증실패" ? "error" : 

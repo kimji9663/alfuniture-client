@@ -3,6 +3,7 @@ import { Typography, Box } from '@mui/material'
 import { IconCart, IconNotification } from '../../assets/images'
 import BackButton from './BackButton'
 import { Link, useNavigate } from 'react-router-dom'
+import { font } from "../../styles/tokens"
 
 interface TitleProps {
   title: string[]; // props의 타입 정의
@@ -18,7 +19,7 @@ const LeftTitle: FC<TitleProps> = ({title}) => {
     <Box sx={{ display: 'flex', alignItems: 'center', width: '100%', height: '41px', p:"8px 0" }}>
       <Box sx={{ display: 'flex', alignItems: 'center', width: '100%', ml: 2 }}>
         <BackButton onClick={goBack} />
-        <Typography variant="h6" sx={{ ml: 1, display: 'flex', alignItems: 'center',fontWeight: "bold" }}>{title[0]}</Typography>
+        <Typography variant="h6" sx={{ ml: 1, display: 'flex', alignItems: 'center',fontWeight: font.weight.bold }}>{title[0]}</Typography>
       </Box>
       <Box sx={{ display: 'flex', alignItems: 'center', width: '100%', justifyContent: 'flex-end' }}>
         <Box sx={{ mr: 1 }}>

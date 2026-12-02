@@ -8,6 +8,7 @@ import { Swiper, SwiperSlide } from "swiper/react"
 import { brandRakingSwiperData } from "../../data"
 import { ISwiperProps } from "../../components/ISwiperProps"
 import { TitleLargeBoldGray9Typography, HeadlineLargeBoldGray6Typography } from "../../components/Typography"
+import { palette, font } from "../../styles/tokens"
 
 const brandCollectionSettings:ISwiperProps = {
   loop: true,
@@ -37,7 +38,7 @@ const RankingTabPanel = () => {
                           <Link to="/style/brand">
                             <Box sx={{ width: "calc(100vw - 48px)", height: "calc(94vw - 48px)",maxHeight:"calc(420px - 48px)", maxWidth:"calc(420px - 48px)", position: "relative", display: "flex", alignItems: "center", justifyContent: "center", mr: 2}}>
                               <img loading="lazy" src={item.imgsrc} alt="" style={{ objectFit: "cover", width: "100%", height: "100%" }} />
-                              <HeadlineLargeBoldGray6Typography sx={{ fontSize: 40, fontWeight: "600", color: "#FAFAFA", position: "absolute", zIndex: 100 }}>
+                              <HeadlineLargeBoldGray6Typography sx={{ fontSize: 40, fontWeight: font.weight.semibold, color: palette.gray50, position: "absolute", zIndex: 100 }}>
                                 {item.shopName}
                               </HeadlineLargeBoldGray6Typography>
                             </Box>

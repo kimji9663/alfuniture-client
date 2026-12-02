@@ -1,6 +1,7 @@
 import { styled } from "@mui/material/styles"
 import { Box } from "@mui/material"
 import { OutlineButton } from "../../../styles/buttons.styles"
+import { palette, font } from "../../../styles/tokens"
 
 export const DetailView = styled(Box)(() => ({
   position: "relative",
@@ -15,7 +16,7 @@ export const DetailView = styled(Box)(() => ({
 export const MoreButton = styled(OutlineButton)(() => ({
   padding: "15px 8px",
   borderRadius: 0,
-  fontSize: "1rem",
+  fontSize: font.size.titleMedium,
 }))
 
 export const CoverBox = styled(Box)(() => ({
@@ -23,7 +24,7 @@ export const CoverBox = styled(Box)(() => ({
   position: "absolute", 
   bottom: 0, 
   width: "100%", 
-  background: "linear-gradient(#ffffff00 0%, #fff6 15%, #ffffffbf 30%, #ffffff 50%)",
+  background: `linear-gradient(#ffffff00 0%, #fff6 15%, #ffffffbf 30%, ${palette.white} 50%)`,
   boxSizing: "border-box",
 }))
 
@@ -34,8 +35,8 @@ export const MoreInfomation = styled(Box)(() => ({
     justifyContent: "space-between",
     padding: "8px",
     borderRadius: 0,
-    borderBottom: "1px solid #DADADA",
-    color: "#333",
-    fontSize: ".875rem",
+    borderBottom: `1px solid ${palette.gray300}`,
+    color: palette.gray900,
+    fontSize: font.size.titleSmall,
   }
 }))

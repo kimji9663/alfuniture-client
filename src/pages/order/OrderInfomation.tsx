@@ -8,6 +8,7 @@ import { DeliveryCheckBox } from "../../styles/checkbox.styles"
 import { styled } from "@mui/material/styles"
 import { cardOptions } from "../../data"
 import { DELIVERY_FEES, OrderAmounts, won } from "../../utils/pricing"
+import { palette, font } from "../../styles/tokens"
 
 interface CompleteProps {
   selectedCard: string
@@ -35,8 +36,8 @@ const AvatarList = styled(List)(() => ({
     backgroundColor: "transparent",
   },
   "& .MuiTypography-root": {
-    color: "#666",
-    fontSize: ".875rem",
+    color: palette.gray800,
+    fontSize: font.size.titleSmall,
   },
 }))
 
@@ -152,7 +153,7 @@ const OrderInfomation = ({ selectedCard, setSelectedCard, selectedDelivery, setS
                   <Box>
                     <ListItemText primary="카드사" />
                   </Box>
-                  <Box sx={{ ml: "auto", fontSize: ".875rem" }}>
+                  <Box sx={{ ml: "auto", fontSize: font.size.titleSmall }}>
                     {el.name}
                   </Box>
                 </ListItemButton>
@@ -173,15 +174,15 @@ const OrderInfomation = ({ selectedCard, setSelectedCard, selectedDelivery, setS
           <p className="total_amount">{won(amounts.final)}</p>
         </AccordionSummary>
         <AccordionDetails>
-          <Box sx={{ display: "flex", justifyContent: "space-between", py: 1, fontSize: ".75rem" }}>
+          <Box sx={{ display: "flex", justifyContent: "space-between", py: 1, fontSize: font.size.labelMedium }}>
             <p>총 상품금액</p>
             <p>{won(amounts.productTotal)}</p>
           </Box>
-          <Box sx={{ display: "flex", justifyContent: "space-between", py: 1, fontSize: ".75rem" }}>
+          <Box sx={{ display: "flex", justifyContent: "space-between", py: 1, fontSize: font.size.labelMedium }}>
             <p>쿠폰 사용</p>
             <p>{amounts.discount ? "-" + won(amounts.discount) : won(0)}</p>
           </Box>
-          <Box sx={{ display: "flex", justifyContent: "space-between", py: 1, fontSize: ".75rem" }}>
+          <Box sx={{ display: "flex", justifyContent: "space-between", py: 1, fontSize: font.size.labelMedium }}>
             <p>배송비</p>
             <p>{won(amounts.deliveryFee)}</p>
           </Box>
@@ -191,9 +192,9 @@ const OrderInfomation = ({ selectedCard, setSelectedCard, selectedDelivery, setS
               justifyContent: "space-between", 
               marginTop: "8px",
               paddingTop: "16px",
-              borderTop: "1px solid #dadada",
-              fontSize: ".875rem",
-              fontWeight: "bold",
+              borderTop: `1px solid ${palette.gray300}`,
+              fontSize: font.size.titleSmall,
+              fontWeight: font.weight.bold,
             }}
           >
             <p>총 결제금액</p>

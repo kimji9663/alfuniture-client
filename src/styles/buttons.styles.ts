@@ -1,11 +1,12 @@
 import { styled } from "@mui/material/styles"
 import { Button } from "@mui/material"
+import { palette } from "./tokens"
 
 export const PrimaryButton = styled(Button)(() => ({
-  backgroundColor: "#000",
-  color: "#fff",
+  backgroundColor: palette.black,
+  color: palette.white,
   "&:hover": {
-    backgroundColor: "#000",
+    backgroundColor: palette.black,
   },
   "&[disabled]": {
     color: "#ffffff5c",
@@ -13,26 +14,26 @@ export const PrimaryButton = styled(Button)(() => ({
 }))
 
 export const PrimaryLightButton = styled(Button)(() => ({
-  backgroundColor: "#EEEEEE",
-  color: "#000",
+  backgroundColor: palette.gray200,
+  color: palette.black,
   "&:hover": {
-    backgroundColor: "#EEEEEE",
+    backgroundColor: palette.gray200,
   }
 }))
 
 export const SecondaryButton = styled(Button)(() => ({
-  backgroundColor: "#242223",
-  color: "#fff",
+  backgroundColor: palette.ink,
+  color: palette.white,
   "&:hover": {
-    backgroundColor: "#242223",
+    backgroundColor: palette.ink,
   }
 }))
 
 export const OutlineButton = styled(Button)(() => ({
-  border: "1px solid #333333",
-  color: "#333333",
+  border: `1px solid ${palette.gray900}`,
+  color: palette.gray900,
   "&:hover": {
-    borderColor: "#333333",
+    borderColor: palette.gray900,
   },
   "&[disabled]": {
     borderColor: "#00000042",

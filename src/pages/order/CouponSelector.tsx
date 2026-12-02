@@ -5,6 +5,7 @@ import { OrderTitle } from "./order.styles"
 import { AvatarList } from "./couponSelector.styles"
 import { couponItems } from "../../data"
 import { PricedLine, eligibleLines, isCouponApplicable, isCouponUsable, productTotal, won } from "../../utils/pricing"
+import { palette, font } from "../../styles/tokens"
 
 /** 만료되지 않은 쿠폰 (전 상품 쿠폰 → 브랜드 쿠폰 순) */
 export const usableCoupons = couponItems.filter(isCouponUsable)
@@ -87,7 +88,7 @@ const OptionSelectType = ({ lines, selectedId, onSelect }: Pick<ToggleProps, "li
           if (!coupons.length) return null
           return (
             <React.Fragment key={group.scope}>
-              <ListSubheader disableSticky sx={{ px: 2, lineHeight: "32px", fontSize: ".75rem", fontWeight: "bold", color: "#333" }}>
+              <ListSubheader disableSticky sx={{ px: 2, lineHeight: "32px", fontSize: font.size.labelMedium, fontWeight: font.weight.bold, color: palette.gray900 }}>
                 {group.label}
               </ListSubheader>
               {coupons.map((el) => {
@@ -102,13 +103,13 @@ const OptionSelectType = ({ lines, selectedId, onSelect }: Pick<ToggleProps, "li
                   >
                     <ListItemAvatar>
                       {/* 가로로 긴 로고(Alfuniture)도 잘리지 않게 contain */}
-                      <Avatar alt={el.brand} src={el.logo} sx={{ bgcolor: "#fff", border: "1px solid #eee", "& .MuiAvatar-img": { objectFit: "contain", p: "4px" } }} />
+                      <Avatar alt={el.brand} src={el.logo} sx={{ bgcolor: palette.white, border: `1px solid ${palette.gray200}`, "& .MuiAvatar-img": { objectFit: "contain", p: "4px" } }} />
                     </ListItemAvatar>
                     <Box>
                       <ListItemText primary={el.brand} />
                       <ListItemText primary={el.title} secondary={scopeText(el, lines)} />
                     </Box>
-                    <Box sx={{ ml: 'auto', fontSize: '.875rem' }}>
+                    <Box sx={{ ml: 'auto', fontSize: font.size.titleSmall }}>
                       D-{el.expiration}
                     </Box>
                   </ListItemButton>
@@ -162,10 +163,10 @@ const CouponSelector = ({drawerOpen, toggleDrawer, lines, selectedId, onSelect}:
             mt: 2,
             display: 'flex',
             justifyContent: 'space-between',
-            color: '#707070',
+            color: palette.gray700,
             fontSize: '.8rem',
             '& .title': {
-              color: '#000',
+              color: palette.black,
             }
           }}
         >

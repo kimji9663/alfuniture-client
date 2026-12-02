@@ -1,5 +1,6 @@
 import React, { useState } from "react"
 import { Tabs, Tab, Box } from "@mui/material"
+import { palette } from "../styles/tokens"
 
 interface TabPanelProps {
   children?: React.ReactNode
@@ -45,8 +46,8 @@ const NormalTabs = () => {
       <Box sx={{ 
         borderBottom: 1, 
         borderColor: "divider",
-        ".MuiTab-root.Mui-selected": { color: "#333" },
-        ".MuiTabs-indicator": { height: "1px", backgroundColor: "#333" },
+        ".MuiTab-root.Mui-selected": { color: palette.gray900 },
+        ".MuiTabs-indicator": { height: "1px", backgroundColor: palette.gray900 },
       }}>
         <Tabs 
           value={value}

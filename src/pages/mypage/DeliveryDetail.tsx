@@ -7,6 +7,7 @@ import { OutlineButton } from "../../styles/buttons.styles"
 import { DeliveryInfoOrderCard } from "../../styles/card.style"
 import { IconCircleGray, IconDeliveryCompleted, IconTelGray } from "../../assets/images"
 import { LabelSmallBoldGray8Typography, TitleSmallGray9Typography, LabelMediumGray7Typography, LabelMediumGray9Typography, LabelSmallGray8Typography, TitleSmallBoldTypography, TitleSmallGray7Typography } from "../../components/Typography"
+import { palette } from "../../styles/tokens"
 
 const centerTitle = ["배송 조회"]
 
@@ -57,7 +58,7 @@ const DeliveryDetail = () => {
                           <LabelMediumGray9Typography sx={{ minWidth:"65px"}}>운송장 번호</LabelMediumGray9Typography>
                           <Box sx={{display:"flex", justifyContent:"space-between", width: "100%"}}>
                             <LabelMediumGray7Typography>{el.deliveryNum}</LabelMediumGray7Typography>
-                            <Button sx={{borderRadius:0, border:"0.5px solid #D9D9D9", display:"flex", p:"1px 5px", minWidth:"30px", color:"#666"}}>
+                            <Button sx={{borderRadius:0, border:`0.5px solid ${palette.nearGray.xD9D9D9}`, display:"flex", p:"1px 5px", minWidth:"30px", color:palette.gray800}}>
                               <LabelSmallGray8Typography>복사</LabelSmallGray8Typography>
                             </Button>
                           </Box>
@@ -92,7 +93,7 @@ const DeliveryDetail = () => {
                 ) : index === 0 ? (
                   <>
                     <Box sx={{position:"relative"}}>
-                      <Box sx={{ml:"5.6px", mt:1, minHeight:"60px", borderLeft: "1px solid #D9D9D9"}}></Box>
+                      <Box sx={{ml:"5.6px", mt:1, minHeight:"60px", borderLeft: `1px solid ${palette.nearGray.xD9D9D9}`}}></Box>
                       <IconDeliveryCompleted style={{position:"absolute", top:4,left:"-2px"}}/>
                     </Box>
                     <Box sx={{ml: 5}}>
@@ -103,7 +104,7 @@ const DeliveryDetail = () => {
                   ) : item.deliveryStatus === "배송완료" ? (
                 <>
                   <Box sx={{position:"relative"}}>
-                    <Box sx={{ml:"5.6px", mt:1, minHeight:"60px", borderLeft: "1px solid #D9D9D9"}}></Box>
+                    <Box sx={{ml:"5.6px", mt:1, minHeight:"60px", borderLeft: `1px solid ${palette.nearGray.xD9D9D9}`}}></Box>
                     <IconDeliveryCompleted style={{position:"absolute", top:4,left:"-2px"}}/>
                   </Box>
                   <Box sx={{ml: 5}}>
@@ -114,7 +115,7 @@ const DeliveryDetail = () => {
                 ) : index === myDeliveryInfo[0].deliveryData.length - 1 ? (
                   <>
                     <Box sx={{position:"relative"}}>
-                      <Box sx={{ml:"5.6px", height: "5px",borderLeft: "1px solid #D9D9D9"}}></Box>
+                      <Box sx={{ml:"5.6px", height: "5px",borderLeft: `1px solid ${palette.nearGray.xD9D9D9}`}}></Box>
                       <IconCircleGray style={{position:"absolute", top:4,left:0}}/>
                     </Box>
                     <Box sx={{ml: 5}}>
@@ -125,7 +126,7 @@ const DeliveryDetail = () => {
                 ) : (
                 <>
                   <Box sx={{position:"relative"}}>
-                    <Box sx={{ml:"5.6px", minHeight:"60px", borderLeft: "1px solid #D9D9D9"}}></Box>
+                    <Box sx={{ml:"5.6px", minHeight:"60px", borderLeft: `1px solid ${palette.nearGray.xD9D9D9}`}}></Box>
                     <IconCircleGray style={{position:"absolute", top:4,left:0}}/>
                   </Box>
                   <Box sx={{ml: 5}}>

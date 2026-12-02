@@ -1,5 +1,6 @@
 import React from "react";
 import { Box, Typography } from "@mui/material"
+import { palette, font } from "../../styles/tokens"
 
 // 데이터의 타입 정의
 interface NotificationData {
@@ -15,22 +16,22 @@ const ListItem: React.FC<{ item: NotificationData; isLastItem: boolean }> = ({ i
     <Box
       sx={{
         p: "24px 16px",
-        borderTop: "1px solid #868686",
-        borderBottom: isLastItem ? "1px solid #868686" : "none", // 마지막 요소에만 borderBottom 적용
+        borderTop: `1px solid ${palette.gray600}`,
+        borderBottom: isLastItem ? `1px solid ${palette.gray600}` : "none", // 마지막 요소에만 borderBottom 적용
       }}
     >
-      <Box sx={{ backgroundColor: "#000", color: "#fff", display: "inline-flex", p: "5px 8px", fontSize: "12px", mb: 2 }}>{item.title}</Box>
-      <Box sx={{ fontSize: "12px", mb: "4px", letterSpacing: "-0.25px" }}>
+      <Box sx={{ backgroundColor: palette.black, color: palette.white, display: "inline-flex", p: "5px 8px", fontSize: font.size.labelMedium, mb: 2 }}>{item.title}</Box>
+      <Box sx={{ fontSize: font.size.labelMedium, mb: "4px", letterSpacing: "-0.25px" }}>
         {item.name.trim() !== "" ? (
           <>
-          <span style={{ color: "black", fontSize: "12px", marginBottom: "4px", letterSpacing: "-0.25px" }}>{item.name + " "}</span>
-          <span style={{ color: "#707070", fontSize: "12px", marginBottom: "4px", letterSpacing: "-0.25px" }}>{item.content}</span>
+          <span style={{ color: palette.black, fontSize: font.size.labelMedium, marginBottom: "4px", letterSpacing: "-0.25px" }}>{item.name + " "}</span>
+          <span style={{ color: palette.gray700, fontSize: font.size.labelMedium, marginBottom: "4px", letterSpacing: "-0.25px" }}>{item.content}</span>
           </>
         ) : (
-          <span style={{ color: "black", fontSize: "12px", marginBottom: "4px", letterSpacing: "-0.25px" }}>{item.content}</span>
+          <span style={{ color: palette.black, fontSize: font.size.labelMedium, marginBottom: "4px", letterSpacing: "-0.25px" }}>{item.content}</span>
         )}
       </Box>
-      <Typography sx={{ fontSize: "12px", color: "#707070" }}>{item.date}</Typography>
+      <Typography sx={{ fontSize: font.size.labelMedium, color: palette.gray700 }}>{item.date}</Typography>
     </Box>
   );
 };

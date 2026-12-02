@@ -2,6 +2,7 @@
 import { css } from "@emotion/react";
 import { styled } from "@mui/material/styles";
 import { Box } from "@mui/material";
+import { font } from "../../styles/tokens"
 
 // 방법1. emotion/css
 export const exampleStyle = css`
@@ -18,9 +19,9 @@ export const exampleStyle = css`
 
 // 방법2. mui/material/styles
 export const ExampleStyle1 = styled(Box)(() => ({
-  fontSize: "1.5rem"
+  fontSize: font.size.headlineSmall
 }))
 
 export const ExampleStyle2 = styled("div")(() => ({
-  fontSize: "1rem"
+  fontSize: font.size.titleMedium
 }))

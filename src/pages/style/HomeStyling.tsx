@@ -9,6 +9,7 @@ import { homeStylingProductData } from "../../data"
 import { productPathFor } from "../../data/products"
 import { ScrollToTop } from "../../components/ScrollToTop"
 import { TitleSmallGray9Typography, LabelMediumGray7Typography, LabelMediumGray8Typography } from "../../components/Typography"
+import { palette } from "../../styles/tokens"
 
 const HomeStyling = () => {
   const [selectedIconIndex, setSelectedIconIndex] = useState(0);
@@ -66,8 +67,8 @@ const HomeStyling = () => {
     
       {selectedBrandData && (
         <Link to={productPathFor(selectedBrandData)}>
-          <Box sx={{position:"fixed", bottom: "74px", backgroundColor: "rgba(255, 255, 255, 0.8)", width: "100%", maxWidth:"420px", p: 2, display: "flex", zIndex:2}}>
-            <Box sx={{pr: 2, borderRight: "1px solid #666666", display: "flex"}}>
+          <Box sx={{position:"fixed", bottom: "74px", backgroundColor: palette.alpha.white80, width: "100%", maxWidth:"420px", p: 2, display: "flex", zIndex:2}}>
+            <Box sx={{pr: 2, borderRight: `1px solid ${palette.gray800}`, display: "flex"}}>
               <img src={selectedBrandData.imgsrc} alt="" style={{width: "100px", height: "100px", objectFit: "cover", zIndex:10, opacity: 1, }}/>
             </Box>
             <Box sx={{display:"flex", flexDirection:"column", justifyContent:"center", pl:2}}>

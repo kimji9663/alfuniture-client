@@ -1,12 +1,13 @@
 import { Box, ListItemButton } from "@mui/material"
 import { styled } from "@mui/material/styles"
+import { palette, font } from "../../styles/tokens"
 
 export const FilterContainer = styled(Box)(() => ({
   overflow: 'auto',
   whiteSpace: 'nowrap',
   padding: '0.5rem 0',
-  borderTop: '1px solid #DDDDDD',
-  borderBottom: '1px solid #DDDDDD',
+  borderTop: `1px solid ${palette.nearGray.xDDDDDD}`,
+  borderBottom: `1px solid ${palette.nearGray.xDDDDDD}`,
 }))
 
 export const FilterButton = styled(ListItemButton)(() => ({
@@ -26,23 +27,23 @@ export const FilterTypeContainer = styled(Box)(() => ({
   '& .MuiButton-root': {
     borderRadius: 0,
     padding: ".375rem 1rem",
-    fontSize: ".875rem",
+    fontSize: font.size.titleSmall,
     lineHeight: "1.1875rem"
   },
   "& .MuiButton-contained": {
-    color: "#FFF",
-    backgroundColor: "#000",
+    color: palette.white,
+    backgroundColor: palette.black,
     "&:hover": {
-      backgroundColor: "#000"
+      backgroundColor: palette.black
     }
   },
   "& .MuiButton-outlined": {
-    color: "#707070",
-    borderColor: "#DADADA",
+    color: palette.gray700,
+    borderColor: palette.gray300,
     "&:hover": {
       // color: "#000",
-      backgroundColor: "#DADADA",
-      border: "1px solid #DADADA"
+      backgroundColor: palette.gray300,
+      border: `1px solid ${palette.gray300}`
     }
   }
 }))

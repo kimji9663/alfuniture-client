@@ -4,6 +4,7 @@ import { DetailView, CoverBox } from "./detailViewPanel.styles"
 import { PrimaryButton } from "../../styles/buttons.styles"
 import { ArrowBottom } from "../../assets/images"
 import { TitleSmallGray8Typography } from "../../components/Typography"
+import { font } from "../../styles/tokens"
 
 const DetailViewPanel = () => {
   const [viewMore, setViewMore] = useState(false)
@@ -33,7 +34,7 @@ const DetailViewPanel = () => {
         </TitleSmallGray8Typography>
         <CoverBox>
           <PrimaryButton 
-            sx={{borderRadius: 0, height: "60px", fontSize: "1rem", fontWeight: "500"}}
+            sx={{borderRadius: 0, height: "60px", fontSize: font.size.titleMedium, fontWeight: font.weight.medium}}
             fullWidth 
             endIcon={
               viewMore ? <Box sx={{ transform: "rotate(180deg)" }}><ArrowBottom/></Box> : <ArrowBottom />

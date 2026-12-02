@@ -7,6 +7,7 @@ import ReviewList from "./ReviewList"
 import { TabPanel, TabProps } from "../../components/Tabs"
 import { reviewMyOrderData } from "../../data"
 import NoData from "../../components/NoData"
+import { palette, font } from "../../styles/tokens"
 
 const title = ["리뷰"];
 
@@ -24,8 +25,8 @@ const Review: React.FC = () => {
         <Box sx={{ 
           borderBottom: 1, 
           borderColor: "divider",
-          ".MuiTab-root.Mui-selected": { color: "#333", fontWeight:"700" },
-          ".MuiTabs-indicator": { height: "1px", backgroundColor: "#333" },
+          ".MuiTab-root.Mui-selected": { color: palette.gray900, fontWeight:font.weight.bold },
+          ".MuiTabs-indicator": { height: "1px", backgroundColor: palette.gray900 },
         }}>
           <Tabs 
             value={tabValue}

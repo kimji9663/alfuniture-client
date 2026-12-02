@@ -24,6 +24,7 @@
 | 라우팅 | react-router-dom 7.18 (`createBrowserRouter`, 2026-12-01 6.15에서 업그레이드) |
 | 배포 설정 | Netlify: `netlify.toml` (빌드 명령·`build/`·**Node 24 고정**, 2026-12-01), SPA 리다이렉트 `public/_redirects`. 예전 `src/netlify.toml`은 Netlify가 읽지 않는 위치라 삭제 |
 | 코드 스타일 | Prettier 3.0 (`.prettierrc.js`: 세미콜론 없음, 작은따옴표, 120자) |
+| 스타일 | MUI `sx`·`styled` + 디자인 토큰 `src/styles/tokens.ts` (색·글자 크기·굵기). 규칙: [`docs/STYLE_GUIDE.md`](docs/STYLE_GUIDE.md) |
 
 ```bash
 npm ci          # package-lock.json 기준 설치
