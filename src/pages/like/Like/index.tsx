@@ -17,8 +17,11 @@ const Like = () => {
   const filters = useMemo(() => parseLikeParams(searchParams), [searchParams])
   // 기록을 쌓지 않고 교체한다 (뒤로 가기는 이전 페이지로).
   // flushSync: React Router v7은 주소 변경을 transition으로 늦게 그려서, 체크박스가 잠깐 이전 상태로 보였다가 바뀐다 → 바로 그린다
-  const update = (next: Partial<LikeFilters>) =>
+  const update = (next: Partial<LikeFilters>) => {
     setSearchParams(toLikeParams({ ...filters, ...next }), { replace: true, preventScrollReset: true, flushSync: true })
+    // 정렬을 바꾸면 목록 맨 위부터
+    if (next.sort && next.sort !== filters.sort && scrollRef.current) scrollRef.current.scrollTop = 0
+  }
 
   const tabValue = filters.tab === "brand" ? 1 : 0
   const handleLikeTab = (event:React.SyntheticEvent, newValue: number) => {
@@ -51,7 +54,7 @@ const Like = () => {
         </Box>
 
         <TabPanel value={tabValue} index={0}>
-          <ProductList categories={filters.categories} hideSoldOut={filters.hideSoldOut} onChange={update} />
+          <ProductList categories={filters.categories} hideSoldOut={filters.hideSoldOut} sort={filters.sort} onChange={update} />
         </TabPanel>
 
         <TabPanel value={tabValue} index={1}>

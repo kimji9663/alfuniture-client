@@ -12,7 +12,7 @@ import { shopProductData } from "../../data"
 import { PriceRange, SelectedFilters, filterProducts, isPriceRangeActive, priceSummary } from "./filterProducts"
 import { FilterOptionsState, parseFilterParams, toFilterParams } from "./filterParams"
 import { useScrollRestoration } from "../../utils/useScrollRestoration"
-import { SortKey, sortProducts } from "./sortProducts"
+import { SORT_OPTIONS, SortKey, sortProducts } from "./sortProducts"
 import SortMenu from "../../components/SortMenu"
 import { PrimaryButton } from "../../styles/buttons.styles"
 import { palette, font } from "../../styles/tokens"
@@ -106,7 +106,7 @@ const ProductList = () => {
                 필터 초기화
               </Button>
             )}
-            <SortMenu value={sort} onChange={changeSort} />
+            <SortMenu value={sort} options={SORT_OPTIONS} onChange={changeSort} />
           </Box>
         </Box>
         {products.length > 0 ? (

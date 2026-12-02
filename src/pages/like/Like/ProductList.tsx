@@ -1,7 +1,8 @@
 import React from "react"
 import { Link } from "react-router-dom"
-import { Box, FormControlLabel, Button, Typography } from "@mui/material"
-import { IconShift } from "../../../assets/images"
+import { Box, FormControlLabel, Typography } from "@mui/material"
+import SortMenu from "../../../components/SortMenu"
+import { LIKE_SORT_OPTIONS, sortLiked } from "./likeSort"
 import List from "./List"
 import { CustomCheckbox } from "../../../styles/checkbox.styles"
 import {styleTypes} from "../../../data/index"
@@ -21,11 +22,12 @@ interface ProductListProps {
   /** 고른 카테고리 이름. 비어 있으면 "전체" (주소에서 읽은 값, likeParams.ts) */
   categories: string[]
   hideSoldOut: boolean
+  sort: LikeFilters["sort"]
   /** 바뀐 값만 넘긴다 */
-  onChange: (next: Partial<Pick<LikeFilters, "categories" | "hideSoldOut">>) => void
+  onChange: (next: Partial<Pick<LikeFilters, "categories" | "hideSoldOut" | "sort">>) => void
 }
 
-const ProductList = ({ categories, hideSoldOut, onChange }: ProductListProps) => {
+const ProductList = ({ categories, hideSoldOut, sort, onChange }: ProductListProps) => {
   const isAllChecked = categories.length === 0
   const message = "상품이 없습니다."
   const linkText = "홈으로 가기"
@@ -50,8 +52,11 @@ const ProductList = ({ categories, hideSoldOut, onChange }: ProductListProps) =>
       soldOut: isSoldOut(entry?.id),
     }
   })
-  const filteredStyles = (isAllChecked ? likedProducts : likedProducts.filter((style) => categories.includes(style.name)))
-    .filter((p) => !(hideSoldOut && p.soldOut))
+  const filteredStyles = sortLiked(
+    (isAllChecked ? likedProducts : likedProducts.filter((style) => categories.includes(style.name)))
+      .filter((p) => !(hideSoldOut && p.soldOut)),
+    sort,
+  )
 
   // 카테고리를 모두 고르거나 모두 끄면 "전체"로 (toggleCategory)
   const handleCheckFilterItem = (e: React.ChangeEvent<HTMLInputElement>, name: string) => {
@@ -114,19 +119,8 @@ const ProductList = ({ categories, hideSoldOut, onChange }: ProductListProps) =>
           }
           label="품절 제외"
         />
-        <Button
-          sx={{
-            color: palette.gray900,
-            fontSize: font.size.titleSmall,
-            "& > svg": {
-              ml: 1 / 2,
-              verticalAlign: "middle"
-            }
-          }}
-        >
-          최근 찜한 순
-          <IconShift />
-        </Button>
+        {/* 예전 "최근 찜한 순 ⇅" 버튼 자리 그대로 (MUI 기본 여백 유지) */}
+        <SortMenu value={sort} options={LIKE_SORT_OPTIONS} onChange={(key) => onChange({ sort: key })} compact={false} />
       </Box>
       <Box>
         {filteredStyles.length !== 0 ? (
