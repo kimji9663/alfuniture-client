@@ -58,3 +58,18 @@ describe("주소 → 필터", () => {
     expect(parseFilterParams(url.searchParams).options["재질"]).toEqual([opt("재질", "가죽/인조가죽")])
   })
 })
+
+describe("정렬도 주소에", () => {
+  it("기본순은 적지 않고, 나머지는 sort=", () => {
+    expect(toFilterParams({ options: {}, price: {}, sort: "default" }).toString()).toBe("")
+    expect(toFilterParams({ options: {}, price: {}, sort: "price_asc" }).get("sort")).toBe("price_asc")
+  })
+  it("읽기: 모르는 값·기본순이면 sort 없음", () => {
+    expect(parseFilterParams(new URLSearchParams("sort=price_desc")).sort).toBe("price_desc")
+    expect(parseFilterParams(new URLSearchParams("sort=popular")).sort).toBeUndefined()
+  })
+  it("필터와 함께 왕복", () => {
+    const f = { options: { 컬러: [opt("컬러", "레드")] }, price: { max: 1000000 }, sort: "price_asc" as const }
+    expect(parseFilterParams(toFilterParams(f))).toEqual(f)
+  })
+})

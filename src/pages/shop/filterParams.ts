@@ -2,7 +2,7 @@
  * 상품 목록 필터 ↔ 주소(쿼리 문자열)
  *
  * 필터를 주소에 두면 상품 상세에 갔다가 돌아와도, 새로 고쳐도, 링크를 공유해도 같은 목록이 보인다.
- *   /shop?color=레드&color=옐로우&material=가죽/인조가죽&min=200000&max=1500000
+ *   /shop?color=레드&color=옐로우&material=가죽/인조가죽&min=200000&max=1500000&sort=price_asc
  *
  * - 키는 영어(짧고 바뀌지 않음), 값은 데이터의 옵션 이름 그대로
  * - 옵션 이름에 쉼표가 있어서("패턴, 그라데이션") 쉼표로 잇지 않고 같은 키를 반복한다
@@ -10,6 +10,7 @@
  */
 import { FilterOption, FilterTypes } from "./Filters/filters"
 import { PriceRange } from "./filterProducts"
+import { SortKey, parseSortKey } from "./sortProducts"
 
 /** 필터 분류 → 주소 키 (가격은 min·max) */
 export const FILTER_PARAM_KEYS: Record<string, string> = {
@@ -25,6 +26,8 @@ export type FilterOptionsState = typeof FilterTypes
 export interface ShopFilters {
   options: FilterOptionsState
   price: PriceRange
+  /** 정렬 (없으면 기본순) */
+  sort?: SortKey
 }
 
 const toPositiveInt = (value: string | null): number | null => {
@@ -47,16 +50,18 @@ export function parseFilterParams(params: URLSearchParams): ShopFilters {
   const max = toPositiveInt(params.get("max"))
   if (min) price.min = min
   if (max) price.max = max
-  return { options, price }
+  const sort = parseSortKey(params.get("sort"))
+  return sort === "default" ? { options, price } : { options, price, sort }
 }
 
 /** 필터 → 주소 (아무것도 고르지 않으면 빈 쿼리) */
-export function toFilterParams({ options, price }: ShopFilters): URLSearchParams {
+export function toFilterParams({ options, price, sort }: ShopFilters): URLSearchParams {
   const params = new URLSearchParams()
   for (const [type, key] of Object.entries(FILTER_PARAM_KEYS)) {
     for (const option of (options[type] ?? []) as FilterOption[]) params.append(key, option.name)
   }
   if (price.min && price.min > 0) params.set("min", String(Math.floor(price.min)))
   if (price.max && price.max > 0) params.set("max", String(Math.floor(price.max)))
+  if (sort && sort !== "default") params.set("sort", sort)
   return params
 }

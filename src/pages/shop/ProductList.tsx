@@ -12,6 +12,8 @@ import { shopProductData } from "../../data"
 import { PriceRange, SelectedFilters, filterProducts, isPriceRangeActive, priceSummary } from "./filterProducts"
 import { FilterOptionsState, parseFilterParams, toFilterParams } from "./filterParams"
 import { useScrollRestoration } from "../../utils/useScrollRestoration"
+import { SortKey, sortProducts } from "./sortProducts"
+import SortMenu from "../../components/SortMenu"
 import { PrimaryButton } from "../../styles/buttons.styles"
 import { palette, font } from "../../styles/tokens"
 
@@ -22,10 +24,10 @@ const ProductList = () => {
 
   // 고른 필터는 주소에 둔다: 상품 상세에 갔다가 돌아와도, 새로 고쳐도, 링크를 공유해도 같은 목록 (filterParams.ts)
   const [searchParams, setSearchParams] = useSearchParams()
-  const { options: filterOptions, price: priceRange } = useMemo(() => parseFilterParams(searchParams), [searchParams])
-  // 필터를 바꿀 때마다 기록을 쌓지 않고 교체한다 (뒤로 가기는 필터 단계가 아니라 이전 페이지로)
-  const setFilters = (options: FilterOptionsState, price: PriceRange) =>
-    setSearchParams(toFilterParams({ options, price }), { replace: true, preventScrollReset: true, flushSync: true })
+  const { options: filterOptions, price: priceRange, sort = "default" } = useMemo(() => parseFilterParams(searchParams), [searchParams])
+  // 필터를 바꿀 때마다 기록을 쌓지 않고 교체한다 (뒤로 가기는 필터 단계가 아니라 이전 페이지로). 정렬은 그대로 둔다
+  const setFilters = (options: FilterOptionsState, price: PriceRange, nextSort: SortKey = sort) =>
+    setSearchParams(toFilterParams({ options, price, sort: nextSort }), { replace: true, preventScrollReset: true, flushSync: true })
 
   const filterRef = useRef<HTMLDivElement | null>(null);
   // 목록 상자의 스크롤 위치: 상세에서 돌아오면 보던 위치로
@@ -36,7 +38,7 @@ const ProductList = () => {
   const selected: SelectedFilters = Object.fromEntries(
     Object.entries(filterOptions).map(([type, options]) => [type, (options ?? []).map((o) => o.name)]),
   )
-  const products = filterProducts(shopProductData, selected, priceRange)
+  const products = sortProducts(filterProducts(shopProductData, selected, priceRange), sort)
   const isFiltered = Object.values(selected).some((names) => names?.length) || isPriceRangeActive(priceRange)
 
   const handleOpenFilter = (type: string) => () => {
@@ -51,6 +53,11 @@ const ProductList = () => {
   };
 
   const resetFilters = () => setFilters({}, {})
+  // 정렬을 바꾸면 목록 맨 위부터 보여 준다
+  const changeSort = (key: SortKey) => {
+    setFilters(filterOptions, priceRange, key)
+    if (listRef.current) listRef.current.scrollTop = 0
+  }
   const isTypeActive = (type: string) =>
     type === "가격" ? isPriceRangeActive(priceRange) : !!filterOptions[type]?.length
   const getFilterSummary = (type: string) => {
@@ -86,16 +93,22 @@ const ProductList = () => {
           type={filterType}
           clickShowProduct={handleClickShow}
         />
-        {isFiltered && (
-          <Box sx={{ px: 2, pt: 2, display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+        {/* 필터를 걸면 왼쪽에 결과 수, 오른쪽에 필터 초기화 + 정렬 */}
+        <Box sx={{ px: 2, pt: 2, display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+          {isFiltered ? (
             <Typography sx={{ fontSize: font.size.titleSmall, color: palette.gray900 }} aria-live="polite">
               상품 {products.length}개
             </Typography>
-            <Button onClick={resetFilters} sx={{ fontSize: font.size.titleSmall, color: palette.gray700, p: 0, minWidth: 0 }}>
-              필터 초기화
-            </Button>
+          ) : <span />}
+          <Box sx={{ display: "flex", alignItems: "center", gap: "16px" }}>
+            {isFiltered && (
+              <Button onClick={resetFilters} sx={{ fontSize: font.size.titleSmall, color: palette.gray700, p: 0, minWidth: 0 }}>
+                필터 초기화
+              </Button>
+            )}
+            <SortMenu value={sort} onChange={changeSort} />
           </Box>
-        )}
+        </Box>
         {products.length > 0 ? (
           <Box padding='1.5rem 1rem'>
             <GridBox
