@@ -71,7 +71,7 @@ const ProductList = () => {
 
   return (
     <>
-      <LeftTitle title={title} />
+      <LeftTitle title={title} showSearch />
       <Box ref={listRef} onScroll={onListScroll} sx={{ height: "calc(100vh - 131px)", overflow: "auto" }}>
         <FilterContainer ref={filterRef}>
           <FilterTypeContainer>

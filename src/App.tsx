@@ -122,6 +122,10 @@ const router = createBrowserRouter([
         lazy: page(() => import("./pages/cart")),
       },
       {
+        path: "/search",
+        lazy: page(() => import("./pages/search")),
+      },
+      {
         path: "/notification",
         lazy: page(() => import("./pages/notification")),
       },

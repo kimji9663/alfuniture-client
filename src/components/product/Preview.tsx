@@ -85,7 +85,8 @@ const PreviewItem: React.FC<PreviewProps> = ({
         <FlexSpaceBetweenCenterBox>
           <Box sx={{ display: "flex", alignItems: "center", gap: "6px" }}>
             <BoldGray8Typography>
-              {Intl.NumberFormat().format(price)} 원
+              {/* 목업에 가격이 없는 상품 (검색 결과 등): 0원 대신 "가격 미정" */}
+              {price > 0 ? `${Intl.NumberFormat().format(price)} 원` : "가격 미정"}
             </BoldGray8Typography>
             {soldOut && <SoldOutLabel />}
           </Box>
