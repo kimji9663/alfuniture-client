@@ -57,7 +57,7 @@ public/
 src/
   App.tsx               라우터 정의 (약 35개 경로, 모두 Layout 하위)
   data/index.tsx        목업 데이터 (1,759줄, 상품·브랜드·리뷰 등)
-  data/products.ts      상품 카탈로그 (54개, 상품 ID → /shop/product/:productId, 2026-11-25)
+  data/products.ts      상품 카탈로그 (53개, 상품 ID → /shop/product/:productId, 2026-11-25. 처음 기록의 54개는 잘못 센 숫자)
   assets/images/        이미지 193개 (44MB) → 2026-11-24 WebP로 변환해 1.5MB (아래 참고)
   components/           공통 컴포넌트 (Box, Typography, Tabs, NavigationBar, title/*, product/*)
   pages/
