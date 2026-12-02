@@ -25,7 +25,7 @@ const ProductList = () => {
   const { options: filterOptions, price: priceRange } = useMemo(() => parseFilterParams(searchParams), [searchParams])
   // 필터를 바꿀 때마다 기록을 쌓지 않고 교체한다 (뒤로 가기는 필터 단계가 아니라 이전 페이지로)
   const setFilters = (options: FilterOptionsState, price: PriceRange) =>
-    setSearchParams(toFilterParams({ options, price }), { replace: true, preventScrollReset: true })
+    setSearchParams(toFilterParams({ options, price }), { replace: true, preventScrollReset: true, flushSync: true })
 
   const filterRef = useRef<HTMLDivElement | null>(null);
   // 목록 상자의 스크롤 위치: 상세에서 돌아오면 보던 위치로
