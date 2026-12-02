@@ -139,6 +139,18 @@ test.describe("상태", () => {
     await snap(page, "state_shop-sorted-filtered")
   })
 
+  test("검색: 결과 (낮은 가격순)", async ({ page }) => {
+    await page.goto("/search?sort=price_asc&q=" + encodeURIComponent("원레인"))
+    await expect(page.getByText(/^검색 결과 \d+개$/)).toBeVisible()
+    await snap(page, "state_search-results")
+  })
+
+  test("검색: 결과 없음", async ({ page }) => {
+    await page.goto("/search?q=" + encodeURIComponent("우주선"))
+    await expect(page.getByText(/에 맞는 상품이 없습니다/)).toBeVisible()
+    await snap(page, "state_search-empty")
+  })
+
   test("찜: 품절 제외", async ({ page }) => {
     await page.goto("/like")
     await page.getByRole("checkbox", { name: "품절 제외" }).check()
