@@ -1,14 +1,14 @@
 import React, { useState } from "react"
-import { Box, AccordionDetails, AccordionSummary, List, ListItemButton, ListItemText } from "@mui/material"
+import { Box, AccordionDetails, AccordionSummary, ListItemButton, ListItemText } from "@mui/material"
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore"
 import SelectBox from "../../components/SelectBox"
 import { IconDeliveryNormal, IconDeliveryQuick } from "../../assets/images"
 import { OrderAccordionMenu } from "../../styles/accordion.styles"
 import { DeliveryCheckBox } from "../../styles/checkbox.styles"
-import { styled } from "@mui/material/styles"
 import { cardOptions } from "../../data"
 import { DELIVERY_FEES, OrderAmounts, won } from "../../utils/pricing"
 import { palette, font } from "../../styles/tokens"
+import { AvatarList } from "./order.styles"
 
 interface CompleteProps {
   selectedCard: string
@@ -29,17 +29,6 @@ interface SeledtedOptionsProps {
   delivery?: string
   card?: string
 }
-
-const AvatarList = styled(List)(() => ({
-  padding: 0,
-  "& > .MuiButtonBase-root.Mui-selected": {
-    backgroundColor: "transparent",
-  },
-  "& .MuiTypography-root": {
-    color: palette.gray800,
-    fontSize: font.size.titleSmall,
-  },
-}))
 
 const OrderInfomation = ({ selectedCard, setSelectedCard, selectedDelivery, setSelectedDelivery, amounts }: CompleteProps) => {
   const [expanded, setExpanded] = useState<string | false>(false)

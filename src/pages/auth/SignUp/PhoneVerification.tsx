@@ -1,9 +1,9 @@
 import React, { useEffect, useState } from "react"
 import { Box, Typography, FormHelperText, Input } from "@mui/material"
 import { OutlineButton, PrimaryButton } from "../../../styles/buttons.styles"
-import { VerificationRequestWrap } from "./index.styles"
 import CountDown from "../../../components/CountDown"
 import { palette, font } from "../../../styles/tokens"
+import { InputButtonRow } from "../../../styles/form.styles"
 
 type IvalidatedProps = {
   validated: boolean[]
@@ -137,7 +137,7 @@ const PhoneVerification = ({validated, changeValidated}:IvalidatedProps) => {
       </Box>
 
       <Box sx={{ mt: 13 }}>
-        <VerificationRequestWrap
+        <InputButtonRow
           variant="standard"
           margin="normal"
         >
@@ -165,9 +165,9 @@ const PhoneVerification = ({validated, changeValidated}:IvalidatedProps) => {
           >
             인증번호요청
           </PrimaryButton>
-        </VerificationRequestWrap>
+        </InputButtonRow>
         
-        <VerificationRequestWrap
+        <InputButtonRow
           variant="standard"
           margin="normal"
           sx={{ mt: 7 }}
@@ -204,7 +204,7 @@ const PhoneVerification = ({validated, changeValidated}:IvalidatedProps) => {
           >
             인증
           </OutlineButton>
-        </VerificationRequestWrap>
+        </InputButtonRow>
       </Box>
     </Box>
   )

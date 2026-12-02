@@ -1,9 +1,9 @@
 import React, { useState, useEffect } from "react"
 import { Box, Typography, FormHelperText, Input } from "@mui/material"
 import { OutlineButton, PrimaryButton } from "../../../styles/buttons.styles"
-import { VerificationRequestWrap } from "./index.styles"
 import CountDown from "../../../components/CountDown"
 import { palette, font } from "../../../styles/tokens"
+import { InputButtonRow } from "../../../styles/form.styles"
 
 type IvalidatedProps = {
   validated: boolean[]
@@ -106,7 +106,7 @@ const EmailVerification = ({validated, changeValidated, getUserId}:IvalidatedPro
       </Box>
 
       <Box sx={{ mt: 13 }}>
-        <VerificationRequestWrap
+        <InputButtonRow
           variant="standard"
           margin="normal"
         >
@@ -116,9 +116,9 @@ const EmailVerification = ({validated, changeValidated, getUserId}:IvalidatedPro
           >
             인증코드 요청
           </PrimaryButton>
-        </VerificationRequestWrap>
+        </InputButtonRow>
         
-        <VerificationRequestWrap
+        <InputButtonRow
           variant="standard"
           margin="normal"
           sx={{ mt: 7 }}
@@ -155,7 +155,7 @@ const EmailVerification = ({validated, changeValidated, getUserId}:IvalidatedPro
           >
             인증
           </OutlineButton>
-        </VerificationRequestWrap>
+        </InputButtonRow>
       </Box>
     </Box>
   )

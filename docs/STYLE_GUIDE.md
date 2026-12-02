@@ -28,7 +28,7 @@ const Line = styled(Box)({ borderBottom: `1px solid ${palette.gray300}` })
 
 - **글자 크기는 rem**입니다. 사용자가 브라우저 기본 글자 크기를 키우면 함께 커집니다.
 - **글자색은 대비 기준을 지킵니다.** 흰 배경 위 글자는 `gray700`보다 연하게 쓰지 않습니다 (4.5:1).
-- **`palette.nearGray.*`는 새 코드에 쓰지 않습니다.** 예전 코드에 있던, 위 회색과 거의 같은 색입니다. 화면을 그대로 두려고 남겨 두었고, 디자인 확인 후 합칠 예정입니다.
+- **`palette.nearGray.*`는 새 코드에 쓰지 않습니다.** 예전 코드에 있던, 위 회색과 거의 같은 색입니다. 화면을 바꾸지 않으려고 그대로 두기로 했습니다 (2026-12-02 결정).
 - **예외: 한 곳에서만 쓰는 장식용 크기**(큰 숫자 40~55px 등)는 그 자리에 직접 적어도 됩니다. 두 곳 이상에서 쓰게 되면 토큰으로 옮깁니다.
 - **상품 색상 견본**(`src/data`의 `colors` 배열)은 디자인 값이 아니라 상품 정보라서 토큰에 넣지 않습니다.
 
@@ -47,6 +47,11 @@ const Line = styled(Box)({ borderBottom: `1px solid ${palette.gray300}` })
   - `<Box component={Link} to="/cart" sx={{ textDecoration: "none" }}>`
   - SVG 아이콘도 같은 방식입니다: `<Box component={IconX} sx={...} />`
 - **예외: Swiper.** `Swiper`·`SwiperSlide`는 `style`을 그대로 씁니다. Swiper는 직접 자식이 `SwiperSlide` 컴포넌트인지 보고 슬라이드를 찾는데, `Box`로 감싸면 슬라이드를 찾지 못해 화면이 깨집니다 (2026-12-02 스크린샷 비교로 발견).
+- **이미 있는 공용 스타일 컴포넌트를 먼저 찾아 씁니다.** 같은 모양을 화면마다 새로 만들지 않습니다.
+  - `src/styles/buttons.styles.ts`: `PrimaryButton`, `SecondaryButton` 등
+  - `src/styles/checkbox.styles.ts`: `CustomCheckbox`, `RectCheckbox`, `AgreeCheckbox`(약관 동의) 등
+  - `src/styles/form.styles.ts`: `InputButtonRow`(입력칸 + 버튼 한 줄)
+  - `src/components/Box.tsx`, `src/components/Typography.tsx`: 자주 쓰는 배치·글자 스타일
 - **`@emotion/styled`, `@emotion/react`의 `css`·`Global`은 직접 쓰지 않습니다.** MUI가 내부에서 Emotion을 쓰므로 패키지는 남아 있지만, 코드에서는 MUI의 `styled`·`sx`·`GlobalStyles`만 씁니다.
 
 ### `sx`의 숫자는 `style`과 뜻이 다릅니다

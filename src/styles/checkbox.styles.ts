@@ -1,4 +1,4 @@
-import { FormControl} from "@mui/material"
+import { FormControl, FormControlLabel } from "@mui/material"
 import { styled, useTheme } from "@mui/material/styles"
 import { palette, font } from "./tokens"
 
@@ -100,5 +100,15 @@ export const DeliveryCheckBox = styled(FormControl)(() => ({
   },
   "& input:checked + label svg": {
     color: palette.white,
+  }
+}))
+
+/** 약관 동의 체크박스 (회원가입·주문서) */
+export const AgreeCheckbox = styled(FormControlLabel)(() => ({
+  "& > span": {
+    color: palette.gray900,
+  },
+  "& .sub": {
+    color: palette.gray700,
   }
 }))

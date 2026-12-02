@@ -4,7 +4,7 @@ import { Box, FormControl, Input, FormHelperText, ButtonGroup, Typography, Butto
 import { SecondaryButton, PrimaryButton } from "../../styles/buttons.styles"
 import { NaviWrap } from "../../components/navigationbar.styles"
 import NoTitle from "../../components/title/NoTitle"
-import {OrderTitle, SearchZipcodeWrap, AgreeCheckbox } from "./order.styles"
+import { OrderTitle } from "./order.styles"
 import DaumPostcodeEmbed, { Address } from "react-daum-postcode"
 import { BasicModal } from "../../styles/modal.styles"
 import OrderInfomation from "./OrderInfomation"
@@ -17,6 +17,8 @@ import { DeliveryType, orderAmounts, won } from "../../utils/pricing"
 import { isSoldOut } from "../../data/products"
 import { OrderCompleteState, createOrderNo } from "./OrderComplete"
 import { palette, font } from "../../styles/tokens"
+import { AgreeCheckbox } from "../../styles/checkbox.styles"
+import { InputButtonRow } from "../../styles/form.styles"
 
 /**
  * 주문서로 넘어오는 방법 (react-router location.state, 새로 고침해도 유지됨)
@@ -242,7 +244,7 @@ const Order = () => {
               <FormHelperText>{recipientError.errorText}</FormHelperText>
             </FormControl>
             
-            <SearchZipcodeWrap
+            <InputButtonRow
               variant="standard"
               margin="normal"
               sx={{height: "auto"}}
@@ -267,7 +269,7 @@ const Order = () => {
               >
                 우편번호 검색
               </PrimaryButton>
-            </SearchZipcodeWrap>
+            </InputButtonRow>
 
             <FormControl
               fullWidth

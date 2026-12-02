@@ -134,7 +134,7 @@ const UserPassword = ({validated, changeValidated}:IvalidatedProps) => {
             sx={{
               display: "flex",
               justifyContent: "space-around",
-              "& > span": { color: "#00000099" }, 
+              "& > span": { color: palette.alpha.black60 }, 
               "& > .error": { color: palette.error } 
             }}
           >

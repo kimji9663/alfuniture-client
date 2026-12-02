@@ -24,7 +24,7 @@ export const CoverBox = styled(Box)(() => ({
   position: "absolute", 
   bottom: 0, 
   width: "100%", 
-  background: `linear-gradient(#ffffff00 0%, #fff6 15%, #ffffffbf 30%, ${palette.white} 50%)`,
+  background: `linear-gradient(${palette.alpha.white0} 0%, ${palette.alpha.white40} 15%, ${palette.alpha.white75} 30%, ${palette.white} 50%)`,
   boxSizing: "border-box",
 }))
 
