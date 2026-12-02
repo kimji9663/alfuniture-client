@@ -14,7 +14,7 @@ const RightImageCard: React.FC<CardProps> = ({ imageSrc, title, description }) =
     <Box sx={{ mt: 5, px: 2 }}>
       <Box sx={{ width: "100%", display: "flex" }}>
         <Box sx={{ width: "85px" }}></Box>
-        <img src={imageSrc} alt="" style={{ flex: 1 }} />
+        <Box component="img" src={imageSrc} alt="" sx={{ flex: 1 }} />
       </Box>
       <Box sx={{ height: "55px", width: "54px", borderBottom: `1px solid ${palette.gray600}`, mb: 3 }}></Box>
       <TitleLargeBoldGray9Typography sx={{ mb: 2 }}>

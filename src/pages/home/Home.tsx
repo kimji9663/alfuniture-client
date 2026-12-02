@@ -1,4 +1,3 @@
-/** @jsxImportSource @emotion/react */
 import React from "react"
 import LogoTitle from "../../components/title/LogoTitle"
 import NavigationBar from "../../components/NavigationBar"
@@ -120,9 +119,9 @@ const Home = () => {
       
       {/* 세번째 섹션 */}
       <Box sx={{mt:10}}>
-        <Link to="/style/ranking"style={{ textDecoration: "none", color: "inherit" }}>
+        <Box component={Link} to="/style/ranking"sx={{ textDecoration: "none", color: "inherit" }}>
           <HorizontalRanking data={rankingProductData} title="TOP5 가구랭킹" subTitle="MZ 세대를 위한 가구" discription= "심플한 디자인을 선호하는 MZ세대를 위한 가구"/>
-        </Link>
+        </Box>
       </Box>
       {/* 네번째 섹션 */}
       <Box sx={{ mt: 10, mb: 5 }}>
@@ -148,7 +147,7 @@ const Home = () => {
                 }}>
                   {/* 이미지 */}
                   <Box sx={{ mt: 2, width: "275px", height: "222px", mr: 6 }}>
-                    <img src={item.imgsrc} alt={`${index + 1}순위 이미지`} loading="lazy" style={{ width: "100%" }} />
+                    <Box component="img" src={item.imgsrc} alt={`${index + 1}순위 이미지`} loading="lazy" sx={{ width: "100%" }} />
                   </Box>
                   {/* 텍스트 */}
                   <Box sx={{ pl: 2, pt: 2, border: `1px solid ${palette.gray300}`, borderLeft: "none" }}>

@@ -17,14 +17,14 @@ const NoTitle = () => {
       </Box>
       <Box sx={{ display: 'flex', alignItems: 'center', width: '100%', justifyContent: 'flex-end' }}>
         <Box sx={{ mr: 1 }}>
-          <Link to="/cart" aria-label="장바구니" style={{ display: 'flex', textDecoration: 'none' }}>
+          <Box component={Link} to="/cart" aria-label="장바구니" sx={{ display: 'flex', textDecoration: 'none' }}>
             <IconCart />
-          </Link>
+          </Box>
         </Box>
         <Box sx={{ mr: 2 }}>
-          <Link to="/notification" aria-label="알림" style={{ display: 'flex', textDecoration: 'none' }}>
+          <Box component={Link} to="/notification" aria-label="알림" sx={{ display: 'flex', textDecoration: 'none' }}>
             <IconNotification />
-          </Link>
+          </Box>
         </Box>
       </Box>
     </Box>

@@ -137,7 +137,7 @@ const ProductList = () => {
           control={
             <CustomCheckbox
               type="checkbox"
-              style={{marginLeft:"12px", marginRight: "8px"}}
+              sx={{ marginLeft: "12px", marginRight: "8px" }}
               checked={excludeSoldOut}
               onChange={(e: React.ChangeEvent<HTMLInputElement>) => setExcludeSoldOut(e.target.checked)}
             />
@@ -169,11 +169,11 @@ const ProductList = () => {
             // 데이터가 없을 때 렌더링
             <Box sx={{ p: 1, mt: 6, display: "flex", alignItems: "center", flexDirection: "column", justifyContent: "center", boxSizing: 'border-box' }}>
               <Typography sx={{ fontWeight: font.weight.bold, mb: 2 }}>{message}</Typography>
-              <Link to={linkTo} style={{  width: "100%" }}>
+              <Box component={Link} to={linkTo} sx={{ width: "100%" }}>
                 <PrimaryButton sx={{color: palette.white, borderRadius: 0, height: "60px", width: "100%", mb:5 }}>
                 {linkText}
                 </PrimaryButton>
-              </Link>
+              </Box>
             </Box>
             }
           </>

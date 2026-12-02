@@ -138,7 +138,7 @@ const Coupon: React.FC = () => {
                   }
                 }}>
                   <LabelMediumGray7Typography sx={{lineHeight: "16px"}}>최신순</LabelMediumGray7Typography>
-                  <HalfArrowDownGray style={{paddingTop:2, paddingLeft:4}}/>
+                  <Box component={HalfArrowDownGray} sx={{ paddingTop: "2px", paddingLeft: "4px" }}/>
                 </Button>
               </Box>  
             </Box>
@@ -172,7 +172,7 @@ const Coupon: React.FC = () => {
                 }
               }}>
                 <LabelMediumGray7Typography sx={{lineHeight: "16px"}}>최신순</LabelMediumGray7Typography>
-                <HalfArrowDownGray style={{paddingTop:2, paddingLeft:4}}/>
+                <Box component={HalfArrowDownGray} sx={{ paddingTop: "2px", paddingLeft: "4px" }}/>
               </Button>
             </Box>  
           </Box>

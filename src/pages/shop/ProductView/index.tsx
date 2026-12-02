@@ -1,7 +1,6 @@
-import { Global } from "@emotion/react"
 import React, { useEffect, useRef, useState } from "react"
 import { useNavigate, useParams } from "react-router-dom"
-import { Tabs, Tab, Box, IconButton, Divider, Typography, ButtonGroup } from "@mui/material"
+import { Tabs, Tab, Box, IconButton, Divider, Typography, ButtonGroup, GlobalStyles } from "@mui/material"
 import { NaviWrap } from "../../../components/navigationbar.styles"
 import { SecondaryButton, PrimaryButton } from "../../../styles/buttons.styles"
 import { ProductMainInfo, OrderButton, ProductViewTabs } from "./index.styles"
@@ -182,7 +181,7 @@ const ProductDetail = ({ item }: { item: Product }) => {
 
   return (
     <>
-      <Global styles={globalStyle} />
+      <GlobalStyles styles={globalStyle} />
       <NoTitle/>
       <Box ref={contentRef} sx={{ height: "calc(100vh - 74px)", overflow: "auto" }}>
         {/* LCP 요소: 우선 로드. 상품마다 원본 크기가 달라 360:458 비율 상자에 채워 레이아웃 밀림 방지 */}

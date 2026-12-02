@@ -52,7 +52,7 @@ const PostMagazineTabPanel = () => {
         <Box sx={{borderTop: `0.5px solid ${palette.gray600}`, borderBottom: `0.5px solid ${palette.gray600}`, width: "100%", display:"flex"}}>
           <Box sx={{ borderRight: `0.5px solid ${palette.gray600}`, flex:1, display: "flex", pt: "51px", px: 2, pb: 2, position: "relative" }}>
             {/* 이미지 */}
-            <img loading="lazy" src={designer} alt="" style={{ objectFit: "cover", width: "100%" }} />
+            <Box component="img" loading="lazy" src={designer} alt="" sx={{ objectFit: "cover", width: "100%" }} />
             <Box sx={{ position: "absolute", zIndex: 1, backgroundColor: palette.black, bottom: "0", left:"16px", px:2, py:1 }}>
               <TitleSmallWhiteTypography sx={{textAlign: "center"}}>에디터 pick</TitleSmallWhiteTypography>
             </Box>
@@ -75,17 +75,17 @@ const PostMagazineTabPanel = () => {
       <Box sx={{borderLeft: `0.5px solid ${palette.gray600}`, width: "calc(100% - 32px)", display:"flex", ml:2, pt: 10, pr:2, flexDirection:"column"}}>
         <Box sx={{display: "flex", justifyContent: "space-between", width: "100%"}}>
           <HeadlineLargeBoldTypography sx={{ py:1 }}>Brand Story</HeadlineLargeBoldTypography>
-          <Link to="/brand_story/aerobiey" style={{display:"flex", alignItems:"center"}}>
+          <Box component={Link} to="/brand_story/aerobiey" sx={{ display: "flex", alignItems: "center" }}>
             <Button sx={{borderRadius:0, display: "flex", p:0, color:palette.gray900}}>
               <LabelMediumGray9Typography sx={{ pr:1}}>
                 ALL
               </LabelMediumGray9Typography>
               <HalfArrowRigth/>
             </Button>
-          </Link>
+          </Box>
         </Box>
         <Box sx={{display: "flex", width: "100%"}}>
-          <img loading="lazy" src={brandStory} alt="" style={{width: "100%", objectFit:"cover", maxHeight:"230px"}}/>
+          <Box component="img" loading="lazy" src={brandStory} alt="" sx={{ width: "100%", objectFit: "cover", maxHeight: "230px" }}/>
         </Box>
         <Box sx={{width: "100%", pl:2, pt:2}}>
           <TitleLargeBoldGray9Typography>봄이 시작되는 3월</TitleLargeBoldGray9Typography>
@@ -105,7 +105,7 @@ const PostMagazineTabPanel = () => {
           {videoSwiperData.map((item, index) => (
             <SwiperSlide key={index} onClick={goToReels}>
               <Box sx={{ mt: 2, width: "calc(100% - 16px)", height: "100%", objectFit:"cover", display:"flex"}}>
-                <img loading="lazy" src={item.imgsrc} alt="" style={{ width: "100%" }} />
+                <Box component="img" loading="lazy" src={item.imgsrc} alt="" sx={{ width: "100%" }} />
               </Box>
             </SwiperSlide>
           ))}

@@ -68,7 +68,7 @@ const DeliveryDetail = () => {
                   </div>
                   <CardActions>
                     <OutlineButton>
-                      <IconTelGray style={{marginRight:"5px"}}/>
+                      <Box component={IconTelGray} sx={{ marginRight: "5px" }}/>
                       CJ대한통운
                     </OutlineButton>
                   </CardActions>
@@ -83,7 +83,7 @@ const DeliveryDetail = () => {
                 {myDeliveryInfo[0].deliveryData.length === 1 ? (
                   <>
                     <Box sx={{position:"relative"}}>
-                      <IconDeliveryCompleted style={{position:"absolute", top:4,left:"-2px"}}/>
+                      <Box component={IconDeliveryCompleted} sx={{ position: "absolute", top: "4px", left: "-2px" }}/>
                     </Box>
                     <Box sx={{ml: 5}}>
                       <TitleSmallBoldTypography>{item.location + " | " + item.deliveryStatus}</TitleSmallBoldTypography>
@@ -94,7 +94,7 @@ const DeliveryDetail = () => {
                   <>
                     <Box sx={{position:"relative"}}>
                       <Box sx={{ml:"5.6px", mt:1, minHeight:"60px", borderLeft: `1px solid ${palette.nearGray.xD9D9D9}`}}></Box>
-                      <IconDeliveryCompleted style={{position:"absolute", top:4,left:"-2px"}}/>
+                      <Box component={IconDeliveryCompleted} sx={{ position: "absolute", top: "4px", left: "-2px" }}/>
                     </Box>
                     <Box sx={{ml: 5}}>
                       <TitleSmallBoldTypography>{item.location + " | " + item.deliveryStatus}</TitleSmallBoldTypography>
@@ -105,7 +105,7 @@ const DeliveryDetail = () => {
                 <>
                   <Box sx={{position:"relative"}}>
                     <Box sx={{ml:"5.6px", mt:1, minHeight:"60px", borderLeft: `1px solid ${palette.nearGray.xD9D9D9}`}}></Box>
-                    <IconDeliveryCompleted style={{position:"absolute", top:4,left:"-2px"}}/>
+                    <Box component={IconDeliveryCompleted} sx={{ position: "absolute", top: "4px", left: "-2px" }}/>
                   </Box>
                   <Box sx={{ml: 5}}>
                     <TitleSmallBoldTypography>{item.location + " | " + item.deliveryStatus}</TitleSmallBoldTypography>
@@ -116,7 +116,7 @@ const DeliveryDetail = () => {
                   <>
                     <Box sx={{position:"relative"}}>
                       <Box sx={{ml:"5.6px", height: "5px",borderLeft: `1px solid ${palette.nearGray.xD9D9D9}`}}></Box>
-                      <IconCircleGray style={{position:"absolute", top:4,left:0}}/>
+                      <Box component={IconCircleGray} sx={{ position: "absolute", top: "4px", left: 0 }}/>
                     </Box>
                     <Box sx={{ml: 5}}>
                       <TitleSmallGray7Typography>{item.location + " | " + item.deliveryStatus}</TitleSmallGray7Typography>
@@ -127,7 +127,7 @@ const DeliveryDetail = () => {
                 <>
                   <Box sx={{position:"relative"}}>
                     <Box sx={{ml:"5.6px", minHeight:"60px", borderLeft: `1px solid ${palette.nearGray.xD9D9D9}`}}></Box>
-                    <IconCircleGray style={{position:"absolute", top:4,left:0}}/>
+                    <Box component={IconCircleGray} sx={{ position: "absolute", top: "4px", left: 0 }}/>
                   </Box>
                   <Box sx={{ml: 5}}>
                     <TitleSmallGray7Typography>{item.location + " | " + item.deliveryStatus}</TitleSmallGray7Typography>

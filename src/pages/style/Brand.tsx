@@ -19,7 +19,7 @@ const Brand = () => {
             <TitleLargeBoldWhiteTypography>ALFDN</TitleLargeBoldWhiteTypography>
           </Box>
           <Box sx={{ width: "100%", display: "flex" }}>
-            <img src={alfdn05} alt="" style={{ objectFit: "cover", width: "100%" }} />
+            <Box component="img" src={alfdn05} alt="" sx={{ objectFit: "cover", width: "100%" }} />
           </Box>
         </Box>
         <List data={styleBrandProductData}/>

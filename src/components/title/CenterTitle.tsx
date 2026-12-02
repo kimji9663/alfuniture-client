@@ -35,14 +35,14 @@ const CenterTitle : FC<TitleProps> = ({title}) => {
       </Typography>
       <Box sx={{ display: 'flex', alignItems: 'center',justifyContent: 'flex-end', right: 0,width:"20%"}}>
         <Box sx={{ mr: 1 }}>
-          <Link to="/cart" aria-label="장바구니" style={{ display: 'flex',alignItems: 'center', textDecoration: 'none' }}>
+          <Box component={Link} to="/cart" aria-label="장바구니" sx={{ display: 'flex', alignItems: 'center', textDecoration: 'none' }}>
             <IconCart />
-          </Link>
+          </Box>
         </Box>
         <Box sx={{ mr: 2 }}>
-          <Link to="/notification" aria-label="알림" style={{ display: 'flex',alignItems: 'center', textDecoration: 'none' }}>
+          <Box component={Link} to="/notification" aria-label="알림" sx={{ display: 'flex', alignItems: 'center', textDecoration: 'none' }}>
             <IconNotification />
-          </Link>
+          </Box>
         </Box>
       </Box>
     </Box>

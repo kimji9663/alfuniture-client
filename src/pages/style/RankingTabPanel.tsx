@@ -21,9 +21,9 @@ const RankingTabPanel = () => {
   return (
     <>
       <Box sx={{mt:5}}>
-        <Link to="/style/ranking"style={{ textDecoration: "none", color: "inherit" }}>
+        <Box component={Link} to="/style/ranking"sx={{ textDecoration: "none", color: "inherit" }}>
           <HorizontalRanking data={rankingProductData} title="TOP5 가구랭킹" subTitle="MZ 세대를 위한 가구" discription= "심플한 디자인을 선호하는 MZ세대를 위한 가구"/>
-        </Link>
+        </Box>
         <Box sx={{mt:"60px", ml:2, mb:2}}>
           <TitleLargeBoldGray9Typography>실시간 인기 브랜드</TitleLargeBoldGray9Typography>
           <Swiper {...brandCollectionSettings}>
@@ -37,7 +37,7 @@ const RankingTabPanel = () => {
                         <Box sx={{ my: 2 , overflow: "hidden", display: "flex", alignItems:"flex-end"}}>
                           <Link to="/style/brand">
                             <Box sx={{ width: "calc(100vw - 48px)", height: "calc(94vw - 48px)",maxHeight:"calc(420px - 48px)", maxWidth:"calc(420px - 48px)", position: "relative", display: "flex", alignItems: "center", justifyContent: "center", mr: 2}}>
-                              <img loading="lazy" src={item.imgsrc} alt="" style={{ objectFit: "cover", width: "100%", height: "100%" }} />
+                              <Box component="img" loading="lazy" src={item.imgsrc} alt="" sx={{ objectFit: "cover", width: "100%", height: "100%" }} />
                               <HeadlineLargeBoldGray6Typography sx={{ fontSize: 40, fontWeight: font.weight.semibold, color: palette.gray50, position: "absolute", zIndex: 100 }}>
                                 {item.shopName}
                               </HeadlineLargeBoldGray6Typography>
@@ -64,7 +64,7 @@ const RankingTabPanel = () => {
                         <Box sx={{ my: 2 , overflow: "hidden", display: "flex", alignItems:"flex-end"}}>
                           <Link to="/style/brand">
                             <Box sx={{ width: "calc(100vw - 48px)", height: "calc(94vw - 48px)",maxHeight:"calc(420px - 48px)", maxWidth:"calc(420px - 48px)", position: "relative", display: "flex", alignItems: "center", justifyContent: "center", mr: 2}}>
-                              <img loading="lazy" src={item.imgsrc} alt="" style={{ objectFit: "cover", width: "100%", height: "100%" }} />
+                              <Box component="img" loading="lazy" src={item.imgsrc} alt="" sx={{ objectFit: "cover", width: "100%", height: "100%" }} />
                               <HeadlineLargeBoldGray6Typography>
                                 {item.shopName}
                               </HeadlineLargeBoldGray6Typography>
@@ -90,7 +90,7 @@ const RankingTabPanel = () => {
                       <Box sx={{ my: 2 , overflow: "hidden", display: "flex", alignItems:"flex-end"}}>
                         <Link to="/style/brand">
                           <Box sx={{ width: "calc(100vw - 48px)", height: "calc(94vw - 48px)",maxHeight:"calc(420px - 48px)", maxWidth:"calc(420px - 48px)", position: "relative", display: "flex", alignItems: "center", justifyContent: "center", mr: 2}}>
-                            <img loading="lazy" src={item.imgsrc} alt="" style={{ objectFit: "cover", width: "100%", height: "100%" }} />
+                            <Box component="img" loading="lazy" src={item.imgsrc} alt="" sx={{ objectFit: "cover", width: "100%", height: "100%" }} />
                             <HeadlineLargeBoldGray6Typography>
                               {item.shopName}
                             </HeadlineLargeBoldGray6Typography>

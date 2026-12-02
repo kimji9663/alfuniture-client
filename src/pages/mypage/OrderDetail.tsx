@@ -55,10 +55,10 @@ const OrderDetail = () => {
                       height: "100px",
                       mr: 2
                     }}>
-                      <img
+                      <Box component="img"
                         src={product.imgsrc}
                         alt={product.productName}
-                        style={{ width: "100px", height: "100px", objectFit: "cover" }}
+                        sx={{ width: "100px", height: "100px", objectFit: "cover" }}
                       />
                     </Box>
                     <Box 
@@ -68,18 +68,18 @@ const OrderDetail = () => {
                           <LabelMediumBoldGray9Typography>{product.shopName}</LabelMediumBoldGray9Typography>
                         </Box>
                         {/* 판매자 정보 버튼 예정 */}
-                        <Link to={"/"} style={{display:"flex", alignItems:"center"}} onClick={(e) => {e.preventDefault()}}>
+                        <Box component={Link} to={"/"} sx={{ display: "flex", alignItems: "center" }} onClick={(e) => {e.preventDefault()}}>
                           <LabelMediumRoyalBlueTypography>판매자 정보</LabelMediumRoyalBlueTypography>
-                        </Link>
+                        </Box>
                       </Box>
                       <TitleMediumBoldGray9Typography >{product.productName}</TitleMediumBoldGray9Typography>
                       <Box sx={{fontSize: font.size.labelMedium, height: "20px", lineHeight: "20px", letterSpacing: "-0.25px", color: palette.gray700}}>
-                        <span style={{marginRight: "8px"}}>{product.option1}</span>
-                        <span style={{fontSize: font.size.titleSmall, marginRight: "8px"}}>|</span>
+                        <Box component="span" sx={{ marginRight: "8px" }}>{product.option1}</Box>
+                        <Box component="span" sx={{ fontSize: font.size.titleSmall, marginRight: "8px" }}>|</Box>
                         {product.option2 && 
                         <span>
-                          <span style={{marginRight: "8px"}}>{product.option2}</span>
-                          <span style={{fontSize: font.size.titleSmall, marginRight: "8px"}}>|</span>
+                          <Box component="span" sx={{ marginRight: "8px" }}>{product.option2}</Box>
+                          <Box component="span" sx={{ fontSize: font.size.titleSmall, marginRight: "8px" }}>|</Box>
                         </span>}
                         <span><span>{product.count}</span>개</span>
                       </Box>

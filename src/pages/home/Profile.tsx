@@ -1,4 +1,3 @@
-/** @jsxImportSource @emotion/react */
 import React, { useState } from "react"
 import NavigationBar from "../../components/NavigationBar"
 import { jamesLee } from "../../assets/images/brand"
@@ -25,7 +24,7 @@ const Profile = () => {
   ScrollToTop();
   return (
     <>
-      <img src={jamesLee} alt="James Lee 프로필 사진" style={{width: "100vw", maxWidth: "420px"}}/>
+      <Box component="img" src={jamesLee} alt="James Lee 프로필 사진" sx={{ width: "100vw", maxWidth: "420px" }}/>
       <Box sx={{mt: 3, ml: 2, display: "flex", justifyContent: "space-between", alignItems: "center"}}>
         <Box>
           <HeadlineSmallTypography>James Lee</HeadlineSmallTypography>

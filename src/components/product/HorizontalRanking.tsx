@@ -1,4 +1,3 @@
-/** @jsxImportSource @emotion/react */
 import { Typography, Box } from "@mui/material"
 import { palette, font } from "../../styles/tokens"
 
@@ -28,7 +27,7 @@ const HorizontalRanking: React.FC<HorizontalRankingProps> = ({ data, title, subT
         <Typography sx={{ fontSize: font.size.titleLarge, fontWeight: font.weight.bold }}>{title}</Typography>
         {/* <Link href="/shop/product_view" underline="none"> */}
           <Box sx={{ mt: 2, mb: 3, position: "relative", display: "flex" }}>
-            <img src={data[0].imgsrc} alt={`1순위 이미지`} loading="lazy" style={{ width: "100%" }}/>
+            <Box component="img" src={data[0].imgsrc} alt={`1순위 이미지`} loading="lazy" sx={{ width: "100%" }}/>
             <Box sx={{width:"40px", height: "40px", backgroundColor: palette.ink, color:palette.white, position:"absolute", left:0, bottom:0, display:"flex", alignItems:"center", justifyContent:"center"}}>
               <Typography sx={{ fontSize: font.size.titleLarge, fontWeight: font.weight.bold }}>{data[0].rank}</Typography>
             </Box>
@@ -44,7 +43,7 @@ const HorizontalRanking: React.FC<HorizontalRankingProps> = ({ data, title, subT
             // <Link href="/shop/product_view" underline="none" key={index}>
               <Box sx={{borderTop: item.rank === 2 ? `1px solid ${palette.gray300}` : "none",}} key={index}>
                 <Box  sx={{position: "relative", display: "flex", mt:3 }}>
-                  <img  src={item.imgsrc} alt={`순위 ${item.id}`} loading="lazy" width={76} height={76} style={{ width: "76px", height: "76px" }} />
+                  <Box component="img"  src={item.imgsrc} alt={`순위 ${item.id}`} loading="lazy" width={76} height={76} sx={{ width: "76px", height: "76px" }} />
                   <Box sx={{width:"24px", height: "24px", backgroundColor: palette.ink, color:palette.white, position:"absolute", left:0, bottom:0, display:"flex", alignItems:"center", justifyContent:"center"}}>
                     <Typography sx={{ fontSize: font.size.titleSmall, fontWeight: font.weight.bold }}>{item.rank}</Typography>
                   </Box>

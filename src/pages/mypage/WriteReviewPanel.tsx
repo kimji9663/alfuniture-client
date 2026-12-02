@@ -97,7 +97,7 @@ const WriteReviewPanel: React.FC = () => {
               상품에 대한 만족도
             </TitleSmallBoldGray9Typography>
             <Box sx={{position:"relative"}}>
-              <Typography style={{color:palette.error, position:'absolute', left:0, top:"-3px"}}>*</Typography>
+              <Typography sx={{ color: palette.error, position: 'absolute', left: 0, top: "-3px" }}>*</Typography>
             </Box>
           </Box>
           <Box sx={{ display: "flex", alignItems: "center", justifyContent: "center" }}>
@@ -106,7 +106,7 @@ const WriteReviewPanel: React.FC = () => {
                 key={starIndex}
                 onTouchStart={() => setRating(starIndex + 1)}
               >
-                {starIndex + 1 <= rating ? <IconReviewStarBlackSmall style={{ width:"45px", height:"45px" }} /> : <IconReviewStarGraySmall style={{ width:"45px", height:"45px" }} />}
+                {starIndex + 1 <= rating ? <Box component={IconReviewStarBlackSmall} sx={{ width: "45px", height: "45px" }} /> : <Box component={IconReviewStarGraySmall} sx={{ width: "45px", height: "45px" }} />}
               </Box>
             ))}
           </Box>
@@ -133,18 +133,11 @@ const WriteReviewPanel: React.FC = () => {
                   }}
                   >
                     사진 추가
-                    <input
+                    <Box component="input"
                       type="file"
                       accept="image/jpg,image/png,image/jpeg,image/gif"
                       onChange={handleUploadPhoto}
-                      style={{
-                        opacity: 0,
-                        position: "absolute",
-                        top: 0,
-                        left: 0,
-                        width: "100%",
-                        height: "100%",
-                      }}
+                      sx={{ opacity: 0, position: "absolute", top: 0, left: 0, width: "100%", height: "100%" }}
                     />
                   </Button>
                 )}
@@ -153,18 +146,16 @@ const WriteReviewPanel: React.FC = () => {
                     key={index} sx={{ width:"100%", display:"flex"}}
                     onClick={handleClickImage}
                   >
-                    <img src={photo} alt="" style={{ zIndex:10, objectFit:"cover", width:"100%"}}/>
+                    <Box component="img" src={photo} alt="" sx={{ zIndex: 10, objectFit: "cover", width: "100%" }}/>
                   </Box>
                 ))}
               </Box>
-              <input
+              <Box component="input"
                 ref={fileInputRef}
                 type="file"
                 accept="image/jpg,image/png,image/jpeg,image/gif"
                 onChange={handleUploadPhoto}
-                style={{
-                  display: "none",
-                }}
+                sx={{ display: "none" }}
               />
             </Box>
           </Box>
@@ -175,21 +166,15 @@ const WriteReviewPanel: React.FC = () => {
               상품 후기
             </TitleSmallBoldGray9Typography>
             <Box sx={{position:"relative"}}>
-              <Typography style={{color:palette.error, position:'absolute', left:0, top:"-3px"}}>*</Typography>
+              <Typography sx={{ color: palette.error, position: 'absolute', left: 0, top: "-3px" }}>*</Typography>
             </Box>
           </Box>
-          <TextareaAutosize 
+          <Box component={TextareaAutosize} 
             value={reviewText}
             onChange={handleReviewTextChange}
             minRows={2}
             placeholder="사이즈 / 재질 / 색감 등 상품 디테일을 작성해주세요."
-            style={{
-            width: "100%",
-            border: `1px solid ${palette.gray400}`,
-            fontSize: font.size.labelMedium,
-            padding: "14px",
-            boxSizing: "border-box",
-          }}
+            sx={{ width: "100%", border: `1px solid ${palette.gray400}`, fontSize: font.size.labelMedium, padding: "14px", boxSizing: "border-box" }}
           />
         </Box>
         <Box sx={{ mt: 5 }}>
@@ -221,10 +206,10 @@ const WriteReviewPanel: React.FC = () => {
       <BasicModal open={modalOpen} onClose={handleClose}>
         <Box>
           <>
-            <div className="content" style={{fontWeight:font.weight.bold}}>
+            <Box component="div" className="content" sx={{ fontWeight: font.weight.bold }}>
               {modalType === "rating" && "별점을 설정해주세요"} 
               {modalType === "reviewText" && "후기를 작성해주세요"}
-            </div>
+            </Box>
             <ButtonGroup fullWidth>
               <PrimaryButton onClick={handleClose}>확인</PrimaryButton>
             </ButtonGroup>
