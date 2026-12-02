@@ -2,6 +2,12 @@ import { PRODUCTS, SOLD_OUT_IDS, brandInfo, findProduct, getProduct, isSoldOut, 
 import { shopProductData, likeProductData, rankingProductData } from "./index"
 
 describe("상품 카탈로그", () => {
+  // 목업 데이터를 바꿔서 이 숫자가 바뀌면 README·docs/IMPROVEMENTS.md의 상품 수도 함께 고친다
+  // (2026-11-25 문서에 54개로 잘못 적었다가 2026-12-02에 발견: 처음부터 53개였음)
+  it("상품 53개 (화면별 목업 12개 + 예시 상품 3개, 중복 합침)", () => {
+    expect(PRODUCTS).toHaveLength(53)
+  })
+
   it("ID가 모두 다르고 URL에 쓸 수 있는 형식", () => {
     const ids = PRODUCTS.map((p) => p.id)
     expect(new Set(ids).size).toBe(ids.length)
