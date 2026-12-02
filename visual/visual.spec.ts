@@ -151,6 +151,13 @@ test.describe("상태", () => {
     await snap(page, "state_search-empty")
   })
 
+  test("찜: 정렬 메뉴", async ({ page }) => {
+    await page.goto("/like?sort=price_desc")
+    await page.getByRole("button", { name: /^정렬:/ }).click()
+    await expect(page.getByRole("menu")).toBeVisible()
+    await snap(page, "state_like-sort-menu")
+  })
+
   test("찜: 품절 제외", async ({ page }) => {
     await page.goto("/like")
     await page.getByRole("checkbox", { name: "품절 제외" }).check()

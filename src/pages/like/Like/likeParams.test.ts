@@ -9,7 +9,7 @@ describe("찜 화면 상태 → 주소", () => {
   })
 
   it("카테고리는 영어 id로, 목록 순서대로", () => {
-    const params = toLikeParams({ tab: "product", categories: ["침대", "소파"], hideSoldOut: true })
+    const params = toLikeParams({ tab: "product", categories: ["침대", "소파"], hideSoldOut: true, sort: "recent" })
     expect(params.getAll("category")).toEqual(["sofa", "bed"])
     expect(params.get("soldOut")).toBe("hide")
     expect(params.has("tab")).toBe(false)
@@ -30,6 +30,7 @@ describe("주소 → 찜 화면 상태", () => {
       tab: "brand",
       categories: ["소파", "침대"],
       hideSoldOut: true,
+      sort: "recent",
     })
   })
 
@@ -43,7 +44,7 @@ describe("주소 → 찜 화면 상태", () => {
   })
 
   it("왕복해도 같다", () => {
-    const f = { tab: "brand" as const, categories: ["테이블", "조명"], hideSoldOut: true }
+    const f = { tab: "brand" as const, categories: ["테이블", "조명"], hideSoldOut: true, sort: "oldest" as const }
     expect(parseLikeParams(toLikeParams(f))).toEqual({ ...f, categories: ["테이블", "조명"].sort((a, b) => ALL_NAMES.indexOf(a) - ALL_NAMES.indexOf(b)) })
   })
 })
@@ -58,5 +59,16 @@ describe("카테고리 체크박스 (기존 화면 동작과 같게)", () => {
   it("모두 켜면 전체로 돌아간다", () => {
     const allButLast = ALL_NAMES.slice(0, -1)
     expect(toggleCategory(allButLast, ALL_NAMES[ALL_NAMES.length - 1], true)).toEqual([])
+  })
+})
+
+describe("찜 목록 정렬도 주소에", () => {
+  it("최근 찜한 순은 적지 않고, 나머지는 sort=", () => {
+    expect(toLikeParams({ ...DEFAULT_LIKE_FILTERS, sort: "recent" }).toString()).toBe("")
+    expect(toLikeParams({ ...DEFAULT_LIKE_FILTERS, sort: "price_desc" }).get("sort")).toBe("price_desc")
+  })
+  it("읽기: 모르는 값은 최근 찜한 순", () => {
+    expect(parseLikeParams(new URLSearchParams("sort=oldest")).sort).toBe("oldest")
+    expect(parseLikeParams(new URLSearchParams("sort=popular")).sort).toBe("recent")
   })
 })

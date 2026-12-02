@@ -8,7 +8,7 @@ import SortMenu from "../../components/SortMenu"
 import { GridBox } from "../../components/Box"
 import { IconX } from "../../assets/images"
 import { PRODUCTS } from "../../data/products"
-import { SortKey, parseSortKey, sortProducts } from "../shop/sortProducts"
+import { SORT_OPTIONS, SortKey, parseSortKey, sortProducts } from "../shop/sortProducts"
 import { normalizeQuery, searchProducts } from "./searchProducts"
 import { useScrollRestoration } from "../../utils/useScrollRestoration"
 import { palette, font } from "../../styles/tokens"
@@ -112,6 +112,7 @@ const Search = () => {
               </Typography>
               <SortMenu
                 value={sort}
+                options={SORT_OPTIONS}
                 onChange={(key) => {
                   writeUrl(query, key)
                   if (listRef.current) listRef.current.scrollTop = 0
