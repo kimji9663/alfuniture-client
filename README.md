@@ -68,7 +68,7 @@ src/
 
 - 모바일 전용 레이아웃입니다. `Layout`이 최대 너비 420px 컨테이너 안에서 `<Outlet />`을 렌더링합니다.
 - 소스 규모: `.ts/.tsx` 13,482줄. 이 중 `data/index.tsx`가 1,759줄입니다.
-- 스타일은 MUI `sx` prop 654곳, 인라인 `style={{}}` 99곳, Emotion `styled`/`css` 파일로 나뉘어 있습니다.
+- 스타일은 MUI `sx` prop 654곳, 인라인 `style={{}}` 99곳, Emotion `styled`/`css` 파일로 나뉘어 있습니다. → **2026-12-02 통일:** 토큰(`src/styles/tokens.ts`) + `sx`(790곳)·MUI `styled`, 인라인 `style`은 Swiper 예외 4곳만 ([STYLE_GUIDE.md](docs/STYLE_GUIDE.md))
 
 ### 3. 코드 한계 (알려진 문제)
 

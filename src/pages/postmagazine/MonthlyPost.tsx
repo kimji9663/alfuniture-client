@@ -33,7 +33,7 @@ const MonthlyPost = () => {
       <Box>
         <TitleLargeBoldGray9Typography sx={{ pl:2, mt:10 }}>봄과 어울리는 브랜드</TitleLargeBoldGray9Typography>
         <Box sx={{position:"relative", width:"100%", mt:"19px", display:"flex", mb:3}}>
-          <img src={umasqu03} alt="" style={{width:"100%", objectFit:"cover"}}/>
+          <Box component="img" src={umasqu03} alt="" sx={{ width: "100%", objectFit: "cover" }}/>
           <TitleLargeBoldWhiteUmasquTypography>Umasqu</TitleLargeBoldWhiteUmasquTypography>
         </Box>
       </Box>

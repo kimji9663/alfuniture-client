@@ -28,7 +28,7 @@ const EditorPick = () => {
           </Box>
 
           <Box sx={{minWidth:"259px", flex:1, position:"relative", display:"flex"}}>
-            <img src={henredn01} alt="" style={{width:"100%", objectFit:"cover"}}/>
+            <Box component="img" src={henredn01} alt="" sx={{ width: "100%", objectFit: "cover" }}/>
             <Box sx={{ position: "absolute", zIndex: 1, backgroundColor: palette.black, bottom: "0", right:"0", px:2, py:1 }}>
               <TitleSmallWhiteTypography sx={{textAlign: "center"}}>에디터 pick</TitleSmallWhiteTypography>
             </Box>
@@ -53,7 +53,7 @@ const EditorPick = () => {
         최고의 제품을 고객에게 전달합니다."/>
       {/* 세번째 섹션 */}
       <Box sx={{mt:10, px:2, pb:"26px", borderBottom:`0.5px solid ${palette.gray600}`}}>
-        <img src={henredn03} alt="" style={{width:"100%", objectFit:"cover"}}/>
+        <Box component="img" src={henredn03} alt="" sx={{ width: "100%", objectFit: "cover" }}/>
         <TitleLargeBoldGray9Typography sx={{ mb: 1, mt:2 }}>Brand story</TitleLargeBoldGray9Typography>
         <TitleSmallGray7Typography>
           Aerobiey의 핵심 가치 중 하나는 존중입니다.우수한 디자인과 품질을 고객에게 적절한 가격에 제공함

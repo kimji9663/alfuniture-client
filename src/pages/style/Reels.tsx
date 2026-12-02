@@ -11,15 +11,15 @@ function Reels() {
     <>
       <Box sx={{display:"flex", position:"relative", minHeight:"calc(100vh - 74px)"}}>
         {/* 압축 영상(720p, 0.5MB) + 로딩 중 포스터. playsInline: iOS에서 전체 화면으로 열리지 않게 */}
-        <video muted autoPlay loop playsInline poster="/videos/video3-poster.webp" aria-label="모던한 인테리어 디자인 영상" height="100%" width="100%" style={{minHeight:"calc(100vh - 74px)", maxHeight:"calc(100vh - 74px)", overflow:"hidden", objectFit:"cover", position:"absolute", top:0, left:0}}>
+        <Box component="video" muted autoPlay loop playsInline poster="/videos/video3-poster.webp" aria-label="모던한 인테리어 디자인 영상" height="100%" width="100%" sx={{ minHeight: "calc(100vh - 74px)", maxHeight: "calc(100vh - 74px)", overflow: "hidden", objectFit: "cover", position: "absolute", top: 0, left: 0 }}>
           <source src="/videos/video3.mp4" type="video/mp4" />
-        </video>
+        </Box>
         <Box>
           <WhiteTitle title={["모던한 인테리어 디자인"]}/>
         </Box>
         <Box sx={{position:"fixed", bottom:"74px", backgroundColor: palette.alpha.white0, width: "100%", maxWidth:"420px", p: 2}}>
           <Box sx={{display:"flex", alignItems:"center", mb:2}}>
-            <img src={user_profile} alt="" style={{marginRight:"8px"}}/>
+            <Box component="img" src={user_profile} alt="" sx={{ marginRight: "8px" }}/>
             <TitleSmallWhiteTypography sx={{fontWeight:font.weight.bold}}>
               forebomi
             </TitleSmallWhiteTypography>
@@ -28,9 +28,9 @@ function Reels() {
             모던하면서 클래식한 인테리어로 바꿨어요
           </TitleSmallWhiteTypography>
           <Box sx={{display:"flex", alignItems:"center", mb:4}}>
-            <IconHeartWhite style={{marginRight:"8px"}}/>
-            <TitleSmallWhiteTypography style={{marginRight:"24px"}}>235</TitleSmallWhiteTypography>
-            <IconSpeechBubble style={{marginRight:"8px"}}/>
+            <Box component={IconHeartWhite} sx={{ marginRight: "8px" }}/>
+            <TitleSmallWhiteTypography sx={{ marginRight: "24px" }}>235</TitleSmallWhiteTypography>
+            <Box component={IconSpeechBubble} sx={{ marginRight: "8px" }}/>
             <TitleSmallWhiteTypography>235</TitleSmallWhiteTypography>
           </Box>
         </Box>

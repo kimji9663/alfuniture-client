@@ -40,7 +40,7 @@ const Style = () => {
                     { isPrev && (
                       <>
                         <Box sx={{ width: "243px", height: "361px", overflow: "hidden", position: "relative" }}>
-                          <img src={item.img} alt="" style={{ width: "100%" }} />
+                          <Box component="img" src={item.img} alt="" sx={{ width: "100%" }} />
                           {item.newItem && ( 
                             <Box sx={{ px: 2, py: 1, position: "absolute", bottom: 0, right: 0, color: palette.white, backgroundColor: palette.ink }}>
                               <TitleSmallTypography sx={{lineHeight: "17px"}}>NEW</TitleSmallTypography>
@@ -56,7 +56,7 @@ const Style = () => {
                     {isActive && (
                       <>
                         <Box sx={{ width: "243px", height: "361px", overflow: "hidden", position: "relative" }}>
-                          <img src={item.img} alt="" style={{ width: "100%" }} />
+                          <Box component="img" src={item.img} alt="" sx={{ width: "100%" }} />
                           {item.newItem && ( 
                             <Box sx={{ px: 2, py: 1, position: "absolute", bottom: 0, right: 0, color: palette.white, backgroundColor: palette.ink }}>
                               <TitleSmallTypography sx={{lineHeight: "17px"}}>NEW</TitleSmallTypography>
@@ -72,7 +72,7 @@ const Style = () => {
                     {isNext && (
                       <Box sx={{height: "481px"}}>
                         <Box sx={{ width: "243px", height: "100%", overflow: "hidden", position: "relative" }}>
-                          <img src={item.img} alt="" style={{ width: "100%", height: "100%" }} />
+                          <Box component="img" src={item.img} alt="" sx={{ width: "100%", height: "100%" }} />
                         </Box>
                       </Box>
                     )}

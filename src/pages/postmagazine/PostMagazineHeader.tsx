@@ -38,7 +38,7 @@ const PostMagazineHeader: React.FC<PostMagazineHeaderProps> = (props) => {
         </Box>
       </Box>
       <Box sx={{ width: "100%", display: "flex" }}>
-        <img src={backgroundImg} alt="" style={{ objectFit: "cover", width: "100%" }} />
+        <Box component="img" src={backgroundImg} alt="" sx={{ objectFit: "cover", width: "100%" }} />
       </Box>
     </Box>
   )

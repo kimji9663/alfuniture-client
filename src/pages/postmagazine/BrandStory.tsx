@@ -23,7 +23,7 @@ const BrandStory = () => {
       <Box sx={{mt:"50px"}}>
         <Box sx={{mr:2, borderRight:`0.5px solid ${palette.gray600}`}}>
           <Box sx={{pr:2, pb:3, display:"flex", borderBottom:`0.5px solid ${palette.gray600}`}}>
-            <img src={aerobiey03} alt="" style={{width:"100%", objectFit:"cover"}}/>
+            <Box component="img" src={aerobiey03} alt="" sx={{ width: "100%", objectFit: "cover" }}/>
           </Box>
           <Box sx={{px:2, pt:3}}>
             <TitleLargeBoldGray9Typography sx={{ mb: 2 }}>Aerobiey 의 핵심가치 “존중”</TitleLargeBoldGray9Typography>
@@ -41,10 +41,10 @@ const BrandStory = () => {
         <Box sx={{mt:6, ml:2, pt:4, borderLeft:`0.5px solid ${palette.gray600}`}}>
           <Box sx={{position:"relative", display: "flex", flexDirection:"row-reverse", mb:3}}>
             <Box sx={{bottom:0, right:0, height:"250px"}}>
-              <img src={aerobiey05} alt="" style={{height:"100%", objectFit:"cover"}}/>
+              <Box component="img" src={aerobiey05} alt="" sx={{ height: "100%", objectFit: "cover" }}/>
             </Box>
             <Box sx={{position:"absolute",zIndex:1, bottom:0, left:0, height:"150px"}}>
-              <img src={aerobiey04} alt="" style={{height:"100%", objectFit:"cover"}}/>
+              <Box component="img" src={aerobiey04} alt="" sx={{ height: "100%", objectFit: "cover" }}/>
             </Box>
           </Box>
           <Box sx={{pl:2, pt:3, pr:5, borderTop:`0.5px solid ${palette.gray600}`}}>

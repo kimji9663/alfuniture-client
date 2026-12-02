@@ -112,10 +112,10 @@ function CartPage() {
                       height: "100px",
                       mr: 2
                     }}>
-                      <img
+                      <Box component="img"
                         src={productImage(product.productId)}
                         alt={product.productName}
-                        style={{ width: "100px", height: "100px", objectFit: "cover", opacity: isSoldOut(product.productId) ? 0.5 : 1 }}
+                        sx={{ width: "100px", height: "100px", objectFit: "cover", opacity: isSoldOut(product.productId) ? 0.5 : 1 }}
                       />
                     </Box>
                     <Box 
@@ -139,12 +139,12 @@ function CartPage() {
                         {isSoldOut(product.productId) && <> <SoldOutLabel /></>}
                       </TitleMediumBoldGray9Typography>
                       <Box sx={{fontSize: font.size.labelMedium, height: "20px", lineHeight: "20px", letterSpacing: "-0.25px", color: palette.gray700}}>
-                        <span style={{marginRight: "8px"}}>{product.option1}</span>
-                        <span style={{fontSize: font.size.titleSmall, marginRight: "8px"}}>|</span>
+                        <Box component="span" sx={{ marginRight: "8px" }}>{product.option1}</Box>
+                        <Box component="span" sx={{ fontSize: font.size.titleSmall, marginRight: "8px" }}>|</Box>
                         {product.option2 && 
                         <span>
-                          <span style={{marginRight: "8px"}}>{product.option2}</span>
-                          <span style={{fontSize: font.size.titleSmall, marginRight: "8px"}}>|</span>
+                          <Box component="span" sx={{ marginRight: "8px" }}>{product.option2}</Box>
+                          <Box component="span" sx={{ fontSize: font.size.titleSmall, marginRight: "8px" }}>|</Box>
                         </span>}
                         <span><span>{product.count}</span>개</span>
                       </Box>
@@ -160,16 +160,11 @@ function CartPage() {
                             aria-label={`${product.productName} 수량 줄이기`}
                             disabled={isSoldOut(product.productId)}
                             onClick={() => decreaseQuantity(product.id, product.count)}>
-                                <span
-                                  style={{
-                                    position: "absolute",
-                                    top: "45%",
-                                    left: "50%",
-                                    transform: "translate(-50%, -50%)",
-                                  }}
+                                <Box component="span"
+                                  sx={{ position: "absolute", top: "45%", left: "50%", transform: "translate(-50%, -50%)" }}
                                 >
                                   -
-                                </span>
+                                </Box>
                             </IconButton>
                             {/* 수량 직접 입력: 포커스가 빠지거나 Enter로 확정, 1~99 */}
                             <QuantityInput
@@ -177,7 +172,7 @@ function CartPage() {
                               onCommit={(count) => setCount(product.id, count)}
                               label={`${product.productName} 수량`}
                               disabled={isSoldOut(product.productId)}
-                              style={{
+                              sx={{
                                 padding: "0",
                                 fontSize: font.size.labelMedium,
                                 height: "20px",
@@ -199,16 +194,11 @@ function CartPage() {
                             aria-label={`${product.productName} 수량 늘리기`}
                             disabled={isSoldOut(product.productId)}
                             onClick={() => increaseQuantity(product.id, product.count)}>
-                                <span
-                                  style={{
-                                    position: "absolute",
-                                    top: "45%",
-                                    left: "50%",
-                                    transform: "translate(-50%, -50%)",
-                                  }}
+                                <Box component="span"
+                                  sx={{ position: "absolute", top: "45%", left: "50%", transform: "translate(-50%, -50%)" }}
                                 >
                                   +
-                                </span>
+                                </Box>
                             </IconButton>
                         </Box>
                         <Box sx={{fontSize: font.size.labelMedium,

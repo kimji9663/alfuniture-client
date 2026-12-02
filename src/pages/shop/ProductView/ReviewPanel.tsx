@@ -109,7 +109,7 @@ const ReviewPanel = () => {
               value={4}
               readOnly
               precision={0.5}
-              emptyIcon={<StarIcon style={{ color: palette.gray200 }} fontSize="inherit" />}
+              emptyIcon={<StarIcon sx={{ color: palette.gray200 }} fontSize="inherit" />}
             />
           </div>
         </AverageGrade>
@@ -175,7 +175,7 @@ const ReviewPanel = () => {
             value={4}
             readOnly
             precision={0.5}
-            emptyIcon={<StarIcon style={{ color: palette.gray200 }} fontSize="inherit" />}
+            emptyIcon={<StarIcon sx={{ color: palette.gray200 }} fontSize="inherit" />}
           />
         </Box>
       </ReviewerInfo>

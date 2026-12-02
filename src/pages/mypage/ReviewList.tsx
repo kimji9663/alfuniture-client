@@ -19,7 +19,7 @@ const ReviewList: React.FC = () => {
 
     return (
       <>
-        {[...Array(filledStars)].map((_, index) => (<IconReviewStarBlackSmall key={index} style={{marginRight:"4px"}}/>))}
+        {[...Array(filledStars)].map((_, index) => (<Box component={IconReviewStarBlackSmall} key={index} sx={{ marginRight: "4px" }}/>))}
         {[...Array(emptyStars)].map((_, index) => (<IconReviewStarGraySmall key={index} />))}
       </>
     );

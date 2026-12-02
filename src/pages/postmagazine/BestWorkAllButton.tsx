@@ -22,7 +22,7 @@ const BestWorkAllButton: React.FC<AerobieyBestWorkProps> = ({ title }) => {
         {title === undefined ? "":title +"의 대표작"}
       </TitleLargeBoldTypography>
       {/* <Link to="/"> */}
-        <Button style={{ display: "flex", color: palette.gray900, height: "20px", borderRadius: 0 }}>
+        <Button sx={{ display: "flex", color: palette.gray900, height: "20px", borderRadius: 0 }}>
           <Typography sx={{ fontSize: font.size.labelMedium, lineHeight: "16px", mr: "10px" }}>ALL</Typography>
           <HalfArrowRigth onClick={goToBrand}/>
         </Button>

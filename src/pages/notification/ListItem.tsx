@@ -24,11 +24,11 @@ const ListItem: React.FC<{ item: NotificationData; isLastItem: boolean }> = ({ i
       <Box sx={{ fontSize: font.size.labelMedium, mb: "4px", letterSpacing: "-0.25px" }}>
         {item.name.trim() !== "" ? (
           <>
-          <span style={{ color: palette.black, fontSize: font.size.labelMedium, marginBottom: "4px", letterSpacing: "-0.25px" }}>{item.name + " "}</span>
-          <span style={{ color: palette.gray700, fontSize: font.size.labelMedium, marginBottom: "4px", letterSpacing: "-0.25px" }}>{item.content}</span>
+          <Box component="span" sx={{ color: palette.black, fontSize: font.size.labelMedium, marginBottom: "4px", letterSpacing: "-0.25px" }}>{item.name + " "}</Box>
+          <Box component="span" sx={{ color: palette.gray700, fontSize: font.size.labelMedium, marginBottom: "4px", letterSpacing: "-0.25px" }}>{item.content}</Box>
           </>
         ) : (
-          <span style={{ color: palette.black, fontSize: font.size.labelMedium, marginBottom: "4px", letterSpacing: "-0.25px" }}>{item.content}</span>
+          <Box component="span" sx={{ color: palette.black, fontSize: font.size.labelMedium, marginBottom: "4px", letterSpacing: "-0.25px" }}>{item.content}</Box>
         )}
       </Box>
       <Typography sx={{ fontSize: font.size.labelMedium, color: palette.gray700 }}>{item.date}</Typography>

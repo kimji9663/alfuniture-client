@@ -54,7 +54,7 @@ const OrderComplete: React.FC = () => {
             주문이 완료되었어요
           </Typography>
           <Typography sx={{ mt: 1, fontSize: font.size.titleSmall, color: palette.gray700 }}>
-            주문번호 <strong style={{ color: palette.gray900 }}>{order.orderNo}</strong>
+            주문번호 <Box component="strong" sx={{ color: palette.gray900 }}>{order.orderNo}</Box>
           </Typography>
         </Box>
 
@@ -64,11 +64,11 @@ const OrderComplete: React.FC = () => {
           </Typography>
           {order.lines.map((line, i) => (
             <Box key={`${line.productId}-${i}`} sx={{ display: "flex", gap: 2, mb: 2 }}>
-              <img src={productImage(line.productId)} alt={line.productName} width={72} height={72} style={{ objectFit: "cover", background: palette.gray100 }} />
+              <Box component="img" src={productImage(line.productId)} alt={line.productName} width={72} height={72} sx={{ objectFit: "cover", background: palette.gray100 }} />
               <Box sx={{ flex: 1, fontSize: ".8125rem", color: palette.gray700 }}>
                 <Typography sx={{ fontSize: font.size.titleSmall, fontWeight: font.weight.bold, color: palette.gray900 }}>{line.shopName} - {line.productName}</Typography>
                 <div>{[line.option1, line.option2].filter(Boolean).join(" / ")} · {line.count}개</div>
-                <div style={{ color: palette.gray900 }}>{won(line.price * line.count)}</div>
+                <Box component="div" sx={{ color: palette.gray900 }}>{won(line.price * line.count)}</Box>
               </Box>
             </Box>
           ))}

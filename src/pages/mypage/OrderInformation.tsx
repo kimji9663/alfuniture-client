@@ -34,11 +34,11 @@ const OrderInformation: React.FC<OrderInfo> = ({ data }) => {
           expandIcon={<ExpandMoreIcon />}
         >
           <p className="title">배송지 정보</p>
-          <p style={{ width: "135px", overflow: "hidden" }}>
+          <Box component="p" sx={{ width: "135px", overflow: "hidden" }}>
             <EllipsisTypography>
               {data.deliveryInfo.recipient} | {data.deliveryInfo.address}
             </EllipsisTypography>
-          </p>
+          </Box>
         </AccordionSummary>
         <AccordionDetails>
           {/* <Box sx={{mb:2}}> */}
@@ -80,9 +80,9 @@ const OrderInformation: React.FC<OrderInfo> = ({ data }) => {
               <LabelMediumGray9ypography>결제 방법</LabelMediumGray9ypography>
               <Box sx={{ display: "flex", alignItems: "end", flexDirection:"column" }}>
                 <LabelMediumGray9ypography sx={{mb:2, lineHeight: "12px", letterSpacing: "0.4px"}}>{"(" +data.paymentCard + ") " + data.paymentMethod}</LabelMediumGray9ypography>
-                <Link to={"/"} style={{display:"flex", alignItems:"center"}} onClick={(e) => {e.preventDefault()}}>
+                <Box component={Link} to={"/"} sx={{ display: "flex", alignItems: "center" }} onClick={(e) => {e.preventDefault()}}>
                   <LabelMediumRoyalBlueTypography>영수증 보기</LabelMediumRoyalBlueTypography>
-                </Link>
+                </Box>
               </Box>
             </Box>
           </Box>

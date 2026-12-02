@@ -34,7 +34,32 @@ const Line = styled(Box)({ borderBottom: `1px solid ${palette.gray300}` })
 
 ## 2. 어디에 쓰나
 
-(3단계 정리 PR에서 채웁니다: `sx` / MUI `styled` / 인라인 `style` 구분)
+| 경우 | 방법 | 예 |
+| --- | --- | --- |
+| 한 곳에서만 쓰는 스타일 | `sx` | `<Box sx={{ mt: 2, color: palette.gray700 }}>` |
+| 여러 곳에서 다시 쓰는 스타일 | MUI `styled` (`@mui/material/styles`)로 컴포넌트를 만들어 `*.styles.ts`에 둔다 | `export const Line = styled(Box)({ ... })` |
+| 페이지 전역 규칙 (MUI 모달 크기 등) | MUI `GlobalStyles` | 상품 상세의 `.MuiModal-root` 너비 |
+| 리셋·기본 글꼴 | `src/index.css` | |
+
+- **인라인 `style={{}}`은 쓰지 않습니다.** 렌더링 중 계산하는 값도 `sx`에 넣을 수 있습니다 (`sx={{ opacity: soldOut ? 0.5 : 1 }}`).
+- **MUI가 아닌 요소에 스타일을 줄 때**는 `Box`의 `component`로 감쌉니다.
+  - `<Box component="img" src={...} sx={{ width: "100%" }} />`
+  - `<Box component={Link} to="/cart" sx={{ textDecoration: "none" }}>`
+  - SVG 아이콘도 같은 방식입니다: `<Box component={IconX} sx={...} />`
+- **예외: Swiper.** `Swiper`·`SwiperSlide`는 `style`을 그대로 씁니다. Swiper는 직접 자식이 `SwiperSlide` 컴포넌트인지 보고 슬라이드를 찾는데, `Box`로 감싸면 슬라이드를 찾지 못해 화면이 깨집니다 (2026-12-02 스크린샷 비교로 발견).
+- **`@emotion/styled`, `@emotion/react`의 `css`·`Global`은 직접 쓰지 않습니다.** MUI가 내부에서 Emotion을 쓰므로 패키지는 남아 있지만, 코드에서는 MUI의 `styled`·`sx`·`GlobalStyles`만 씁니다.
+
+### `sx`의 숫자는 `style`과 뜻이 다릅니다
+
+`style`을 `sx`로 옮기거나 `sx`에 숫자를 쓸 때 주의합니다.
+
+| 속성 | `style={{ ... }}` | `sx={{ ... }}` |
+| --- | --- | --- |
+| `margin: 2`, `p: 1` | 2px | **16px**, **8px** (테마 간격 ×8) |
+| `width: 0.5` | 0.5px | **50%** (1 이하는 비율) |
+| `borderRadius: 1` | 1px | **4px** (×4) |
+
+헷갈리지 않도록 크기는 `"16px"`처럼 단위를 붙여 쓰거나, 간격은 의도적으로 테마 단위(`mt: 2` = 16px)를 씁니다.
 
 ## 3. 화면이 바뀌지 않았는지 확인
 

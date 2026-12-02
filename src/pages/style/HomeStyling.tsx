@@ -34,34 +34,22 @@ const HomeStyling = () => {
       <Box>
         <WhiteTitle title={["모던한 인테리어 디자인"]}/>
       </Box>
-      <img src={onerainDetail} alt="" style={{position:"absolute", width: "100%", zIndex:1, objectFit: "cover", height: "100%"}}/>
+      <Box component="img" src={onerainDetail} alt="" sx={{ position: "absolute", width: "100%", zIndex: 1, objectFit: "cover", height: "100%" }}/>
       {iconCoordinates.map((coord, index) => (
-        <div
+        <Box component="div"
           key={index}
-          style={{
-            zIndex: 2,
-            position: "absolute",
-            top: coord.top,
-            left: coord.left,
-            cursor: "pointer",
-            opacity: selectedIconIndex === index ? 0 : 1, // 선택된 아이콘에 대한 스타일 적용
-          }}
+          sx={{ zIndex: 2, position: "absolute", top: coord.top, left: coord.left, cursor: "pointer", opacity: selectedIconIndex === index ? 0 : 1 }}
           onClick={() => handleIconClick(index)}
         >
           <IconRadioOff />
-        </div>
+        </Box>
       ))}
       {selectedIconCoordinates && (
-        <div
-          style={{
-            zIndex: 2,
-            position: "absolute",
-            top: selectedIconCoordinates.top,
-            left: selectedIconCoordinates.left,
-          }}
+        <Box component="div"
+          sx={{ zIndex: 2, position: "absolute", top: selectedIconCoordinates.top, left: selectedIconCoordinates.left }}
         >
           <IconRadioOn />
-        </div>
+        </Box>
       )}
     </Box>
     
@@ -69,7 +57,7 @@ const HomeStyling = () => {
         <Link to={productPathFor(selectedBrandData)}>
           <Box sx={{position:"fixed", bottom: "74px", backgroundColor: palette.alpha.white80, width: "100%", maxWidth:"420px", p: 2, display: "flex", zIndex:2}}>
             <Box sx={{pr: 2, borderRight: `1px solid ${palette.gray800}`, display: "flex"}}>
-              <img src={selectedBrandData.imgsrc} alt="" style={{width: "100px", height: "100px", objectFit: "cover", zIndex:10, opacity: 1, }}/>
+              <Box component="img" src={selectedBrandData.imgsrc} alt="" sx={{ width: "100px", height: "100px", objectFit: "cover", zIndex: 10, opacity: 1 }}/>
             </Box>
             <Box sx={{display:"flex", flexDirection:"column", justifyContent:"center", pl:2}}>
               <TitleSmallGray9Typography sx={{lineHeight:"20px", letterSpacing: "2%",}}>{selectedBrandData.shopName}</TitleSmallGray9Typography>
