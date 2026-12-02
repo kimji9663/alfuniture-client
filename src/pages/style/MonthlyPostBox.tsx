@@ -7,7 +7,7 @@ import { palette, font } from "../../styles/tokens"
 interface MonthlyPostBoxProps {
   data: {
     title: string;
-    imageUrl: any;
+    imageUrl: string;
     description: string;
     author: string;
     linkTo?: string;

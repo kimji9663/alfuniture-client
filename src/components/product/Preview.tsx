@@ -43,7 +43,7 @@ const PreviewItem: React.FC<PreviewProps> = ({
   const { isLiked, toggleLike } = useLikes()
   const isLike = isLiked({ shopName, modelName, productName })
 
-  const handleClickLike = (event: any) => {
+  const handleClickLike = (event: React.MouseEvent) => {
     event.preventDefault();
     event.stopPropagation();
     toggleLike({ shopName, modelName, productName, price, colors })

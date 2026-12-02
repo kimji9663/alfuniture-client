@@ -17,7 +17,7 @@ import { palette, font } from "../../styles/tokens"
 
 const ProductList = () => {
   const title = ["가구"];
-  const [filterType, setFilterType] = useState<any>();
+  const [filterType, setFilterType] = useState<string>("");
   const [isFilterOpen, setIsFilterOpen] = useState(false);
 
   // 고른 필터는 주소에 둔다: 상품 상세에 갔다가 돌아와도, 새로 고쳐도, 링크를 공유해도 같은 목록 (filterParams.ts)
@@ -45,7 +45,7 @@ const ProductList = () => {
   };
   const handleClickShow = (options: FilterOption[], price?: PriceRange) => (event: MouseEvent<HTMLElement>) => {
     setIsFilterOpen(false)
-    setFilterType(undefined)
+    setFilterType("")
     if (filterType === "가격") setFilters(filterOptions, price ?? {})
     else setFilters({ ...filterOptions, [filterType]: options }, priceRange)
   };
@@ -105,7 +105,7 @@ const ProductList = () => {
               columnGap='0.5rem'
               rowGap='1.5rem'
             >
-              {products.map((product: any, index: number) =>
+              {products.map((product, index) =>
                 <PreviewItem
                   key={`product-${product.id}`}
                   priority={index < 4}

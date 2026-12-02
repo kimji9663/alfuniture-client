@@ -30,7 +30,8 @@ export default tseslint.config(
       "@typescript-eslint/no-unused-vars": ["warn", { args: "none", ignoreRestSiblings: true }],
 
       // CRA에 없던 규칙 중 지금 코드와 맞지 않는 것은 끈다 (별도 작업에서 검토)
-      "@typescript-eslint/no-explicit-any": "off", // any 22곳 (12번 남은 일)
+      // any 금지 (2026-12-02 정리). 꼭 필요하면 그 줄에 이유와 함께 eslint-disable-next-line
+      "@typescript-eslint/no-explicit-any": "error",
       "@typescript-eslint/no-empty-object-type": "off",
 
       // 접근성: CRA(react-app)가 켜 둔 jsx-a11y 규칙과 같은 목록

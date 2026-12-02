@@ -1,6 +1,6 @@
 import React from "react"
 import { act, renderHook } from "@testing-library/react"
-import { LikeTarget, LikesProvider, catalogEntry, productKey, useLikes } from "./likes"
+import { LikeTarget, LikedProduct, LikesProvider, catalogEntry, productKey, useLikes } from "./likes"
 
 const KEY = "alfuniture:likes:v1"
 const wrapper = ({ children }: { children: React.ReactNode }) => <LikesProvider>{children}</LikesProvider>
@@ -56,7 +56,7 @@ describe("찜 토글", () => {
     const { result } = setup()
     act(() => result.current.toggleLike(camelfton))
     const saved = JSON.parse(window.localStorage.getItem(KEY) ?? "[]")
-    expect(saved.some((p: any) => p.productName === "카멜프튼")).toBe(true)
+    expect((saved as LikedProduct[]).some((p) => p.productName === "카멜프튼")).toBe(true)
     expect(JSON.stringify(saved)).not.toMatch(/\.webp/)
   })
 })

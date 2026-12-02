@@ -11,7 +11,7 @@ import { IconLikeOn } from "../../assets/images"
 
 const StyleSelection = () => {
   const navigate = useNavigate()
-  const [selected, setSelected] = React.useState<any>(
+  const [selected, setSelected] = React.useState<Record<string, boolean>>(
     StyleTypes.reduce((obj, style) => ({ ...obj, [style.name]: false }), {})
   );
 
@@ -21,7 +21,7 @@ const StyleSelection = () => {
 
   const title = ["좋아하는 스타일을", "선택해주세요."];
   
-  const handleClickStyle = (styleName: any) => (event: React.MouseEvent) => {
+  const handleClickStyle = (styleName: string) => (event: React.MouseEvent) => {
     setSelected({ ...selected, [styleName]: !selected[styleName] })
   }
     
@@ -35,7 +35,7 @@ const StyleSelection = () => {
           rowGap={"17px"}
           sx={{ mb: "30px", mx: "20px" }}
         >
-          {StyleTypes.map((style: any) => (
+          {StyleTypes.map((style) => (
             <>
               {selected[style.name] ?
                 <StyleCardSelected

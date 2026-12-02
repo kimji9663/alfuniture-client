@@ -49,7 +49,7 @@ const OrderTermsAgreement = ({termsAgree, changeOrderData}:OrderTermsProps) => {
   
   const children = (
     <Box sx={{ py: 2, background: palette.gray50 }}>
-      {orderTermsAgreementData.map((el: any, index: any) => (
+      {orderTermsAgreementData.map((el, index) => (
         <AgreeCheckbox
           sx={index === 0 ? { mt: 2 } : null}
           key={el.id}

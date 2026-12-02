@@ -85,7 +85,7 @@ const ReviewPanel = () => {
   }
 
   const userPhotoSettings:ISwiperProps = {
-    onSlideChange: (s:any) => {
+    onSlideChange: (s) => {
       setActiveUserPhoto(s.realIndex + 1)
     }
   }

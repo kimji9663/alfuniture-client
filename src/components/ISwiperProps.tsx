@@ -1,3 +1,5 @@
+import type { Swiper as SwiperClass } from "swiper"
+
 export type ISwiperProps = { 
   loop?: boolean
   spaceBetween?: number 
@@ -6,5 +8,5 @@ export type ISwiperProps = {
     el: null 
   }
   slidesPerView?: "auto" | number | undefined
-  onSlideChange?: (swiper: any) => void
+  onSlideChange?: (swiper: SwiperClass) => void
 }
