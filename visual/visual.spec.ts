@@ -158,6 +158,19 @@ test.describe("상태", () => {
     await snap(page, "state_like-sort-menu")
   })
 
+  test("찜: 브랜드 탭", async ({ page }) => {
+    await page.goto("/like?tab=brand")
+    await expect(page.getByText("4개의 브랜드")).toBeVisible()
+    await snap(page, "state_like-brands")
+  })
+
+  test("상품 상세: 브랜드 찜한 상태", async ({ page }) => {
+    await page.goto("/shop/product/onerain-or-205")
+    await page.getByRole("button", { name: "One Rain 브랜드 찜" }).click()
+    await expect(page.getByRole("button", { name: "One Rain 브랜드 찜" })).toHaveAttribute("aria-pressed", "true")
+    await snap(page, "state_product-brand-liked")
+  })
+
   test("찜: 품절 제외", async ({ page }) => {
     await page.goto("/like")
     await page.getByRole("checkbox", { name: "품절 제외" }).check()
